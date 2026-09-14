@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
+import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import type { CvProject } from "@/types/cv";
 import { DUR_FAST, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
 import { Chip } from "@/components/ui/chip";
@@ -20,9 +20,13 @@ function ProjectCard({ p, index }: { p: CvProject; index: number }) {
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">
-          <Link href={`/projects/${p.slug}`} className="transition hover:text-[var(--accent-ink)]">
+          <ClarityTrackedLink
+            href={`/projects/${p.slug}`}
+            clarityEventOnClick={`project_opened_${p.slug}`}
+            className="transition hover:text-[var(--accent-ink)]"
+          >
             {p.title}
-          </Link>
+          </ClarityTrackedLink>
         </h3>
         <Badge variant="quiet">{p.year}</Badge>
       </div>

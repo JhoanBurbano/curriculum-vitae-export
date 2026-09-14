@@ -1,5 +1,5 @@
 import raw from "@/data/cv-copy.json";
-import type { CvCopy } from "@/types/cv";
+import type { CvCopy, CvExperienceItem } from "@/types/cv";
 
 export const cv: CvCopy = raw as CvCopy;
 
@@ -7,9 +7,45 @@ export function getCv(): CvCopy {
   return cv;
 }
 
+/**
+ * Resumen para el sitio (español) con fallback al del CV (inglés).
+ *
+ * Son dos textos a propósito: el CV se lee en inglés porque su audiencia es
+ * internacional, y el sitio se lee en español. Un solo campo obligaba a que uno
+ * de los dos saliera en el idioma equivocado.
+ */
+export function getSummaryEs(c: CvCopy = cv): string {
+  return (c as CvCopy & { professionalSummaryEs?: string }).professionalSummaryEs ?? c.professionalSummary;
+}
+
 const LAUNCH_IN_PERIOD = /\blaunch\b/i;
 
 /** CV en pantalla: orden del JSON (más reciente primero), sin filas tipo launch en `period`, máximo `limit`. */
 export function getCvExperienceForPrint(experience: CvCopy["experience"], limit = 4): CvCopy["experience"] {
   return experience.filter((e) => !LAUNCH_IN_PERIOD.test(e.period)).slice(0, limit);
+}
+
+/* --- Experiencia segmentada (§17, §18) ------------------------------------ */
+
+/** Empleos. Se muestran bajo "Professional Experience". */
+export function getEmployment(c: CvCopy = cv): CvExperienceItem[] {
+  return c.experience.filter((e) => (e.kind ?? "employment") === "employment");
+}
+
+/**
+ * Producto propio e I+D. Bloque separado para que no parezca un segundo empleo
+ * permanente ni una experiencia freelance ambigua.
+ */
+export function getIndependent(c: CvCopy = cv): CvExperienceItem[] {
+  return c.experience.filter((e) => e.kind === "independent");
+}
+
+/** Roles con peso: se renderizan completos, con highlights. */
+export function getMajorRoles(c: CvCopy = cv): CvExperienceItem[] {
+  return getEmployment(c).filter((e) => (e.weight ?? "standard") !== "earlier");
+}
+
+/** Roles antiguos: se compactan en una línea cada uno. */
+export function getEarlierRoles(c: CvCopy = cv): CvExperienceItem[] {
+  return getEmployment(c).filter((e) => e.weight === "earlier");
 }

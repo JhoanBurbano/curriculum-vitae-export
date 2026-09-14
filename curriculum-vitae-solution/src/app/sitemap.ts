@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const c = getCv();
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? c.seo.siteUrl).replace(/\/$/, "");
   const now = new Date();
-  const staticPaths = ["", "/experience", "/projects", "/blog", "/services", "/request-service", "/cv"];
+  const staticPaths = ["", "/projects", "/experience", "/about", "/blog", "/services", "/request-service", "/cv"];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((p) => ({
     url: `${base}${p || "/"}`,
     lastModified: now,

@@ -10,6 +10,7 @@ import { formatPostDate, getAllPosts, getPostBySlug, getReadingMinutes, getRelat
 import { TOPIC_LABELS } from "@/types/blog";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Badge } from "@/components/ui/badge";
+import { JsonLdBreadcrumb } from "@/components/json-ld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -59,6 +60,13 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <PageMotion>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLdBreadcrumb
+        items={[
+          { name: "Inicio", path: "/" },
+          { name: "Notas", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]}
+      />
 
       <article className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
         <Link href="/blog" className="text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--accent-ink)]">

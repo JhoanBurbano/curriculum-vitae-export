@@ -79,6 +79,8 @@ export function ServiceRequestForm({ services, contactEmail }: { services: CvSer
       setStatus("ok");
       setForm(initial);
       clarityEvent("service_request_success");
+      // Nombre canónico del plan (§41): el embudo se mide con este.
+      clarityEvent("contact_submitted");
       claritySetTag("last_service_id", serviceId);
     } catch {
       setStatus("err");

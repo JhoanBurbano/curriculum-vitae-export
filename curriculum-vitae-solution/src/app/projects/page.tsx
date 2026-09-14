@@ -7,7 +7,8 @@ import { SecondaryProjectList } from "@/components/secondary-project-list";
 
 export const metadata: Metadata = {
   title: "Proyectos",
-  description: "Casos de producto web, mobile y SaaS con mirada de AI Product Engineer.",
+  description: "Casos de AI aplicada, mobile en producción, SaaS multi-tenant y fintech. Cada uno con problema, decisiones de producto, arquitectura y aprendizajes.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {

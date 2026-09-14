@@ -36,7 +36,13 @@ function CvHeader({ data }: { data: CvCopy["header"] }) {
   const contactParts = renderContactLine(data.contactLine, data.contactLinks);
   return (
     <header className="cv-header">
-      <p className="cv-header-subtitle">{data.subtitle}</p>
+      {/* §3: una identidad, y las especialidades subordinadas. Antes esta línea
+          encadenaba "AI Product Engineer | Prompt Engineer | Multi-Agent | Fintech"
+          y cuatro identidades compitiendo se leen como ninguna. */}
+      <p className="cv-header-subtitle">
+        {data.role ?? "AI Product Engineer"}
+        {data.specialties?.length ? <span className="cv-header-specialties"> · {data.specialties.join(" · ")}</span> : null}
+      </p>
       <div className="cv-header-name-block">
         <h1 className="cv-header-name">
           <span className="cv-header-name-line1">{data.nameLine1}</span>
@@ -79,60 +85,45 @@ function CvSoftSkills({ items }: { items: string[] }) {
   );
 }
 
-function CvCoreSkills({ items }: { items: CvCopy["coreSkills"] }) {
+/**
+ * Rejilla de dos columnas para cualquier número de grupos.
+ *
+ * El render anterior era 4 en rejilla + 1 a ancho completo y descartaba en
+ * silencio el resto. Con las capacidades en 5 grupos y las herramientas en 7 eso
+ * borraba del CV justamente Fintech y las pasarelas de pago.
+ */
+function CvBoxGrid({ title, groups }: { title: string; groups: CvCopy["coreSkills"] }) {
+  if (!groups.length) return null;
+  const odd = groups.length % 2 === 1;
   return (
     <section className="cv-section">
-      <CvSectionTitle title="CORE SKILLS" />
+      <CvSectionTitle title={title} />
       <div className="cv-skills-grid">
-        {items.slice(0, 4).map((box, i) => (
-          <div key={i} className="cv-skill-box">
+        {groups.map((box, i) => (
+          <div
+            key={box.category}
+            className={`cv-skill-box${odd && i === groups.length - 1 ? " cv-skill-box-full" : ""}`}
+          >
             <span className="cv-skill-box-title">{box.category}</span>
             <span className="cv-skill-box-items">{box.items.join(", ")}</span>
           </div>
         ))}
-        {items[4] && (
-          <div key={4} className="cv-skill-box cv-skill-box-full">
-            <span className="cv-skill-box-title">{items[4].category}</span>
-            <span className="cv-skill-box-items">{items[4].items.join(", ")}</span>
-          </div>
-        )}
       </div>
     </section>
   );
 }
 
-function CvTools({ items }: { items: CvCopy["tools"] }) {
+function CvExperience({ title, items }: { title: string; items: CvCopy["experience"] }) {
+  if (!items.length) return null;
   return (
     <section className="cv-section">
-      <CvSectionTitle title="TOOLS" />
-      <div className="cv-skills-grid">
-        {items.slice(0, 4).map((box, i) => (
-          <div key={i} className="cv-skill-box">
-            <span className="cv-skill-box-title">{box.category}</span>
-            <span className="cv-skill-box-items">{box.items.join(", ")}</span>
-          </div>
-        ))}
-        {items[4] && (
-          <div key={4} className="cv-skill-box cv-skill-box-full">
-            <span className="cv-skill-box-title">{items[4].category}</span>
-            <span className="cv-skill-box-items">{items[4].items.join(", ")}</span>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-function CvExperience({ items }: { items: CvCopy["experience"] }) {
-  return (
-    <section className="cv-section">
-      <CvSectionTitle title="LAST PROFESSIONAL EXPERIENCE" />
+      <CvSectionTitle title={title} />
       <ul className="cv-experience-list">
         {items.map((item, i) => (
           <li key={i} className="cv-experience-item">
             <div className="cv-experience-head">
               <span className="cv-experience-role">
-                {item.role}
+                {item.roleEn ?? item.role}
                 {item.company ? (
                   item.companyUrl ? (
                     <>
@@ -152,7 +143,8 @@ function CvExperience({ items }: { items: CvCopy["experience"] }) {
                 {item.location ? ` | ${item.location}` : ""}
               </span>
             </div>
-            <p className="cv-experience-desc">{item.description}</p>
+            {/* §22: el CV va íntegro en inglés; el sitio, en español. */}
+            <p className="cv-experience-desc">{item.descriptionEn ?? item.description}</p>
           </li>
         ))}
       </ul>
@@ -212,11 +204,15 @@ export type CvPrintPayload = Pick<
   | "softSkills"
   | "coreSkills"
   | "tools"
-  | "experience"
   | "footerLinks"
   | "education"
   | "languages"
->;
+> & {
+  /** Empleo. */
+  experience: CvCopy["experience"];
+  /** Producto propio e I+D, en su propio bloque (§18). */
+  independent: CvCopy["experience"];
+};
 
 export function CvPrintView({ data }: { data: CvPrintPayload }) {
   return (
@@ -225,9 +221,13 @@ export function CvPrintView({ data }: { data: CvPrintPayload }) {
         <CvHeader data={data.header} />
         <CvProfessionalSummary text={data.professionalSummary} />
         <CvSoftSkills items={data.softSkills} />
-        <CvCoreSkills items={data.coreSkills} />
-        <CvTools items={data.tools} />
-        <CvExperience items={data.experience} />
+        <CvBoxGrid title="CORE SKILLS" groups={data.coreSkills} />
+        <CvBoxGrid title="TOOLS" groups={data.tools} />
+        <CvExperience title="PROFESSIONAL EXPERIENCE" items={data.experience} />
+        {/* §18/§32: el CV separa empleo de producto propio igual que el sitio.
+            Si los dos documentos se contradicen, el que pierde credibilidad es el
+            candidato, no el documento. */}
+        <CvExperience title="INDEPENDENT PRODUCTS & AI R&D" items={data.independent} />
         <CvFooterWithEduLang footerLinks={data.footerLinks} education={data.education} languages={data.languages} />
       </div>
     </div>

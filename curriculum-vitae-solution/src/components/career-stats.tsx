@@ -3,7 +3,7 @@ import { getAllProjects } from "@/lib/projects";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
 /**
- * Cifras de trayectoria.
+ * Production Proof (§5).
  *
  * Todas se **calculan desde `cv-copy.json`**, no se escriben a mano. Dos razones:
  * no pueden quedar desactualizadas cuando cambie el CV, y sobre todo no pueden
@@ -56,7 +56,7 @@ export function CareerStats({ cv }: { cv: CvCopy }) {
   return (
     <section className="border-b border-[var(--border)] bg-[var(--surface)]/40">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
-        <Eyebrow tone="muted">Trayectoria, en cifras verificables</Eyebrow>
+        <Eyebrow tone="muted">Production experience</Eyebrow>
         <dl className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>

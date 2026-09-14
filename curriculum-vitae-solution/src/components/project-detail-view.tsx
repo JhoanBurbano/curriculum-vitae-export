@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ClarityTrackedAnchor } from "@/components/clarity-tracked-anchor";
+import { CaseDiagramView } from "@/components/case-diagram";
 import type { ProjectWithKind } from "@/lib/projects";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -39,6 +40,31 @@ function SectionBlock({
   );
 }
 
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((it) => (
+        <li key={it} className="flex gap-3">
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden />
+          <span>{it}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Case study (§23).
+ *
+ * Las secciones se numeran en el orden de la plantilla, pero ninguna es
+ * obligatoria: el renderer omite la que no tiene datos, así que un caso menor
+ * sigue siendo válido con descripción y contexto, y un flagship despliega las
+ * quince.
+ *
+ * Regla narrativa del plan: **no empezar por el stack**. El stack va al final,
+ * después de que la historia ya se entienda. "Built with Next.js, PostgreSQL y
+ * Tailwind" no dice nada sobre el problema que se resolvió.
+ */
 export function ProjectDetailView({
   project,
   related,
@@ -49,8 +75,15 @@ export function ProjectDetailView({
   const web = project.webUrl ?? project.url;
   const kindLabel = project.kind === "web" ? "Web" : "Mobile";
 
+  // La numeración se calcula: si un caso no tiene "Constraints", el siguiente
+  // bloque no salta del 05 al 07.
+  let n = 0;
+  const step = () => String(++n).padStart(2, "0");
+
+  // `overflow-hidden`: los blobs decorativos van a -left-20 / -right-16 y sin
+  // recorte empujaban 64px de scroll horizontal en móvil (§39).
   return (
-    <article className="relative">
+    <article className="relative overflow-hidden">
       <div className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-[var(--accent)]/10 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -right-16 top-40 h-64 w-64 rounded-full bg-[var(--accent-2)]/15 blur-3xl" aria-hidden />
 
@@ -116,23 +149,74 @@ export function ProjectDetailView({
         </motion.div>
 
         <div className="mt-16 space-y-14 border-t border-[var(--border)] pt-14">
+          {project.overview && (
+            <SectionBlock eyebrow={step()} title="Overview" delay={0.06}>
+              <p>{project.overview}</p>
+            </SectionBlock>
+          )}
+
           {project.problem && (
-            <SectionBlock eyebrow="01" title="El problema" delay={0.08}>
+            <SectionBlock eyebrow={step()} title="El problema" delay={0.08}>
               <p>{project.problem}</p>
             </SectionBlock>
           )}
+
+          {project.context && (
+            <SectionBlock eyebrow={step()} title="Contexto" delay={0.1}>
+              <p>{project.context}</p>
+            </SectionBlock>
+          )}
+
+          {project.users && project.users.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Usuarios" delay={0.12}>
+              <Bullets items={project.users} />
+            </SectionBlock>
+          )}
+
+          {project.constraints && project.constraints.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Restricciones" delay={0.13}>
+              <Bullets items={project.constraints} />
+            </SectionBlock>
+          )}
+
           {project.productApproach && (
-            <SectionBlock eyebrow="02" title="Enfoque de producto" delay={0.12}>
+            <SectionBlock eyebrow={step()} title="Enfoque de producto" delay={0.14}>
               <p>{project.productApproach}</p>
             </SectionBlock>
           )}
+
+          {project.productDecisions && project.productDecisions.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Decisiones de producto" delay={0.15}>
+              <Bullets items={project.productDecisions} />
+            </SectionBlock>
+          )}
+
+          {(project.architecture || project.architectureDiagram || project.domainDiagram) && (
+            <SectionBlock eyebrow={step()} title="Arquitectura y dominio" delay={0.16}>
+              {project.architecture && <p className="mb-8">{project.architecture}</p>}
+              {project.architectureDiagram && <CaseDiagramView diagram={project.architectureDiagram} />}
+              {project.domainDiagram && (
+                <div className={project.architectureDiagram ? "mt-10" : ""}>
+                  <CaseDiagramView diagram={project.domainDiagram} />
+                </div>
+              )}
+            </SectionBlock>
+          )}
+
           {project.aiLeverage && (
-            <SectionBlock eyebrow="03" title="AI leverage" delay={0.16}>
+            <SectionBlock eyebrow={step()} title="AI leverage" delay={0.17}>
               <p>{project.aiLeverage}</p>
             </SectionBlock>
           )}
+
+          {project.challenges && project.challenges.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Retos de ingeniería" delay={0.18}>
+              <Bullets items={project.challenges} />
+            </SectionBlock>
+          )}
+
           {project.outcomes && project.outcomes.length > 0 && (
-            <SectionBlock eyebrow="04" title="Resultados" delay={0.2}>
+            <SectionBlock eyebrow={step()} title="Resultados" delay={0.2}>
               {/* Las cifras van primero: es lo único de esta página que un comprador
                   lee de verdad. Se renderiza solo si el caso tiene números reales —
                   ver el campo `impact` en cv-copy.json. */}
@@ -149,25 +233,27 @@ export function ProjectDetailView({
                   ))}
                 </dl>
               )}
-              <ul className="space-y-3">
-                {project.outcomes.map((o) => (
-                  <li key={o} className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden />
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
+              <Bullets items={project.outcomes} />
             </SectionBlock>
           )}
 
-          <SectionBlock eyebrow="05" title="Contexto adicional" delay={0.24}>
-            <div className="space-y-4">
-              {project.detailParagraphs.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
-          </SectionBlock>
+          {project.lessons && project.lessons.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Aprendizajes" delay={0.22}>
+              <Bullets items={project.lessons} />
+            </SectionBlock>
+          )}
 
+          {project.detailParagraphs.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Contexto adicional" delay={0.24}>
+              <div className="space-y-4">
+                {project.detailParagraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </SectionBlock>
+          )}
+
+          {/* El stack cierra, no abre. */}
           <motion.div initial={fadeUp.initial} animate={fadeUp.animate} transition={{ duration: 0.45, delay: 0.28, ease }}>
             <Eyebrow size="sm" weight="bold">Stack</Eyebrow>
             <ul className="mt-4 flex flex-wrap gap-2">

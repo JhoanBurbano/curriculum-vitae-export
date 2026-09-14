@@ -43,11 +43,31 @@ export function getRelatedProjects(cv: CvCopy, slug: string, limit = 2): Project
 export function getSpotlightProjects(cv: CvCopy): ProjectWithKind[] {
   const all = getAllProjects(cv);
   const spotlight = all.filter((p) => p.spotlight);
-  return spotlight.length > 0 ? spotlight : all.filter((p) => p.featured);
+  return (spotlight.length > 0 ? spotlight : all.filter((p) => p.featured)).sort(byTier);
 }
 
 /** El resto: se listan compactos, sin card. */
 export function getSecondaryProjects(cv: CvCopy): ProjectWithKind[] {
   const spotlight = new Set(getSpotlightProjects(cv).map((p) => p.slug));
-  return getAllProjects(cv).filter((p) => !spotlight.has(p.slug));
+  return getAllProjects(cv)
+    .filter((p) => !spotlight.has(p.slug))
+    .sort(byTier);
+}
+
+/**
+ * Orden por jerarquía (§9): flagship primero, secundarios después.
+ *
+ * `tier` decide el orden real del listado. Sin esto el orden lo fija la posición
+ * en el JSON, que es donde los casos acaban ordenados por antigüedad de escritura
+ * en vez de por lo que demuestran.
+ */
+export function byTier(a: CvProject, b: CvProject): number {
+  return (a.tier ?? 3) - (b.tier ?? 3);
+}
+
+/** Casos flagship (tier 1): los que justifican el posicionamiento. */
+export function getFlagshipProjects(cv: CvCopy): ProjectWithKind[] {
+  return getAllProjects(cv)
+    .filter((p) => p.tier === 1)
+    .sort(byTier);
 }

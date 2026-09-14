@@ -24,7 +24,7 @@ export function SiteFooter() {
               href={f.url}
               target="_blank"
               rel="noreferrer"
-              clarityEventOnClick={`footer_${f.label.replace(/\s+/g, "_").toLowerCase()}`}
+              clarityEventOnClick={`${f.label.replace(/\s+/g, "_").toLowerCase()}_clicked`}
               className="text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline"
             >
               {f.label}

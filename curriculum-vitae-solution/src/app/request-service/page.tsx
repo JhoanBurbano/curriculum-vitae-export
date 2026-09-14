@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 export const metadata: Metadata = {
   title: "Solicitar servicio",
   description: "Cotización y brief: packs web, cross-platform o automatización, y catálogo extendido.",
+  alternates: { canonical: "/request-service" },
 };
 
 function FormFallback() {

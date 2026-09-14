@@ -16,16 +16,24 @@ function navClarityEvent(href: string) {
   clarityEvent(`nav_click_${suffix}`);
 }
 
+/**
+ * Navegación (§7).
+ *
+ * Cinco secciones y un CTA. "Solicitar" sale de la lista y pasa a ser el botón:
+ * un enlace de navegación con la misma jerarquía que "Blog" no comunica que es
+ * el final del embudo.
+ *
+ * El conflicto que antes llevó a sacar el CV de aquí —un comprador leyendo
+ * "busco empleo"— lo resuelve ahora la doble ruta Contrátame / Construyamos algo
+ * de la home (§6), no la ausencia del enlace. El CV es primera señal para un
+ * reclutador y vive en el hero y en /experience.
+ */
 const links = [
-  { href: "/", label: "Inicio" },
+  { href: "/projects", label: "Trabajo" },
   { href: "/experience", label: "Experiencia" },
-  { href: "/projects", label: "Proyectos" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Notas" },
   { href: "/services", label: "Servicios" },
-  { href: "/request-service", label: "Solicitar" },
-  // El CV vive en el footer, no aquí. Compitiendo con la oferta comercial en el
-  // nav, un comprador leía "busco empleo" y un reclutador leía "vendo packs":
-  // cada audiencia descontaba la señal de la otra.
+  { href: "/about", label: "Sobre mí" },
 ] as const;
 
 export function SiteNav() {
@@ -63,7 +71,9 @@ export function SiteNav() {
         <nav className="hidden items-center gap-1 md:flex">
           {links.map((l) => {
             // Las secciones con detalle (/blog/[slug], /projects/[slug]) mantienen su pill activo.
-            const active = l.href === "/" ? pathname === "/" : pathname === l.href || pathname.startsWith(`${l.href}/`);
+            // Ya no hay entrada "/" en el nav —el logo es el enlace a la home—, así que
+            // no hace falta el caso especial que evitaba que la raíz activara todo.
+            const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
             return (
               <Link
                 key={l.href}
@@ -87,6 +97,13 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/request-service"
+            onClick={() => onNavigate("/request-service")}
+            className="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 lg:inline-flex"
+          >
+            Trabajemos juntos <span aria-hidden>→</span>
+          </Link>
           <ThemeToggle />
           <IconButton
             shape="square"
@@ -129,6 +146,14 @@ export function SiteNav() {
                 </motion.div>
               ))}
             </nav>
+            {/* El CTA también en móvil: es donde llega el tráfico de LinkedIn. */}
+            <Link
+              href="/request-service"
+              onClick={() => onNavigate("/request-service")}
+              className="mb-6 inline-flex w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 py-3.5 text-base font-bold text-[var(--accent-fg)]"
+            >
+              Trabajemos juntos <span aria-hidden>&nbsp;→</span>
+            </Link>
             <Eyebrow tone="muted">Navegación</Eyebrow>
           </motion.div>
         )}
