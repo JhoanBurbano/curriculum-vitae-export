@@ -55,67 +55,75 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
-        <Link
-          href="/"
-          onClick={() => onNavigate("/")}
-          className="group inline-flex items-center gap-2 rounded-lg outline-none ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg)] focus-visible:ring-2"
-        >
-          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/15 transition group-hover:ring-[var(--accent)]/50 sm:h-10 sm:w-10">
-            <Image src="/js-isotype.png" alt="Isotipo JS — inicio" fill className="object-contain p-1" sizes="40px" priority />
-          </span>
-          <Eyebrow as="span" size="sm" weight="medium" tone="muted" className="hidden sm:inline">folio</Eyebrow>
-        </Link>
-
-        <nav className="hidden items-center gap-1 md:flex">
-          {links.map((l) => {
-            // Las secciones con detalle (/blog/[slug], /projects/[slug]) mantienen su pill activo.
-            // Ya no hay entrada "/" en el nav —el logo es el enlace a la home—, así que
-            // no hace falta el caso especial que evitaba que la raíz activara todo.
-            const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => onNavigate(l.href)}
-                className="relative px-3 py-2 text-sm font-medium text-[var(--muted)] transition hover:text-[var(--fg)]"
-              >
-                {active && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-[var(--surface)] ring-1 ring-[var(--border)]"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <motion.span whileHover={{ y: -1 }} className="inline-block">
-                  {l.label}
-                </motion.span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
+    // El fondo translúcido y el desenfoque van en el wrapper interno, NO en el
+    // `<header>`. Un `backdrop-filter` convierte al elemento en bloque contenedor
+    // de sus descendientes `position: fixed`, así que con el blur aquí arriba el
+    // panel del menú resolvía su `inset-0` contra la barra de 56px en vez de
+    // contra el viewport: quedaba como una tira de 72px y el hero se veía por
+    // debajo. El wrapper es full-width, así que la banda esmerilada no cambia.
+    <header className="no-print sticky top-0 z-50 border-b border-[var(--border)]">
+      <div className="bg-[var(--bg)]/80 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
           <Link
-            href="/request-service"
-            onClick={() => onNavigate("/request-service")}
-            className="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 lg:inline-flex"
+            href="/"
+            onClick={() => onNavigate("/")}
+            className="group inline-flex items-center gap-2 rounded-lg outline-none ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg)] focus-visible:ring-2"
           >
-            Trabajemos juntos <span aria-hidden>→</span>
+            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/15 transition group-hover:ring-[var(--accent)]/50 sm:h-10 sm:w-10">
+              <Image src="/js-isotype.png" alt="Isotipo JS — inicio" fill className="object-contain p-1" sizes="40px" priority />
+            </span>
+            <Eyebrow as="span" size="sm" weight="medium" tone="muted" className="hidden sm:inline">folio</Eyebrow>
           </Link>
-          <ThemeToggle />
-          <IconButton
-            shape="square"
-            label={open ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={open}
-            className="flex-col gap-1.5 md:hidden"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <motion.span animate={{ rotate: open ? 45 : 0, y: open ? 6 : 0 }} className="h-0.5 w-5 bg-[var(--fg)]" />
-            <motion.span animate={{ opacity: open ? 0 : 1 }} className="h-0.5 w-5 bg-[var(--fg)]" />
-            <motion.span animate={{ rotate: open ? -45 : 0, y: open ? -6 : 0 }} className="h-0.5 w-5 bg-[var(--fg)]" />
-          </IconButton>
+
+          <nav className="hidden items-center gap-1 md:flex">
+            {links.map((l) => {
+              // Las secciones con detalle (/blog/[slug], /projects/[slug]) mantienen su pill activo.
+              // Ya no hay entrada "/" en el nav —el logo es el enlace a la home—, así que
+              // no hace falta el caso especial que evitaba que la raíz activara todo.
+              const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => onNavigate(l.href)}
+                  className="relative px-3 py-2 text-sm font-medium text-[var(--muted)] transition hover:text-[var(--fg)]"
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-[var(--surface)] ring-1 ring-[var(--border)]"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                  <motion.span whileHover={{ y: -1 }} className="inline-block">
+                    {l.label}
+                  </motion.span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/request-service"
+              onClick={() => onNavigate("/request-service")}
+              className="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 lg:inline-flex"
+            >
+              Trabajemos juntos <span aria-hidden>→</span>
+            </Link>
+            <ThemeToggle />
+            <IconButton
+              shape="square"
+              label={open ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={open}
+              className="flex-col gap-1.5 md:hidden"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <motion.span animate={{ rotate: open ? 45 : 0, y: open ? 6 : 0 }} className="h-0.5 w-5 bg-[var(--fg)]" />
+              <motion.span animate={{ opacity: open ? 0 : 1 }} className="h-0.5 w-5 bg-[var(--fg)]" />
+              <motion.span animate={{ rotate: open ? -45 : 0, y: open ? -6 : 0 }} className="h-0.5 w-5 bg-[var(--fg)]" />
+            </IconButton>
+          </div>
         </div>
       </div>
 
@@ -126,7 +134,9 @@ export function SiteNav() {
             animate={{ opacity: 1, clipPath: "circle(150% at 100% 0%)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at 100% 0%)" }}
             transition={{ duration: DUR_BASE, ease: EASE_INOUT_QUINT }}
-            className="fixed inset-0 top-14 z-40 flex flex-col bg-[var(--bg)] px-6 pb-10 pt-8 md:hidden"
+            /* `top` sigue a la altura de la barra (h-14 / sm:h-16); fijo en 14
+               dejaba 8px de hero asomando entre 640 y 768px. */
+            className="fixed inset-0 top-14 z-40 flex flex-col bg-[var(--bg)] px-6 pb-10 pt-8 sm:top-16 md:hidden"
           >
             <nav className="flex flex-1 flex-col justify-center gap-2">
               {links.map((l, i) => (
