@@ -236,7 +236,8 @@
       "highlights": [
         "Sistema multi-agente de desarrollo de producto con orquestador, agentes por rol y human gate antes de producción.",
         "Context engineering y structured outputs para que la salida de un agente sea consumible por el siguiente, no solo legible.",
-        "Academy Manager, Fintru y Boolgool: productos propios donde el problema lo elegí yo."
+        "Academy Manager, Fintru y Boolgool: productos propios donde el problema lo elegí yo.",
+        "Marca y landing para academias como línea repetible: Caucana, Academy Manager y TEAM BLACK."
       ],
       "caseStudySlug": "multi-agent-product-system",
       "aiLeverage": "Es el objeto de trabajo, no una ayuda: agentes, tools, contexto, evaluación y gates humanos.",
@@ -881,10 +882,134 @@
           ]
         },
         "lessons": [
-          "Un encargo de cliente bien escuchado es discovery pagado: el sitio resolvió la presencia, pero el problema real estaba en la operación."
+          "Un encargo de cliente bien escuchado es discovery pagado: el sitio resolvió la presencia, pero el problema real estaba en la operación.",
+          "De aquí salieron dos cosas distintas: un producto (Academy Manager) y una línea de servicio repetible (marca y landing para academias), que ya va por su tercer cliente con TEAM BLACK."
         ],
         "tier": 2,
         "spotlight": true
+      },
+      {
+        "slug": "team-black",
+        "title": "TEAM BLACK — marca y landing de club de boxeo",
+        "description": "Identidad y sitio de captación para un club de boxeo que abría desde cero en Popayán: sin alumnos, sin reputación local y sin nada que enseñar todavía.",
+        "overview": "Marca y landing completos para TEAM BLACK · The Boxing Club. El encargo no era «una página»: era construir la credibilidad que un club recién fundado aún no tiene, y convertir esa credibilidad en clases de prueba agendadas.",
+        "detailParagraphs": [
+          "Una academia que abre no puede vender resultados porque todavía no tiene alumnos que los demuestren. Lo único que puede vender es criterio: cómo entrena, a cuánta gente atiende por sesión y quién corrige. Toda la marca se construyó sobre eso.",
+          "La voz es deliberadamente incómoda —«aquí no se viene a hacer bulto», «el boxeo no se mira, se entrena»— porque el cliente al que le sirve este club se autoselecciona con ese tono, y el que se va con esa frase tampoco se habría quedado.",
+          "Es el tercer encargo de la misma vertical, después de Caucana y de Academy Manager. A estas alturas no empiezo de cero: el esqueleto de decisiones —qué pregunta un padre antes de pagar, dónde se cae la conversión, qué tiene que estar por encima del pliegue— ya está resuelto y lo que cambia es el dominio y la marca."
+        ],
+        "context": "Club fundado en 2026 en Popayán, Cauca. Sin presencia digital previa, compitiendo por atención local contra gimnasios establecidos y contra cuentas de Instagram sin embudo.",
+        "problem": "Un club nuevo no tiene prueba social, así que la landing genérica de gimnasio no le sirve: esa plantilla asume una reputación que aquí no existe. Y el canal real de conversión en Popayán no es un formulario, es WhatsApp — un sitio que termine en «envíanos un correo» pierde al interesado en el mismo momento en que decide.",
+        "users": [
+          "Adulto que llega de cero y teme ser el nuevo del salón.",
+          "Boxeador con experiencia que busca sparring y preparación para torneo amateur.",
+          "Quien busca acondicionamiento y no contacto (Boxing Fit).",
+          "Padres que evalúan disciplina y seguridad para un hijo de 7 a 15 años."
+        ],
+        "constraints": [
+          "Cero prueba social: no hay testimonios, resultados ni alumnos que mostrar todavía.",
+          "El presupuesto y el calendario son los de un club que abre, no los de una cadena.",
+          "La conversión ocurre en WhatsApp, no en un CRM.",
+          "Competencia local por búsquedas de «boxeo Popayán» contra negocios ya asentados."
+        ],
+        "role": "Product engineer · marca y producto — Freelance",
+        "productApproach": "Si no hay resultados que mostrar, la credibilidad tiene que salir de la especificidad. Por eso cada dato del sitio es verificable y concreto: doce alumnos máximo por grupo, rondas de tres minutos con sesenta segundos de descanso, seguimiento cada cuatro semanas, seis días abiertos. Una promesa medible convence más que un adjetivo.",
+        "productDecisions": [
+          "La primera clase gratis es la oferta central de la página, no una nota al pie: quita la única fricción real cuando no hay reputación que respalde el pago.",
+          "Cinco programas como puertas de entrada distintas —iniciación, competencia, boxing fit, kids, 1 a 1— porque el miedo del principiante y la ambición del competidor no se resuelven con el mismo mensaje.",
+          "WhatsApp como CTA en toda la página en lugar de un formulario: es el canal donde la decisión se cierra de verdad en este mercado.",
+          "Precios visibles y «sin matrícula, sin letra pequeña». Ocultar el precio filtra al interesado que ya venía convencido.",
+          "Los coaches se presentan por rol y criterio, no por palmarés: el club es nuevo y el palmarés aún no es el argumento."
+        ],
+        "architecture": "Sitio estático de una sola página con navegación por anclas y reveals al hacer scroll, desplegado en Vercel. Los horarios se organizan en tres franjas conmutables —mañana, tarde y sábado— en vez de una tabla semanal completa, porque en móvil una parrilla de seis columnas obliga a hacer zoom justo en el dato que más se consulta. Datos estructurados de SportsActivityLocation con dirección, teléfonos y horario de apertura para búsqueda local.",
+        "domainDiagram": {
+          "title": "Embudo de la página",
+          "caption": "Sin prueba social, la credibilidad la carga la especificidad del dato.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Búsqueda local",
+                  "note": "«boxeo Popayán»"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Promesa concreta",
+                  "note": "técnica · grupos de 12 · rondas"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Cinco programas",
+                  "note": "una puerta por tipo de alumno"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Horarios y precios",
+                  "note": "sin letra pequeña"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Primera clase gratis",
+                  "note": "la única fricción que importa"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "WhatsApp",
+                  "note": "donde se cierra de verdad"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "AI-assisted en exploración de dirección de arte, variantes de copy y estructura de secciones. La voz de marca y los datos operativos del club —horarios, topes de grupo, precios— se validaron a mano con el cliente: son justo lo que no se delega.",
+        "challenges": [
+          "Construir autoridad sin prueba social: la especificidad sustituye al testimonio.",
+          "Cinco programas con mensajes distintos sin que la página se convierta en un catálogo ilegible.",
+          "Horarios densos en móvil, que es desde donde se consultan.",
+          "SEO local real —dirección, teléfonos, horarios, radio de la ciudad— frente a competidores ya posicionados."
+        ],
+        "outcomes": [
+          "Marca completa: nombre, lockup, sistema tipográfico de display y paleta negro/oro.",
+          "Landing en producción con club, cinco programas, horarios, equipo, planes, instalaciones, FAQ y contacto.",
+          "Catorce puntos de salida a WhatsApp repartidos por el recorrido, no solo al final.",
+          "SportsActivityLocation con dirección, dos teléfonos y horarios para búsqueda local en Popayán.",
+          "Tercer encargo de la vertical de academias, después de Caucana y Academy Manager."
+        ],
+        "lessons": [
+          "Cuando no hay resultados que enseñar, el dato concreto es la prueba social: «doce por grupo» convence y «atención personalizada» no.",
+          "El canal de conversión es parte del diseño. Un formulario elegante donde el mercado usa WhatsApp es una decisión de producto equivocada, no una preferencia estética.",
+          "Repetir vertical compone: el tercer cliente del mismo dominio se entrega más rápido y con mejores decisiones que el primero."
+        ],
+        "stack": [
+          "Diseño de marca",
+          "Landing",
+          "SEO local",
+          "JSON-LD",
+          "WhatsApp funnel",
+          "Vercel"
+        ],
+        "webUrl": "https://team-black-mocha.vercel.app",
+        "year": "2026",
+        "highlight": "Marca + landing",
+        "category": "Client",
+        "featured": true,
+        "spotlight": true,
+        "tier": 2
       },
       {
         "slug": "million-real-estate",
@@ -1337,6 +1462,24 @@
       "caseStudySlug": "checkout-riesgo-aplazo"
     },
     {
+      "id": "academy-brand-landing",
+      "title": "Marca y landing para academias",
+      "description": "Identidad y sitio de captación para academias deportivas y clubes: la línea que ya entregué a Caucana Taekwon-Do y a TEAM BLACK.",
+      "problem": "Tu academia compite en digital con una cuenta de Instagram y un número de WhatsApp. Llegan mensajes sueltos, no inscripciones, y no tienes forma de explicar por qué entrenar contigo y no en el gimnasio de al lado.",
+      "whatIDo": "Construyo la marca y el sitio como un solo sistema de captación: identidad, voz, programas, horarios, precios sin letra pequeña y la conversión donde tu mercado de verdad la cierra, normalmente WhatsApp. Conozco el dominio de primera mano y no necesito que me traduzcas cómo opera una academia.",
+      "deliverables": [
+        "Identidad: nombre aplicado, lockup, tipografía y paleta",
+        "Landing de captación con programas, horarios y planes",
+        "Embudo a WhatsApp o al canal que ya uses",
+        "SEO local con datos estructurados y ficha de negocio",
+        "Deploy, dominio y handover"
+      ],
+      "timeline": "2 – 5 semanas",
+      "priceHint": "USD 1.5k – 4k · cotización",
+      "caseStudySlug": "team-black",
+      "order": 5
+    },
+    {
       "id": "ai-workflows",
       "title": "AI automation & workflows de equipo",
       "description": "Orquestación práctica de agentes, prompts y automatización de desarrollo sin sacrificar control humano.",
@@ -1346,7 +1489,7 @@
         "Integración con tu stack"
       ],
       "priceHint": "Workshop + implementación",
-      "order": 5,
+      "order": 6,
       "problem": "Tu equipo usa asistentes de AI de forma dispersa: cada persona con su método, sin criterio común sobre qué se delega y qué no.",
       "whatIDo": "Monto los workflows, los playbooks y los límites — qué se automatiza y qué se queda con revisión humana — integrados en vuestro stack.",
       "timeline": "2 – 6 semanas",
@@ -1363,7 +1506,7 @@
         "Handover"
       ],
       "priceHint": "USD 4k – 9k · cotización",
-      "order": 6,
+      "order": 7,
       "problem": "Hay operaciones repetibles que consumen horas de tu equipo cada semana y viven pegadas entre herramientas que no se hablan.",
       "whatIDo": "Conecto las herramientas, defino los webhooks y dejo documentado el handover.",
       "timeline": "2 – 5 semanas"
@@ -1379,7 +1522,7 @@
         "MVP acotado"
       ],
       "priceHint": "USD 9k – 20k · cotización",
-      "order": 7,
+      "order": 8,
       "problem": "Necesitas el mismo producto en web y móvil sin duplicar equipo ni criterio.",
       "whatIDo": "UI system compartido, MVP acotado y una sola arquitectura de producto.",
       "timeline": "8 – 14 semanas"
@@ -1394,7 +1537,7 @@
         "Deploy"
       ],
       "priceHint": "Por alcance",
-      "order": 8,
+      "order": 9,
       "problem": "Tu plataforma web necesita SEO, rendimiento y un sistema de diseño coherente.",
       "whatIDo": "Next.js App Router, integraciones y deploy, con Core Web Vitals como criterio de entrega.",
       "timeline": "4 – 10 semanas",
@@ -1411,7 +1554,7 @@
         "Deploy"
       ],
       "priceHint": "USD 2k – 4k · cotización",
-      "order": 9,
+      "order": 10,
       "problem": "Necesitas presencia seria y un canal de leads que llegue a tu operación.",
       "whatIDo": "Arquitectura de información, SEO base y formulario conectado a donde trabajas.",
       "timeline": "2 – 4 semanas",
@@ -1563,7 +1706,7 @@
         "body": "Equipos, arquitectura y delivery. Cuatro roles con liderazgo técnico explícito: planear, revisar con criterio de riesgo y sostener límites entre features."
       }
     ],
-    "domainNote": "Practico y compito en Taekwon-Do ITF. No es una nota de color: el conocimiento directo del dominio es lo que permitió ver los problemas operativos reales de una academia y de un torneo, y convertirlos en producto — Caucana primero, Academy Manager y Boolgool después. Es la ruta servicio → discovery → patrón repetible → producto, con un dominio donde no necesito que nadie me traduzca los requisitos."
+    "domainNote": "Practico y compito en Taekwon-Do ITF. No es una nota de color: el conocimiento directo del dominio es lo que permitió ver los problemas operativos reales de una academia y de un torneo, y convertirlos en producto — Caucana primero, Academy Manager y Boolgool después. Y se volvió repetible: TEAM BLACK, un club de boxeo que abría desde cero en Popayán, es el tercer encargo de la misma vertical. Es la ruta servicio → discovery → patrón repetible → producto, en un dominio donde no necesito que nadie me traduzca los requisitos."
   },
   "finalCta": {
     "title": "¿Estás construyendo algo difícil?",

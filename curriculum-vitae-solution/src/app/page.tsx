@@ -3,13 +3,14 @@ import { PageMotion } from "@/providers/page-motion";
 import { HeroHome } from "@/components/hero-home";
 import { AudienceRoutes } from "@/components/audience-routes";
 import { FlagshipCases } from "@/components/flagship-cases";
+import { AcademiesLine } from "@/components/academies-line";
 import { CareerProgression } from "@/components/career-progression";
 import { FinalCta } from "@/components/final-cta";
 import { PostCard } from "@/components/blog/post-card";
 import { Testimonials } from "@/components/testimonials";
 import { CareerStats } from "@/components/career-stats";
 import { getCv, getSummaryEs } from "@/lib/cv";
-import { getFlagshipProjects } from "@/lib/projects";
+import { getAllProjects, getFlagshipProjects } from "@/lib/projects";
 import { getAllPosts } from "@/lib/blog";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { TextLink } from "@/components/ui/text-link";
@@ -28,6 +29,11 @@ export default function HomePage() {
   // Los tres servicios de cabecera; el resto vive en /services.
   const topServices = c.services.slice(0, 3);
   const gateways = c.tools.find((t) => t.category === "Payment gateways")?.items ?? [];
+  // La vertical de academias, en el orden en que ocurrió: encargo → producto → encargo.
+  const bySlug = new Map(getAllProjects(c).map((p) => [p.slug, p]));
+  const academyCases = ["caucana-taekwondo", "academy-manager", "team-black"]
+    .map((slug) => bySlug.get(slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <PageMotion>
@@ -110,6 +116,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <AcademiesLine cases={academyCases} />
 
       <CareerProgression stages={c.careerProgression} />
 

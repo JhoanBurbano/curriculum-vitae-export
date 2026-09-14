@@ -40,9 +40,25 @@ function countLeadRoles(cv: CvCopy): number {
  * daría "10 productos en vivo", cierto en lo literal pero inflado en el fondo:
  * varios son landings propias, no trabajo entregado. Un número que un cliente
  * puede desinflar preguntando es peor que un número más pequeño y sólido.
+ *
+ * Por lo mismo, una URL de `*.vercel.app` no cuenta: la etiqueta promete dominio
+ * público y un subdominio de la plataforma no lo es. La cifra sube sola el día
+ * que ese proyecto apunte a su dominio, sin que nadie tenga que acordarse.
  */
+const PLATFORM_HOST = /\.vercel\.app$/i;
+
+function hasPublicDomain(url?: string): boolean {
+  if (!url) return false;
+  try {
+    return !PLATFORM_HOST.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
 function countLiveProducts(cv: CvCopy): number {
-  return getAllProjects(cv).filter((p) => p.spotlight && Boolean(p.webUrl || p.appUrl)).length;
+  return getAllProjects(cv).filter((p) => p.spotlight && (hasPublicDomain(p.webUrl) || hasPublicDomain(p.appUrl)))
+    .length;
 }
 
 export function CareerStats({ cv }: { cv: CvCopy }) {
