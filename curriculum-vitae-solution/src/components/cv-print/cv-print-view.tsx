@@ -223,7 +223,7 @@ export function CvPrintView({ data }: { data: CvPrintPayload }) {
         <CvSoftSkills items={data.softSkills} />
         <CvBoxGrid title="CORE SKILLS" groups={data.coreSkills} />
         <CvBoxGrid title="TOOLS" groups={data.tools} />
-        <CvExperience title="PROFESSIONAL EXPERIENCE" items={data.experience} />
+        <CvExperience title="LAST PROFESSIONAL EXPERIENCE" items={data.experience} />
         {/* §18/§32: el CV separa empleo de producto propio igual que el sitio.
             Si los dos documentos se contradicen, el que pierde credibilidad es el
             candidato, no el documento. */}

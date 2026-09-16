@@ -50,7 +50,7 @@ export default function ExperiencePage() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <Eyebrow>01</Eyebrow>
         <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold sm:text-3xl">
-          Professional Experience
+          Last Professional Experience
         </h2>
         <div className="mt-12">
           <ExperienceTimeline experience={major} />
