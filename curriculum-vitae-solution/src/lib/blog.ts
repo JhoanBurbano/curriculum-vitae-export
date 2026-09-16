@@ -10,10 +10,6 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
   return posts.find((p) => p.slug === slug);
 }
 
-export function getPostSlugs(): string[] {
-  return posts.map((p) => p.slug);
-}
-
 /** Temas presentes, con su conteo, ordenados por frecuencia. */
 export function getTopicsInUse(): { topic: BlogTopic; count: number }[] {
   const counts = new Map<BlogTopic, number>();

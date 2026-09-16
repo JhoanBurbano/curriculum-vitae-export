@@ -44,8 +44,6 @@ export interface CvProject {
   /** Store, TestFlight, deep link o página de la app */
   appUrl?: string;
   repoUrl?: string;
-  /** @deprecated usar webUrl; se usa como fallback en UI */
-  url?: string;
   year: string;
   highlight?: string;
   /** Rol en el proyecto (product / engineering) */

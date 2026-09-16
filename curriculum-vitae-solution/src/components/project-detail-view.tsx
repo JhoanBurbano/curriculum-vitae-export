@@ -72,7 +72,7 @@ export function ProjectDetailView({
   project: ProjectWithKind;
   related: ProjectWithKind[];
 }) {
-  const web = project.webUrl ?? project.url;
+  const web = project.webUrl;
   const kindLabel = project.kind === "web" ? "Web" : "Mobile";
 
   // La numeración se calcula: si un caso no tiene "Constraints", el siguiente

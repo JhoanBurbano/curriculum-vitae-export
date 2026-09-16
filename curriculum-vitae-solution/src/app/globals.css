@@ -21,8 +21,6 @@
   --warning-ink: #a16207;
   --warning-border: rgba(245, 158, 11, 0.2);
   --warning-bg: rgba(245, 158, 11, 0.05);
-  --cv-paper: #ffffff;
-  --cv-ink: #0a0a0a;
 }
 
 .dark {
@@ -38,8 +36,6 @@
   --warning-ink: rgba(253, 230, 138, 0.85);
   --warning-border: rgba(245, 158, 11, 0.2);
   --warning-bg: rgba(245, 158, 11, 0.05);
-  --cv-paper: #ffffff;
-  --cv-ink: #0a0a0a;
 }
 
 @theme inline {

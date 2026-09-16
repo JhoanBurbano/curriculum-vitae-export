@@ -57,43 +57,6 @@ export function JsonLdBreadcrumb({ items }: { items: Array<{ name: string; path:
   );
 }
 
-/** Article (§28) para las notas del blog. */
-export function JsonLdArticle({
-  title,
-  description,
-  slug,
-  datePublished,
-  dateModified,
-}: {
-  title: string;
-  description: string;
-  slug: string;
-  datePublished: string;
-  dateModified?: string;
-}) {
-  const c = getCv();
-  const base = c.seo.siteUrl.replace(/\/$/, "");
-  const name = `${c.header.nameLine1} ${c.header.nameLine2}`.trim();
-
-  return (
-    <JsonLd
-      payload={{
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: title,
-        description,
-        url: `${base}/blog/${slug}`,
-        mainEntityOfPage: `${base}/blog/${slug}`,
-        datePublished,
-        dateModified: dateModified ?? datePublished,
-        inLanguage: "es",
-        author: { "@type": "Person", name, url: base },
-        publisher: { "@type": "Person", name, url: base },
-      }}
-    />
-  );
-}
-
 /** CreativeWork (§29) para cada case study: quién, qué problema, qué stack. */
 export function JsonLdCase({
   title,
