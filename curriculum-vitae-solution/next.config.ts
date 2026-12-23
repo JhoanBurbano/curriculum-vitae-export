@@ -40,6 +40,13 @@ const nextConfig: NextConfig = {
   // con el que componer el 404 de URLs que no coinciden con nada.
   experimental: {
     globalNotFound: true,
+    // El CSS va en `<style>` dentro del HTML, no en un `<link>` a un archivo
+    // con hash. Así las grabaciones de Clarity guardan los estilos con la
+    // página: antes, cada despliegue borraba el CSS del anterior y las
+    // grabaciones viejas se reproducían sin estilos (404). Con Tailwind son
+    // ~10 KB comprimidos por página; además quita una petición que bloquea el
+    // render (mejor FCP/LCP para visitantes nuevos, casi todo el tráfico).
+    inlineCss: true,
   },
   turbopack: {
     root: process.cwd(),
