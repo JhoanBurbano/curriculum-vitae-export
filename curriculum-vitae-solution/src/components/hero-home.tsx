@@ -7,6 +7,8 @@ import type { CvCopy } from "@/types/cv";
 import { HeroAsideAccent } from "@/components/hero-aside-accent";
 import { getAllProjects } from "@/lib/projects";
 import { clarityEvent } from "@/lib/analytics/clarity";
+import { localizePath } from "@/lib/i18n";
+import { useDictionary, useLocale } from "@/providers/locale-provider";
 
 /**
  * Hero (§4).
@@ -20,6 +22,8 @@ import { clarityEvent } from "@/lib/analytics/clarity";
 export function HeroHome({ data }: { data: CvCopy }) {
   const h = data.header;
   const role = h.role ?? "AI Product Engineer";
+  const locale = useLocale();
+  const t = useDictionary().hero;
 
   return (
     <section className="relative overflow-hidden border-b border-[var(--border)]">
@@ -95,27 +99,27 @@ export function HeroHome({ data }: { data: CvCopy }) {
             {/* La marca habla primero a clientes freelance (docs/BRAND.md): el CTA
                 principal es empezar un proyecto; los casos son la prueba. */}
             <Link
-              href="/request-service"
+              href={localizePath(locale, "/request-service")}
               onClick={() => clarityEvent("hero_work_with_me_clicked")}
               className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110"
             >
-              Hablemos de tu producto
+              {t.workWithMe}
             </Link>
             <Link
-              href="/projects"
+              href={localizePath(locale, "/projects")}
               onClick={() => clarityEvent("hero_view_work_clicked")}
               className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
             >
-              Ver casos
+              {t.viewWork}
             </Link>
             {/* Tercer CTA del §4. El CV vuelve al primer viewport: un reclutador que
                 aterriza desde LinkedIn no debería tener que buscarlo en el footer. */}
             <Link
-              href="/cv"
+              href={localizePath(locale, "/cv")}
               onClick={() => clarityEvent("hero_cv_clicked")}
               className="inline-flex items-center justify-center rounded-full border border-[var(--accent)]/40 px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
             >
-              Ver CV
+              {t.viewCv}
             </Link>
           </motion.div>
 

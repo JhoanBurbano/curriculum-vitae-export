@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import raw from "@/data/cv-copy.json";
+import rawEn from "@/data/cv-copy.en.json";
 import { validateCv } from "@/lib/content/cv-schema";
 import { getAllPosts } from "@/lib/blog";
 
@@ -32,5 +33,23 @@ describe("blog", () => {
     const posts = getAllPosts();
     expect(new Set(posts.map((p) => p.slug)).size).toBe(posts.length);
     for (const p of posts) expect(p.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe("contenido en inglés", () => {
+  it("cv-copy.en.json tiene la misma forma y referencias válidas", () => {
+    expect(validateCv(rawEn, inPublic)).toEqual([]);
+  });
+
+  it("los servicios y proyectos usan los mismos ids que el español", () => {
+    expect(rawEn.services.map((s) => s.id)).toEqual(raw.services.map((s) => s.id));
+    const slugs = (c: typeof raw) => [...c.projects.web, ...c.projects.mobile].map((p) => p.slug).sort();
+    expect(slugs(rawEn as typeof raw)).toEqual(slugs(raw));
+  });
+
+  it("cada post existe en los dos idiomas con el mismo slug", () => {
+    const es = getAllPosts("es").map((p) => p.slug).sort();
+    const en = getAllPosts("en").map((p) => p.slug).sort();
+    expect(en).toEqual(es);
   });
 });

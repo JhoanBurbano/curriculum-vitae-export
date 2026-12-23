@@ -5,6 +5,7 @@ import { clarityEvent } from "@/lib/analytics/clarity";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Message } from "@/components/ui/message";
 import { Honeypot } from "@/components/ui/honeypot";
+import { useDictionary, useLocale } from "@/providers/locale-provider";
 
 /**
  * Captura de email al pie del blog.
@@ -15,6 +16,8 @@ import { Honeypot } from "@/components/ui/honeypot";
  */
 export function SubscribeForm({ source }: { source?: string }) {
   const [email, setEmail] = useState("");
+  const locale = useLocale();
+  const t = useDictionary().subscribe;
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [errMsg, setErrMsg] = useState("");
   const [trap, setTrap] = useState("");
@@ -31,19 +34,19 @@ export function SubscribeForm({ source }: { source?: string }) {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), source: source ?? "blog", website: trap, startedAt: startedAt.current }),
+        body: JSON.stringify({ email: email.trim(), source: source ?? "blog", lang: locale, website: trap, startedAt: startedAt.current }),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { code?: string };
         setStatus("err");
         setErrMsg(
           data.code === "unconfigured"
-            ? "La suscripción no está activa todavía. Puedes seguir el RSS mientras tanto."
+            ? t.unconfigured
             : data.code === "rate_limited"
-              ? "Demasiados intentos. Prueba en unos minutos."
+              ? t.rateLimited
               : data.code === "too_fast"
-                ? "Un segundo: vuelve a pulsar Suscribirme."
-              : "No se pudo suscribir. Intenta de nuevo.",
+                ? t.tooFast
+              : t.generic,
         );
         clarityEvent("subscribe_error");
         return;
@@ -53,26 +56,25 @@ export function SubscribeForm({ source }: { source?: string }) {
       clarityEvent("subscribe_success");
     } catch {
       setStatus("err");
-      setErrMsg("Error de red.");
+      setErrMsg(t.network);
       clarityEvent("subscribe_error");
     }
   }
 
   return (
     <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-      <Eyebrow>Sin ruido</Eyebrow>
+      <Eyebrow>{t.eyebrow}</Eyebrow>
       <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">
-        Te aviso cuando publique
+        {t.title}
       </h2>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
-        Notas de ingeniería sobre agentic en producción, mobile y decisiones de stack. Dos al mes como máximo, sin
-        promociones.
+        {t.body}
       </p>
 
       <form onSubmit={onSubmit} className="relative mt-5 flex flex-col gap-3 sm:flex-row">
         <Honeypot value={trap} onChange={setTrap} />
         <label htmlFor="subscribe-email" className="sr-only">
-          Tu email
+          {t.emailLabel}
         </label>
         <input
           id="subscribe-email"
@@ -81,7 +83,7 @@ export function SubscribeForm({ source }: { source?: string }) {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="tu@empresa.com"
+          placeholder={t.placeholder}
           className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] placeholder:text-[var(--muted)]/70 focus:ring-2"
         />
         <button
@@ -89,13 +91,13 @@ export function SubscribeForm({ source }: { source?: string }) {
           disabled={status === "loading"}
           className="shrink-0 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110 disabled:opacity-60"
         >
-          {status === "loading" ? "Enviando…" : "Suscribirme"}
+          {status === "loading" ? t.sending : t.submit}
         </button>
       </form>
 
       {status === "ok" && (
         <div className="mt-4">
-          <Message>Listo. Te escribo cuando haya algo que valga la pena leer.</Message>
+          <Message>{t.ok}</Message>
         </div>
       )}
       {status === "err" && (

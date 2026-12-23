@@ -24,6 +24,8 @@ import { leadConfirmationEmail, leadNotificationEmail } from "@/lib/server/lead-
  * mientras no haya credenciales configuradas.
  */
 
+export const NOT_SURE_ID = "not-sure";
+
 export const bodySchema = z.object({
   serviceId: z.string().min(1),
   name: z.string().min(2).max(120),
@@ -34,6 +36,12 @@ export const bodySchema = z.object({
   /** Plazo deseado. El otro calificador que decide si el proyecto es viable. */
   timeline: z.string().max(60).optional(),
   message: z.string().min(10).max(8000),
+  /** "¿Cómo llegaste aquí?": atribución que no depende del consentimiento de Clarity. */
+  source: z.string().max(60).optional(),
+  /** Superficie que trajo al lead (`?ref=case_mesa-lista`, `demo_tatami-pass`…). */
+  ref: z.string().max(80).optional(),
+  /** Idioma de la página que envió el formulario: decide el idioma de la confirmación al cliente. */
+  lang: z.enum(["es", "en"]).optional(),
 });
 
 type Lead = z.infer<typeof bodySchema> & { at: string; serviceLabel: string };
@@ -46,6 +54,7 @@ function renderText(lead: Lead): string {
     `Empresa:      ${lead.company || "—"}`,
     `Presupuesto:  ${lead.budget || "no indicado"}`,
     `Plazo:        ${lead.timeline || "no indicado"}`,
+    `Llegó por:    ${lead.source || "no indicado"}${lead.ref ? ` (${lead.ref})` : ""}`,
     `Recibido:     ${lead.at}`,
     "",
     lead.message,
@@ -61,7 +70,8 @@ async function resendSend(key: string, payload: Record<string, unknown>): Promis
   if (!res.ok) throw new Error(`Resend respondió ${res.status}`);
 }
 
-async function sendWithResend(lead: Lead): Promise<boolean> {
+/** `clientServiceLabel`: nombre del servicio en el idioma del cliente, para su confirmación. */
+async function sendWithResend(lead: Lead, clientServiceLabel: string): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEADS_TO_EMAIL;
   if (!key || !to) return false;
@@ -74,7 +84,8 @@ async function sendWithResend(lead: Lead): Promise<boolean> {
   // 2. La confirmación al cliente es cortesía: si falla, el lead ya llegó y no
   //    se le muestra un error a quien sí envió bien. Sus respuestas van a Jhoan.
   try {
-    const confirmation = leadConfirmationEmail(lead);
+    const lang = lead.lang ?? "es";
+    const confirmation = leadConfirmationEmail({ ...lead, serviceLabel: clientServiceLabel }, lang);
     await resendSend(key, { from, to: [lead.email], reply_to: to, ...confirmation });
   } catch (err) {
     console.error("[service-request] confirmación al cliente no enviada", err);
@@ -123,15 +134,28 @@ export async function POST(req: Request) {
   }
 
   const services = getCv().services;
-  const service = services.find((s) => s.id === parsed.data.serviceId);
+  // "not-sure": el visitante no sabe qué servicio necesita. Es un lead válido.
+  const service =
+    parsed.data.serviceId === NOT_SURE_ID
+      ? { title: "Por definir (pide orientación)" }
+      : services.find((s) => s.id === parsed.data.serviceId);
   if (!service) {
     return Response.json({ error: "Servicio no válido" }, { status: 422 });
   }
 
+  // La confirmación al cliente lleva el nombre del servicio en su idioma; el aviso
+  // a Jhoan, siempre en español.
+  const clientServiceLabel =
+    parsed.data.lang === "en"
+      ? parsed.data.serviceId === NOT_SURE_ID
+        ? "To be defined (asking for guidance)"
+        : (getCv("en").services.find((s) => s.id === parsed.data.serviceId)?.title ?? service.title)
+      : service.title;
+
   const lead: Lead = { ...parsed.data, at: new Date().toISOString(), serviceLabel: service.title };
 
   try {
-    const delivered = (await sendWithResend(lead)) || (await sendWithWebhook(lead));
+    const delivered = (await sendWithResend(lead, clientServiceLabel)) || (await sendWithWebhook(lead));
     if (!delivered) {
       // Sin canal configurado. Se responde explícito para que el formulario
       // ofrezca el mailto en vez de tragarse la solicitud.

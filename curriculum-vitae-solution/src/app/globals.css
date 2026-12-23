@@ -21,6 +21,9 @@
   --warning-ink: #a16207;
   --warning-border: rgba(245, 158, 11, 0.2);
   --warning-bg: rgba(245, 158, 11, 0.05);
+  --danger-ink: #b91c1c;
+  --danger-border: rgba(220, 38, 38, 0.25);
+  --danger-bg: rgba(220, 38, 38, 0.06);
 }
 
 .dark {
@@ -36,6 +39,9 @@
   --warning-ink: rgba(253, 230, 138, 0.85);
   --warning-border: rgba(245, 158, 11, 0.2);
   --warning-bg: rgba(245, 158, 11, 0.05);
+  --danger-ink: #fca5a5;
+  --danger-border: rgba(248, 113, 113, 0.3);
+  --danger-bg: rgba(248, 113, 113, 0.08);
 }
 
 @theme inline {
@@ -95,4 +101,11 @@ body::before {
   @page {
     margin: 12mm;
   }
+}
+
+/* Foco visible en todo lo interactivo. El outline del navegador casi no se ve
+ * sobre el lima ni en pills `rounded-full`; --accent-ink contrasta en ambos temas. */
+:where(a, button, select, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
 }

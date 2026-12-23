@@ -56,7 +56,7 @@
       "Mobile",
       "Full-stack"
     ],
-    "proofLine": "8+ años entregando producto · Agentic Systems · Mobile · Fintech · Pagos",
+    "proofLine": "8+ años entregando producto en producción · Agentic Systems · Fintech & pagos · Mobile · Full-stack",
     "brand": "jsburbano"
   },
   "professionalSummary": "Jhoan Burbano is an AI Product Engineer with 8+ years of software engineering experience, specializing in production AI systems, fintech, payments and mobile products. He combines product thinking, technical architecture and hands-on execution to take products from problem discovery to production.",
@@ -351,7 +351,7 @@
     },
     {
       "role": "Fullstack Engineer (Freelance)",
-      "company": "JSBurbano",
+      "company": "jsburbano",
       "period": "2016 — 2020",
       "description": "Construí múltiples productos fintech y sistemas transaccionales en web y mobile. Implementé flujos de pago, lógica de validación de transacciones y dashboards data-driven, entregando de punta a punta desde la definición de producto hasta producción.",
       "kind": "employment",
@@ -436,6 +436,24 @@
           "Un corrientazo vende casi todo en dos horas. Si el POS depende de internet o de una impresora, el servicio se cae justo cuando más importa.",
           "Mesa Lista corre dentro del local y usa lo que el restaurante ya tiene: la tablet o el PC, los celulares del equipo y la TV de cocina.",
           "Desde el primer día mide cada pantalla, así que las siguientes decisiones salen de datos del piloto y no de suposiciones."
+        ],
+        "impact": [
+          {
+            "value": "30–38",
+            "label": "pedidos cerrados por día de servicio (piloto, oct 2026)"
+          },
+          {
+            "value": "11 min",
+            "label": "comanda lista, mediana"
+          },
+          {
+            "value": "20 s",
+            "label": "tomar un pedido, mediana"
+          },
+          {
+            "value": "$0",
+            "label": "diferencia en los cierres de caja del piloto"
+          }
         ]
       },
       {
@@ -512,6 +530,20 @@
           "La acreditación de un nacional se hacía en papel y de memoria. Tatami Pass la convierte en credenciales con QR firmado y una puerta que valida en segundos.",
           "Cada nivel funciona sin el siguiente: si cae la nube sigue el host de la sede, y si cae el host cada scanner valida solo.",
           "Lo construí desde dentro del deporte: practico Taekwon-Do ITF, así que conozco el evento desde la fila y no desde un brief."
+        ],
+        "impact": [
+          {
+            "value": "309",
+            "label": "credenciales emitidas con QR firmado"
+          },
+          {
+            "value": "213",
+            "label": "competidores acreditados"
+          },
+          {
+            "value": "32",
+            "label": "jueces acreditados"
+          }
         ]
       },
       {
@@ -660,7 +692,7 @@
           "Docusaurus"
         ],
         "year": "2026",
-        "highlight": "SaaS ready",
+        "highlight": "Listo para operar",
         "category": "SaaS",
         "featured": true,
         "role": "AI Product Engineer · Founder build",
@@ -775,11 +807,11 @@
         "stack": [
           "Next.js",
           "TypeScript",
-          "Product marketing",
+          "Marketing de producto",
           "Waitlist"
         ],
         "year": "2026",
-        "highlight": "Fintech product",
+        "highlight": "Producto fintech",
         "category": "Fintech",
         "featured": true,
         "role": "AI Product Engineer · Product owner",
@@ -788,8 +820,8 @@
         "aiLeverage": "AI para iteración de copy de conversión y estructura de landing, con revisión humana estricta en cualquier afirmación financiera.",
         "outcomes": [
           "Dominio live fintru.co con funnel de waitlist",
-          "Narrativa clara diferenciada de “otra app de presupuesto”",
-          "Base lista para pricing founder y launch May 2026"
+          "Mensaje diferenciado de “otra app de presupuesto”: dos números diarios en vez de veinte métricas",
+          "Funnel de waitlist en vivo en fintru.co; integraciones bancarias pospuestas a propósito hasta validar el mensaje."
         ],
         "webUrl": "https://www.fintru.co",
         "repoUrl": "https://github.com/JhoanBurbano/fintru",
@@ -991,7 +1023,7 @@
       {
         "slug": "caucana-taekwondo",
         "title": "Academia Caucana de Taekwon-Do",
-        "description": "Sitio de academia real: historia competitiva, planes, galería e inscripción — presencia digital que convierte.",
+        "description": "Sitio de academia real: historia competitiva, planes, galería e inscripción — presencia digital pensada para inscribir.",
         "detailParagraphs": [
           "Cliente real en Popayán con trayectoria competitiva (títulos nacionales e internacionales). El sitio debía transmitir autoridad y facilitar inscripción.",
           "Estructura por trayectoria, planes de entrenamiento, logros y CTA claros — UX orientada a padres y adultos que deciden pagar mensualidad.",
@@ -1004,7 +1036,7 @@
           "Conversion"
         ],
         "year": "2025 — 2026",
-        "highlight": "Client delivery",
+        "highlight": "Cliente",
         "category": "Client",
         "featured": false,
         "role": "Product engineer · Freelance",
@@ -1243,7 +1275,7 @@
           "Product landing"
         ],
         "year": "2025",
-        "highlight": "Product marketing",
+        "highlight": "Marketing de producto",
         "category": "Product",
         "role": "AI Product Engineer",
         "problem": "Organizar partidos amateur sigue en WhatsApp y Excel: cancelaciones, sin historial y sin comunidad discovery.",
@@ -1277,7 +1309,7 @@
         "title": "Movelo",
         "description": "Marketplace de entregas locales: comercios + repartidores, rutas y WhatsApp — menos comisión abusiva.",
         "detailParagraphs": [
-          "Movelo habla a pequeños comercios cansados de platforms caras: valor en ruta, multiplataforma y notificaciones por WhatsApp.",
+          "Movelo habla a pequeños comercios cansados de plataformas caras: valor en ruta, multiplataforma y notificaciones por WhatsApp.",
           "Landing de captación dual (negocio / inversión) con métricas y demo CTA.",
           "Enfoque product engineer: mensaje de unit economics local antes de over-engineering de routing."
         ],
@@ -1287,10 +1319,10 @@
           "Marketplace narrative"
         ],
         "year": "2025",
-        "highlight": "Logistics product",
+        "highlight": "Producto logístico",
         "category": "Product",
         "role": "AI Product Engineer",
-        "problem": "Comercios locales dependen de apps con comisiones altas y poca control de última milla.",
+        "problem": "Comercios locales dependen de apps con comisiones altas y poco control de última milla.",
         "productApproach": "Posicioné la promesa en libertad operativa y costo: conectar oferta cercana, optimizar ruta y comunicar por el canal que el cliente ya usa (WhatsApp).",
         "aiLeverage": "AI para estructurar benefits, métricas y secciones dual-CTA sin diluir el mensaje core.",
         "outcomes": [
@@ -1323,7 +1355,7 @@
         "detailParagraphs": [
           "Como Product Engineer en LingoQuesto, uní visión de producto, diseño y build para un MVP de impacto en aprendizaje.",
           "El case documenta decisiones de alcance: qué se construye primero para validar aprendizaje, no solo features.",
-          "Puente entre experiencia “MVP launch” del CV y evidencia navegable."
+          "El alcance del MVP se decidió por lo que demuestra aprendizaje, no por la cantidad de contenido."
         ],
         "stack": [
           "Vue",
@@ -1332,7 +1364,7 @@
           "Case study"
         ],
         "year": "2025",
-        "highlight": "MVP launch",
+        "highlight": "MVP lanzado",
         "category": "Case",
         "role": "Product Engineer",
         "problem": "Productos EdTech fallan cuando priorizan contenido estático sobre loops de práctica y retención.",
@@ -1340,7 +1372,7 @@
         "aiLeverage": "Workflows AI para acelerar prototipado y documentación de case sin saltarse validación pedagógica.",
         "outcomes": [
           "Case desplegado en Vercel",
-          "Alineado a rol Product Engineer en experiencia",
+          "Alcance de MVP definido por loops de práctica, no por catálogo",
           "Stack Vue/TS de producto real"
         ],
         "webUrl": "https://lingoquesto-case.vercel.app",
@@ -1469,9 +1501,9 @@
         "productApproach": "Optimicé el camino crítico (descubrir → pedir → pagar → recibir) midiendo drop-offs y endureciendo edge cases.",
         "aiLeverage": "AI-assisted refactor y documentación de flujos críticos, con gate humano obligatorio en todo lo que toca pagos o persistencia.",
         "outcomes": [
-          "Mejor performance de onboarding",
-          "Mayor confiabilidad en flujos transaccionales",
-          "Patrones de equipo reutilizables"
+          "Toda acción con consecuencia económica es idempotente desde el cliente: un doble tap no crea dos órdenes.",
+          "Onboarding medido paso a paso antes de rediseñarlo.",
+          "Fronteras por feature que permiten al equipo entregar en paralelo."
         ],
         "webUrl": "https://www.cheaf.com",
         "appUrl": "https://apps.apple.com/co/app/cheaf-salva-comida-y-ahorra/id1527621516",
@@ -1656,7 +1688,7 @@
       "title": "Product Engineering / MVP",
       "description": "De un problema a un producto en producción: discovery, decisiones de alcance, arquitectura y ejecución, sin pasar por tres proveedores distintos.",
       "problem": "Tienes un problema claro y una lista de features que crece cada semana. Falta quien decida qué entra en la primera versión y se haga responsable de que funcione.",
-      "whatIDo": "Modelo el dominio, decido con vosotros qué NO se construye, y entrego un MVP que se puede operar y medir. La reducción es el trabajo, no un atajo.",
+      "whatIDo": "Modelo el dominio, decido contigo qué NO se construye, y entrego un MVP que se puede operar y medir. La reducción es el trabajo, no un atajo.",
       "deliverables": [
         "Discovery y modelado de dominio",
         "Alcance del MVP y lo que queda fuera, por escrito",
@@ -1732,7 +1764,7 @@
       "priceHint": "Workshop + implementación",
       "order": 6,
       "problem": "Tu equipo usa asistentes de AI de forma dispersa: cada persona con su método, sin criterio común sobre qué se delega y qué no.",
-      "whatIDo": "Monto los workflows, los playbooks y los límites — qué se automatiza y qué se queda con revisión humana — integrados en vuestro stack.",
+      "whatIDo": "Monto los workflows, los playbooks y los límites — qué se automatiza y qué se queda con revisión humana — integrados en tu stack.",
       "timeline": "2 – 6 semanas",
       "caseStudySlug": "multi-agent-product-system"
     },
@@ -1878,7 +1910,7 @@
           "href": "/services"
         },
         {
-          "label": "Case studies",
+          "label": "Casos",
           "href": "/projects"
         },
         {
@@ -1927,11 +1959,11 @@
     "intro": "No escribo una biografía: estas son las seis cosas que un equipo o un founder necesita saber antes de trabajar conmigo.",
     "pillars": [
       {
-        "title": "Builder",
+        "title": "Construyo",
         "body": "8+ años construyendo software que otras personas usan a diario, en web, mobile y backend. La mayor parte de ese tiempo en producto en producción, no en prototipos."
       },
       {
-        "title": "Product",
+        "title": "Producto",
         "body": "Discovery, decisiones y ejecución. Buena parte de mi trabajo es decidir qué no se construye: en Fintru eso significó pasar de 20+ métricas posibles a dos números accionables."
       },
       {
@@ -1939,15 +1971,15 @@
         "body": "La AI como multiplicador de producto e ingeniería, no como categoría aparte. Orquestación de agentes, tool calling, context engineering y human-in-the-loop aplicados al ciclo real de desarrollo."
       },
       {
-        "title": "High-stakes systems",
+        "title": "Sistemas donde fallar cuesta",
         "body": "Fintech, pagos y flujos transaccionales: BNPL, checkout, validación y riesgo. Siete pasarelas integradas en producción. Cuando hay dinero de por medio, el estado de fallo es parte del producto."
       },
       {
-        "title": "Domain-driven products",
+        "title": "Productos de dominio",
         "body": "Los productos que mejor me salen nacen de problemas que conozco de primera mano, no de un brief. Academy Manager y Boolgool salieron de operar y competir en un dominio, no de estudiarlo."
       },
       {
-        "title": "Leadership",
+        "title": "Liderazgo",
         "body": "Equipos, arquitectura y delivery. Cuatro roles con liderazgo técnico explícito: planear, revisar con criterio de riesgo y sostener límites entre features."
       }
     ],

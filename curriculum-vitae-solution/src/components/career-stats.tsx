@@ -1,6 +1,7 @@
 import type { CvCopy } from "@/types/cv";
 import { getAllProjects } from "@/lib/projects";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 /**
  * Production Proof (§5).
@@ -61,18 +62,19 @@ function countLiveProducts(cv: CvCopy): number {
     .length;
 }
 
-export function CareerStats({ cv }: { cv: CvCopy }) {
+export function CareerStats({ cv, lang }: { cv: CvCopy; lang: Locale }) {
+  const t = getDictionary(lang).stats;
   const stats = [
-    { value: String(countGateways(cv)), label: "pasarelas de pago integradas en producción" },
-    { value: String(countLeadRoles(cv)), label: "roles con liderazgo técnico de equipo" },
-    { value: String(countLiveProducts(cv)), label: "productos con dominio público en vivo" },
-    { value: String(cv.experience.length), label: "equipos y productos donde he construido" },
+    { value: String(countGateways(cv)), label: t.gateways },
+    { value: String(countLeadRoles(cv)), label: t.leadRoles },
+    { value: String(countLiveProducts(cv)), label: t.liveProducts },
+    { value: String(cv.experience.length), label: t.teams },
   ];
 
   return (
     <section className="border-b border-[var(--border)] bg-[var(--surface)]/40">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
-        <Eyebrow tone="muted">Experiencia en producción</Eyebrow>
+        <Eyebrow tone="muted">{t.eyebrow}</Eyebrow>
         <dl className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>

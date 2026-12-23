@@ -1,41 +1,47 @@
 import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import type { ServicePack } from "@/types/cv";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { getDictionary, localizePath, type Locale } from "@/lib/i18n";
 
-export function RequestServiceAside({ packs }: { packs: ServicePack[] }) {
+export function RequestServiceAside({ packs, lang }: { packs: ServicePack[]; lang: Locale }) {
+  const t = getDictionary(lang).aside;
   return (
     <aside className="flex flex-col gap-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
       <div>
-        <Eyebrow>Cómo funciona</Eyebrow>
+        <Eyebrow>{t.howItWorks}</Eyebrow>
         <ol className="mt-4 space-y-4 text-sm text-[var(--muted)]">
           <li className="flex gap-3">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-bold text-[var(--accent-fg)]">1</span>
             <span>
-              <strong className="text-[var(--fg)]">Elige</strong> el tipo de trabajo (pack o servicio del catálogo).
+              <strong className="text-[var(--fg)]">{t.step1Strong}</strong>
+              {t.step1}
             </span>
           </li>
           <li className="flex gap-3">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-xs font-bold text-[var(--fg)]">2</span>
             <span>
-              <strong className="text-[var(--fg)]">Detalla</strong> contexto, plazos y enlaces de referencia en el mensaje.
+              <strong className="text-[var(--fg)]">{t.step2Strong}</strong>
+              {t.step2}
             </span>
           </li>
           <li className="flex gap-3">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-xs font-bold text-[var(--fg)]">3</span>
             <span>
-              <strong className="text-[var(--fg)]">Envía</strong>; te respondo habitualmente en{" "}
-              <strong className="text-[var(--fg)]">24–48 h hábiles</strong> con siguientes pasos o preguntas puntuales.
+              <strong className="text-[var(--fg)]">{t.step3Strong}</strong>
+              {t.step3Before}{" "}
+              <strong className="text-[var(--fg)]">{t.step3Time}</strong>
+              {t.step3After}
             </span>
           </li>
         </ol>
       </div>
       <div className="border-t border-[var(--border)] pt-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Packs rápidos</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{t.quickPacks}</p>
         <ul className="mt-3 space-y-2">
           {packs.map((p) => (
             <li key={p.requestServiceId}>
               <ClarityTrackedLink
-                href={`/request-service?service=${encodeURIComponent(p.requestServiceId)}`}
+                href={localizePath(lang, `/request-service?service=${encodeURIComponent(p.requestServiceId)}`)}
                 clarityEventOnClick={`aside_pack_link_${p.requestServiceId.replace(/[^a-zA-Z0-9_-]/g, "_")}`}
                 className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm font-medium transition hover:border-[var(--accent)]/50 hover:text-[var(--accent-ink)]"
               >
@@ -49,14 +55,14 @@ export function RequestServiceAside({ packs }: { packs: ServicePack[] }) {
         </ul>
       </div>
       <p className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/80 p-4 text-xs leading-relaxed text-[var(--muted)]">
-        Los precios “desde” son orientativos. La propuesta económica y el alcance se formalizan por escrito antes de cualquier cobro.
+        {t.disclaimer}
       </p>
       <ClarityTrackedLink
-        href="/services"
+        href={localizePath(lang, "/services")}
         clarityEventOnClick="aside_back_to_services"
         className="text-center text-sm font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline"
       >
-        ← Ver todos los servicios
+        {t.backToServices}
       </ClarityTrackedLink>
     </aside>
   );

@@ -22,6 +22,8 @@ export const bodySchema = z.object({
   email: z.string().email().max(200),
   /** Desde qué post llegó, si aplica: dice qué tema convierte. */
   source: z.string().max(120).optional(),
+  /** Idioma del blog desde el que se suscribió: decide el idioma de la bienvenida. */
+  lang: z.enum(["es", "en"]).optional(),
 });
 
 async function resendPost(key: string, path: string, payload: Record<string, unknown>): Promise<void> {
@@ -54,9 +56,9 @@ async function addContact(email: string, source: string): Promise<void> {
   }
 }
 
-async function welcome(key: string, from: string, replyTo: string, email: string): Promise<void> {
+async function welcome(key: string, from: string, replyTo: string, email: string, lang: "es" | "en"): Promise<void> {
   try {
-    await resendPost(key, "/emails", { from, to: [email], reply_to: replyTo, ...subscribeWelcomeEmail() });
+    await resendPost(key, "/emails", { from, to: [email], reply_to: replyTo, ...subscribeWelcomeEmail(lang) });
   } catch (err) {
     console.error("[subscribe] bienvenida no enviada", err);
   }
@@ -89,7 +91,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Email inválido" }, { status: 422 });
   }
 
-  const { email, source = "blog" } = parsed.data;
+  const { email, source = "blog", lang = "es" } = parsed.data;
   const at = new Date().toISOString();
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEADS_TO_EMAIL;
@@ -106,7 +108,7 @@ export async function POST(req: Request) {
         text: `Email: ${email}\nOrigen: ${source}\nFecha: ${at}`,
       });
       // 2. Lista en Resend Contacts y bienvenida: cortesía, no bloquean.
-      await Promise.allSettled([addContact(email, source), welcome(key, from, to, email)]);
+      await Promise.allSettled([addContact(email, source), welcome(key, from, to, email, lang)]);
       return Response.json({ ok: true });
     }
 

@@ -1,11 +1,13 @@
 import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import type { ServicePack } from "@/types/cv";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { fmt, getDictionary, localizePath, type Locale } from "@/lib/i18n";
 
 /** Tarjeta compacta de pack (grid en /services) */
-export function ServicePackCard({ pack }: { pack: ServicePack }) {
-  const href = `/request-service?service=${encodeURIComponent(pack.requestServiceId)}`;
-  const cta = pack.ctaLabel ?? "Solicitar cotización";
+export function ServicePackCard({ pack, lang }: { pack: ServicePack; lang: Locale }) {
+  const t = getDictionary(lang).pack;
+  const href = localizePath(lang, `/request-service?service=${encodeURIComponent(pack.requestServiceId)}`);
+  const cta = pack.ctaLabel ?? t.defaultCta;
   const previewIncludes = pack.includes.slice(0, 4);
   const more = pack.includes.length > 4 ? pack.includes.length - 4 : 0;
 
@@ -28,15 +30,15 @@ export function ServicePackCard({ pack }: { pack: ServicePack }) {
               <span>{line}</span>
             </li>
           ))}
-          {more > 0 && <li className="text-xs italic text-[var(--muted)]">+{more} ítems en propuesta</li>}
+          {more > 0 && <li className="text-xs italic text-[var(--muted)]">{fmt(t.moreItems, { n: more })}</li>}
         </ul>
         <div className="mt-auto space-y-2 border-t border-[var(--border)] pt-4">
-          <Eyebrow size="sm" tone="muted" tracking="label">Desde</Eyebrow>
+          <Eyebrow size="sm" tone="muted" tracking="label">{t.from}</Eyebrow>
           <p className="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--accent-ink)]">{pack.startingPrice}</p>
           {pack.priceNote && <p className="text-eyebrow leading-snug text-[var(--muted)]">{pack.priceNote}</p>}
         </div>
         <div className="rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] p-3">
-          <Eyebrow size="sm" tone="warning" tracking="label">Cotización</Eyebrow>
+          <Eyebrow size="sm" tone="warning" tracking="label">{t.quote}</Eyebrow>
           <p className="mt-1 line-clamp-4 text-eyebrow leading-relaxed text-[var(--muted)]">{pack.disclaimer}</p>
         </div>
         <ClarityTrackedLink

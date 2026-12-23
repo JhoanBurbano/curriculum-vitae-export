@@ -36,6 +36,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // La raíz de la app es `app/[lang]` (dos idiomas): no hay un layout raíz único
+  // con el que componer el 404 de URLs que no coinciden con nada.
+  experimental: {
+    globalNotFound: true,
+  },
   turbopack: {
     root: process.cwd(),
   },
