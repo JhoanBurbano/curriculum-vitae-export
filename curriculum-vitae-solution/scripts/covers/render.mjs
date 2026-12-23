@@ -84,20 +84,20 @@ const node = (x, y, label, sub, on = false) =>
 
 const covers = {
   // Montados en local con datos de demo (ver docs/auditorias/ux-ui-productos.md).
+  // Restaurante ficticio «Fonda de Ejemplo» de `npm run demo`: sus cifras
+  // son de práctica y el panel las marca como datos de demostración.
   "mesa-lista": () =>
     app(
       "mesa-lista",
-      // Sin el panel de admin: con la marca del restaurante, sus cifras de
-      // demo se leerían como ventas reales, y esas no se publican.
-      ["kitchen-tv.png"],
-      ["waiter-order-menu.png", "waiter-order.png", "waiter-tables.png", "cashier-checkout-breb.png"],
+      ["kitchen-tv.png", "admin-dashboard.png"],
+      ["waiter-tables.png", "waiter-order.png", "cashier-checkout.png"],
       [76, 14],
       { statusBar: false },
     ),
   "tatami-pass": () => app(
     "tatami-pass",
     ["admin-dashboard.png", "admin-alerts.png", "admin-credentials.png"],
-    ["scanner-valid.png", "scanner-denied.png", "scanner-valid.png"],
+    ["scanner-valid.png", "scanner-passback.png", "scanner-denied.png", "scanner-tampered.png"],
     [70, 12],
     { statusBar: false },
   ),
@@ -220,7 +220,14 @@ const covers = {
   "team-black": () => stage("team-black"),
   sportiva: () => stage("sportiva"),
   movelo: () => stage("movelo"),
-  "lingoquesto-case": () => stage("lingoquesto-case"),
+  // El backend ya no existe: se graba el modo demo (/demo?to=…&demo).
+  "lingoquesto-case": () =>
+    app(
+      "lingoquesto-case",
+      ["desktop-dashboard.png", "desktop-oral-practice.png", "desktop-achievements.png"],
+      ["phone-oral-practice.png", "phone-dashboard.png"],
+      [74, 16],
+    ),
   "portfolio-cv-next": () => stage("portfolio-cv-next"),
 };
 

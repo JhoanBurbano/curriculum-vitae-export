@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-23 — Portadas regrabadas tras el pulido de cada producto
+
+Rama `feat/portadas-v3`. Cada producto pasó por su auditoría UX/UI en su propio repo; las portadas y galerías se regrabaron con esas versiones.
+
+- **Sitios en vivo** (Academy Manager, Fintru, Caucana, TEAM BLACK, Sportiva, Movelo y este portfolio): recapturados con `?demo`, que oculta el aviso de consentimiento y los flotantes.
+- **Mesa Lista:** grabada desde `npm run demo` de `mesa-lista-pos`, con el restaurante ficticio «Fonda de Ejemplo». Ya no lleva la marca de Donde Blanca, así que la portada y la galería suman el panel del dueño, que se marca como datos de demostración.
+- **Tatami Pass:** grabado desde su modo demo (2.000 personas inventadas). El teléfono recorre los cuatro estados del scanner: válido, anti-passback, anulada y firma alterada. La credencial impresa sale de la galería hasta grabar la plantilla nueva.
+- **LingoQuesto:** su backend ya no existe; la portada y la galería son del modo demo (panel del profesor, práctica oral y logros).
+- `capture.mjs`, `render.mjs` y `gallery.mjs` actualizados; cómo regrabar cada producto en `scripts/covers/README.md`.
+
 ## 2026-12-23 — Hallazgos de las auditorías sin datos del dueño
 
 Rama `claude/ajustes-auditorias-a15c1c`. Detalle por hallazgo en [auditorias/README.md](auditorias/README.md).

@@ -419,35 +419,41 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/mesa-lista/cover-e8e4feb3.webp",
+          "src": "/projects/mesa-lista/cover-23bf9c5c.webp",
           "alt": "La pantalla de cocina de Mesa Lista con pedidos por mesa, y la app del mesero armando un menú del día",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/mesa-lista/cover-e8e4feb3.mp4",
-          "videoSmall": "/projects/mesa-lista/cover-e8e4feb3-sm.mp4"
+          "video": "/projects/mesa-lista/cover-23bf9c5c.mp4",
+          "videoSmall": "/projects/mesa-lista/cover-23bf9c5c-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/mesa-lista/shot-cocina-27749988.webp",
+            "src": "/projects/mesa-lista/shot-cocina-64dc22f4.webp",
             "alt": "TV de cocina con las comandas por mesa y los minutos de cada una",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/mesa-lista/shot-mesero-862efa04.webp",
-            "alt": "Pedido de una mesa en el celular del mesero, con el menú del día y los especiales",
-            "width": 1170,
-            "height": 2532
+            "src": "/projects/mesa-lista/shot-panel-e48d0aee.webp",
+            "alt": "Panel del dueño con ventas, tiempos de cocina y menús del día (restaurante y datos de demostración)",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/mesa-lista/shot-mesas-49cd8b8f.webp",
+            "src": "/projects/mesa-lista/shot-mesas-dab6512e.webp",
             "alt": "Mapa de mesas con el estado de cada una: en cocina, lista para servir, por cobrar",
             "width": 1170,
             "height": 2532
           },
           {
-            "src": "/projects/mesa-lista/shot-cobro-91f60246.webp",
-            "alt": "Cobro con el QR de Bre-B en pantalla",
+            "src": "/projects/mesa-lista/shot-mesero-ff5ef570.webp",
+            "alt": "Pedido de una mesa en el celular del mesero, con el menú del día y los especiales",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/mesa-lista/shot-cobro-e8b84123.webp",
+            "alt": "Cobro con Bre-B, efectivo o datáfono, cuenta dividida y propina voluntaria",
             "width": 1170,
             "height": 2532
           }
@@ -533,43 +539,55 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/tatami-pass/cover-7e49e2c4.webp",
+          "src": "/projects/tatami-pass/cover-8dfd3b49.webp",
           "alt": "Credencial impresa del Campeonato Nacional junto al scanner de puerta que la valida en verde",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/tatami-pass/cover-7e49e2c4.mp4",
-          "videoSmall": "/projects/tatami-pass/cover-7e49e2c4-sm.mp4"
+          "video": "/projects/tatami-pass/cover-8dfd3b49.mp4",
+          "videoSmall": "/projects/tatami-pass/cover-8dfd3b49-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/tatami-pass/shot-valida-8efdb1f5.webp",
-            "alt": "Scanner de puerta: credencial válida, en verde, verificada sin red",
+            "src": "/projects/tatami-pass/shot-valida-ae986cf1.webp",
+            "alt": "Scanner de puerta: credencial válida, en verde, con foto, rol y club, verificada sin red",
             "width": 1170,
             "height": 2532
           },
           {
-            "src": "/projects/tatami-pass/shot-rechazo-97aeb84e.webp",
-            "alt": "Scanner de puerta: credencial anulada, en rojo, con autorización de supervisor",
+            "src": "/projects/tatami-pass/shot-antipassback-ba2cb695.webp",
+            "alt": "Scanner de puerta: la credencial ya entró y no registró salida",
             "width": 1170,
             "height": 2532
           },
           {
-            "src": "/projects/tatami-pass/shot-puertas-f48691f3.webp",
-            "alt": "Puertas en vivo: ingresos, ritmo por minuto y estado de cada scanner",
+            "src": "/projects/tatami-pass/shot-anulada-f1069970.webp",
+            "alt": "Scanner de puerta: credencial anulada por la organización",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/tatami-pass/shot-alterada-f1807598.webp",
+            "alt": "Scanner de puerta: la firma del QR no es válida",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/tatami-pass/shot-puertas-65488695.webp",
+            "alt": "Puertas en vivo: personas que entraron, ritmo por minuto y estado de cada scanner",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/tatami-pass/shot-alertas-dcb966d4.webp",
-            "alt": "Alertas: credencial usada en dos puertas e ingresos manuales con motivo",
+            "src": "/projects/tatami-pass/shot-alertas-61be1478.webp",
+            "alt": "Alertas: credencial usada en dos puertas, ingresos manuales y scanners sin conexión",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/tatami-pass/shot-credencial-25e2352b.webp",
-            "alt": "Credencial impresa con banda por rol y QR firmado (datos de demostración)",
-            "width": 2363,
-            "height": 3544
+            "src": "/projects/tatami-pass/shot-dispositivos-b5de8d86.webp",
+            "alt": "Dispositivos: scanners enrolados, su zona y su última conexión",
+            "width": 2400,
+            "height": 1500
           }
         ],
         "detailParagraphs": [
@@ -835,22 +853,22 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/academy-manager/cover-f9f4adcd.webp",
+          "src": "/projects/academy-manager/cover-5f199446.webp",
           "alt": "Landing de Mi Academia: “El sistema operativo de tu academia”, con métricas de uso — en escritorio y en el celular",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/academy-manager/cover-f9f4adcd.mp4",
-          "videoSmall": "/projects/academy-manager/cover-f9f4adcd-sm.mp4"
+          "video": "/projects/academy-manager/cover-5f199446.mp4",
+          "videoSmall": "/projects/academy-manager/cover-5f199446-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/academy-manager/shot-escritorio-42437c12.webp",
+            "src": "/projects/academy-manager/shot-escritorio-25f71c93.webp",
             "alt": "Academy Manager: primera pantalla en escritorio",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/academy-manager/shot-celular-c12e351c.webp",
+            "src": "/projects/academy-manager/shot-celular-98241ea0.webp",
             "alt": "Academy Manager: primera pantalla en el celular",
             "width": 1170,
             "height": 2532
@@ -952,22 +970,22 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/fintru/cover-a7287e35.webp",
+          "src": "/projects/fintru/cover-779b7202.webp",
           "alt": "Landing de Fintru con el mensaje principal y la lista de espera — en escritorio y en el celular",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/fintru/cover-a7287e35.mp4",
-          "videoSmall": "/projects/fintru/cover-a7287e35-sm.mp4"
+          "video": "/projects/fintru/cover-779b7202.mp4",
+          "videoSmall": "/projects/fintru/cover-779b7202-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/fintru/shot-escritorio-e8a9fee5.webp",
+            "src": "/projects/fintru/shot-escritorio-b00b2248.webp",
             "alt": "Fintru: primera pantalla en escritorio",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/fintru/shot-celular-5f810624.webp",
+            "src": "/projects/fintru/shot-celular-f3dff5c0.webp",
             "alt": "Fintru: primera pantalla en el celular",
             "width": 1170,
             "height": 2532
@@ -1179,22 +1197,22 @@
         "tier": 3,
         "spotlight": false,
         "cover": {
-          "src": "/projects/caucana-taekwondo/cover-73f793dc.webp",
+          "src": "/projects/caucana-taekwondo/cover-d57a5dd3.webp",
           "alt": "Home de la Academia Caucana de Taekwon-Do con estudiantes, logros y reserva de clase — en escritorio y en el celular",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/caucana-taekwondo/cover-73f793dc.mp4",
-          "videoSmall": "/projects/caucana-taekwondo/cover-73f793dc-sm.mp4"
+          "video": "/projects/caucana-taekwondo/cover-d57a5dd3.mp4",
+          "videoSmall": "/projects/caucana-taekwondo/cover-d57a5dd3-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/caucana-taekwondo/shot-escritorio-da3a763b.webp",
+            "src": "/projects/caucana-taekwondo/shot-escritorio-81b352cf.webp",
             "alt": "Academia Caucana de Taekwon-Do: primera pantalla en escritorio",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/caucana-taekwondo/shot-celular-1c75277a.webp",
+            "src": "/projects/caucana-taekwondo/shot-celular-76e379d3.webp",
             "alt": "Academia Caucana de Taekwon-Do: primera pantalla en el celular",
             "width": 1170,
             "height": 2532
@@ -1324,22 +1342,22 @@
         "spotlight": false,
         "tier": 3,
         "cover": {
-          "src": "/projects/team-black/cover-f305c309.webp",
+          "src": "/projects/team-black/cover-53aa6bc2.webp",
           "alt": "Landing de TEAM BLACK: “El boxeo no se mira, se entrena” — en escritorio y en el celular",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/team-black/cover-f305c309.mp4",
-          "videoSmall": "/projects/team-black/cover-f305c309-sm.mp4"
+          "video": "/projects/team-black/cover-53aa6bc2.mp4",
+          "videoSmall": "/projects/team-black/cover-53aa6bc2-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/team-black/shot-escritorio-ac418511.webp",
+            "src": "/projects/team-black/shot-escritorio-6bb5772d.webp",
             "alt": "TEAM BLACK: primera pantalla en escritorio",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/team-black/shot-celular-d1933ee3.webp",
+            "src": "/projects/team-black/shot-celular-db8f268a.webp",
             "alt": "TEAM BLACK: primera pantalla en el celular",
             "width": 1170,
             "height": 2532
@@ -1376,22 +1394,22 @@
         "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/sportiva/cover-9fd2e05b.webp",
+          "src": "/projects/sportiva/cover-c0e1a71f.webp",
           "alt": "Landing de Sportiva con el mockup de la app — en escritorio y en el celular",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/sportiva/cover-9fd2e05b.mp4",
-          "videoSmall": "/projects/sportiva/cover-9fd2e05b-sm.mp4"
+          "video": "/projects/sportiva/cover-c0e1a71f.mp4",
+          "videoSmall": "/projects/sportiva/cover-c0e1a71f-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/sportiva/shot-escritorio-389b0166.webp",
+            "src": "/projects/sportiva/shot-escritorio-814cd0c0.webp",
             "alt": "Sportiva: primera pantalla en escritorio",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/sportiva/shot-celular-a0f3eaab.webp",
+            "src": "/projects/sportiva/shot-celular-8a1fef95.webp",
             "alt": "Sportiva: primera pantalla en el celular",
             "width": 1170,
             "height": 2532
@@ -1428,22 +1446,22 @@
         "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/movelo/cover-508d9b58.webp",
+          "src": "/projects/movelo/cover-1803848f.webp",
           "alt": "Landing de Movelo: entregas más rápidas para comercios — en escritorio y en el celular",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/movelo/cover-508d9b58.mp4",
-          "videoSmall": "/projects/movelo/cover-508d9b58-sm.mp4"
+          "video": "/projects/movelo/cover-1803848f.mp4",
+          "videoSmall": "/projects/movelo/cover-1803848f-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/movelo/shot-escritorio-343a7d15.webp",
+            "src": "/projects/movelo/shot-escritorio-6efada99.webp",
             "alt": "Movelo: primera pantalla en escritorio",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/movelo/shot-celular-1bd89740.webp",
+            "src": "/projects/movelo/shot-celular-9ac2c5e7.webp",
             "alt": "Movelo: primera pantalla en el celular",
             "width": 1170,
             "height": 2532
@@ -1481,23 +1499,35 @@
         "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
         "tier": 3,
         "cover": {
-          "src": "/projects/lingoquesto-case/cover-21f47c2b.webp",
+          "src": "/projects/lingoquesto-case/cover-99bbd8d4.webp",
           "alt": "Pantalla de acceso de LingoQuesto — en escritorio y en el celular",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/lingoquesto-case/cover-21f47c2b.mp4",
-          "videoSmall": "/projects/lingoquesto-case/cover-21f47c2b-sm.mp4"
+          "video": "/projects/lingoquesto-case/cover-99bbd8d4.mp4",
+          "videoSmall": "/projects/lingoquesto-case/cover-99bbd8d4-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/lingoquesto-case/shot-escritorio-4f70907b.webp",
-            "alt": "LingoQuesto: primera pantalla en escritorio",
+            "src": "/projects/lingoquesto-case/shot-panel-a65b4400.webp",
+            "alt": "Panel del profesor con el progreso de cada estudiante (modo demo)",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/lingoquesto-case/shot-celular-48e32929.webp",
-            "alt": "LingoQuesto: primera pantalla en el celular",
+            "src": "/projects/lingoquesto-case/shot-practica-oral-53d5ac27.webp",
+            "alt": "Práctica oral por voz en sala grupal (modo demo)",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/lingoquesto-case/shot-logros-3cbb1d4c.webp",
+            "alt": "Sistema de logros e insignias (modo demo)",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/lingoquesto-case/shot-practica-movil-d238b778.webp",
+            "alt": "Práctica oral en el celular (modo demo)",
             "width": 1170,
             "height": 2532
           }
@@ -1578,22 +1608,22 @@
         "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
         "tier": 3,
         "cover": {
-          "src": "/projects/portfolio-cv-next/cover-e4bf249e.webp",
+          "src": "/projects/portfolio-cv-next/cover-8f880e20.webp",
           "alt": "Home de jsburbano.dev en tema oscuro — en escritorio y en el celular",
           "width": 1600,
           "height": 1000,
-          "video": "/projects/portfolio-cv-next/cover-e4bf249e.mp4",
-          "videoSmall": "/projects/portfolio-cv-next/cover-e4bf249e-sm.mp4"
+          "video": "/projects/portfolio-cv-next/cover-8f880e20.mp4",
+          "videoSmall": "/projects/portfolio-cv-next/cover-8f880e20-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/portfolio-cv-next/shot-escritorio-fefa534f.webp",
+            "src": "/projects/portfolio-cv-next/shot-escritorio-de8caf6a.webp",
             "alt": "Portfolio & presencia web: primera pantalla en escritorio",
             "width": 2400,
             "height": 1500
           },
           {
-            "src": "/projects/portfolio-cv-next/shot-celular-ccc12d80.webp",
+            "src": "/projects/portfolio-cv-next/shot-celular-3df3052c.webp",
             "alt": "Portfolio & presencia web: primera pantalla en el celular",
             "width": 1170,
             "height": 2532

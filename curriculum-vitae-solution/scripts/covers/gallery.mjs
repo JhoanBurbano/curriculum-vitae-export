@@ -38,19 +38,28 @@ const LIVE = {
 
 /** Pantallas elegidas de los productos montados en local. */
 const APPS = {
-  // Sin el panel de admin: sus cifras de demo se leerían como ventas reales del restaurante.
+  // «Fonda de Ejemplo» es ficticio: sus cifras son de práctica, nunca de un restaurante real.
   "mesa-lista": [
     ["kitchen-tv.png", "cocina", "TV de cocina con las comandas por mesa y los minutos de cada una", "Kitchen display with orders by table and how long each has waited"],
-    ["waiter-order-menu.png", "mesero", "Pedido de una mesa en el celular del mesero, con el menú del día y los especiales", "A table's order on the waiter's phone, with the lunch menu and specials"],
+    ["admin-dashboard.png", "panel", "Panel del dueño con ventas, tiempos de cocina y menús del día (restaurante y datos de demostración)", "Owner dashboard with sales, kitchen times and daily menus (demo restaurant and data)"],
     ["waiter-tables.png", "mesas", "Mapa de mesas con el estado de cada una: en cocina, lista para servir, por cobrar", "Table map with each table's state: in the kitchen, ready to serve, waiting to pay"],
-    ["cashier-checkout-breb.png", "cobro", "Cobro con el QR de Bre-B en pantalla", "Checkout with the Bre-B QR code on screen"],
+    ["waiter-order.png", "mesero", "Pedido de una mesa en el celular del mesero, con el menú del día y los especiales", "A table's order on the waiter's phone, with the lunch menu and specials"],
+    ["cashier-checkout.png", "cobro", "Cobro con Bre-B, efectivo o datáfono, cuenta dividida y propina voluntaria", "Checkout with Bre-B, cash or card, split bill and optional tip"],
   ],
   "tatami-pass": [
-    ["scanner-valid.png", "valida", "Scanner de puerta: credencial válida, en verde, verificada sin red", "Gate scanner: valid credential, in green, verified offline"],
-    ["scanner-denied.png", "rechazo", "Scanner de puerta: credencial anulada, en rojo, con autorización de supervisor", "Gate scanner: revoked credential, in red, with supervisor override"],
-    ["admin-dashboard.png", "puertas", "Puertas en vivo: ingresos, ritmo por minuto y estado de cada scanner", "Live gates: entries, rate per minute and each scanner's status"],
-    ["admin-alerts.png", "alertas", "Alertas: credencial usada en dos puertas e ingresos manuales con motivo", "Alerts: a credential used at two gates and manual entries with a reason"],
-    ["credential.png", "credencial", "Credencial impresa con banda por rol y QR firmado (datos de demostración)", "Printed credential with a role band and a signed QR code (demo data)"],
+    ["scanner-valid.png", "valida", "Scanner de puerta: credencial válida, en verde, con foto, rol y club, verificada sin red", "Gate scanner: valid credential, in green, with photo, role and club, verified offline"],
+    ["scanner-passback.png", "antipassback", "Scanner de puerta: la credencial ya entró y no registró salida", "Gate scanner: the credential already entered and never checked out"],
+    ["scanner-denied.png", "anulada", "Scanner de puerta: credencial anulada por la organización", "Gate scanner: credential revoked by the organizers"],
+    ["scanner-tampered.png", "alterada", "Scanner de puerta: la firma del QR no es válida", "Gate scanner: the QR signature is not valid"],
+    ["admin-dashboard.png", "puertas", "Puertas en vivo: personas que entraron, ritmo por minuto y estado de cada scanner", "Live gates: people who entered, rate per minute and each scanner's status"],
+    ["admin-alerts.png", "alertas", "Alertas: credencial usada en dos puertas, ingresos manuales y scanners sin conexión", "Alerts: a credential used at two gates, manual entries and offline scanners"],
+    ["admin-devices.png", "dispositivos", "Dispositivos: scanners enrolados, su zona y su última conexión", "Devices: enrolled scanners, their zone and last connection"],
+  ],
+  "lingoquesto-case": [
+    ["desktop-dashboard.png", "panel", "Panel del profesor con el progreso de cada estudiante (modo demo)", "Teacher dashboard with each student's progress (demo mode)"],
+    ["desktop-oral-practice.png", "practica-oral", "Práctica oral por voz en sala grupal (modo demo)", "Voice speaking practice in a group room (demo mode)"],
+    ["desktop-achievements.png", "logros", "Sistema de logros e insignias (modo demo)", "Achievements and badges (demo mode)"],
+    ["phone-oral-practice.png", "practica-movil", "Práctica oral en el celular (modo demo)", "Speaking practice on mobile (demo mode)"],
   ],
 };
 

@@ -2,6 +2,8 @@
  * Captura los productos en vivo para las portadas en video:
  * `node scripts/covers/capture.mjs [slug…] [--out dir]`.
  *
+ * `?demo` oculta el aviso de consentimiento y los flotantes de cada producto.
+ *
  * Por cada sitio guarda, en escritorio (1440×900 @2x) y en móvil (390×844 @3x):
  * - `<device>-header.png`: la barra fija de arriba si es opaca (en el video
  *   se queda arriba mientras la página se desplaza);
@@ -16,13 +18,13 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 export const SITES = {
-  "academy-manager": "https://academy-manager.jsburbano.dev",
-  fintru: "https://www.fintru.co",
+  "academy-manager": "https://academy-manager.jsburbano.dev/?demo",
+  fintru: "https://www.fintru.co/?demo",
   "caucana-taekwondo": "https://www.caucanadetaekwondo.com",
-  "team-black": "https://team-black-mocha.vercel.app",
-  sportiva: "https://sportiva-landing.vercel.app",
-  movelo: "https://movelo-landing.vercel.app",
-  "lingoquesto-case": "https://lingoquesto-case.vercel.app",
+  "team-black": "https://team-black-mocha.vercel.app/?demo",
+  sportiva: "https://sportiva-landing.vercel.app/?demo",
+  movelo: "https://movelo-landing.vercel.app/?demo",
+  "lingoquesto-case": "https://lingoquesto-case.vercel.app/welcome?demo",
   "portfolio-cv-next": "https://www.jsburbano.dev",
 };
 
