@@ -292,6 +292,11 @@ export interface CvCopy {
      * mucho mejor porque cuesta 15 segundos.
      */
     bookingUrl?: string;
+    /**
+     * Nombre de la marca (wordmark junto al isotipo JS). La persona es
+     * nameLine1 + nameLine2; la marca es esto. Ver docs/BRAND.md.
+     */
+    brand?: string;
   };
   professionalSummary: string;
   /** Soft skills (CV y secciones que lean este campo) */

@@ -32,16 +32,17 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(base),
     title: {
       default: c.seo.title,
-      template: `%s · ${c.header.nameLine1} ${c.header.nameLine2}`,
+      // La marca firma cada página; la persona va en el título por defecto (docs/BRAND.md).
+      template: `%s · ${c.header.brand ?? "jsburbano"}`,
     },
     description: c.seo.description,
     keywords: c.seo.keywords,
-    authors: [{ name: `${c.header.nameLine1} ${c.header.nameLine2}` }],
+    authors: [{ name: c.seo.title.split(" — ")[0] }],
     openGraph: {
       type: "website",
       locale: c.seo.locale,
       url: base,
-      siteName: c.seo.title,
+      siteName: c.header.brand ?? "jsburbano",
       title: c.seo.title,
       description: c.seo.description,
     },

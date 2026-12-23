@@ -3,14 +3,13 @@ import { PageMotion } from "@/providers/page-motion";
 import { HeroHome } from "@/components/hero-home";
 import { AudienceRoutes } from "@/components/audience-routes";
 import { FlagshipCases } from "@/components/flagship-cases";
-import { AcademiesLine } from "@/components/academies-line";
 import { CareerProgression } from "@/components/career-progression";
 import { FinalCta } from "@/components/final-cta";
 import { PostCard } from "@/components/blog/post-card";
 import { Testimonials } from "@/components/testimonials";
 import { CareerStats } from "@/components/career-stats";
 import { getCv, getSummaryEs } from "@/lib/cv";
-import { getAllProjects, getFlagshipProjects } from "@/lib/projects";
+import { getFlagshipProjects } from "@/lib/projects";
 import { getAllPosts } from "@/lib/blog";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { TextLink } from "@/components/ui/text-link";
@@ -29,11 +28,6 @@ export default function HomePage() {
   // Los tres servicios de cabecera; el resto vive en /services.
   const topServices = c.services.slice(0, 3);
   const gateways = c.tools.find((t) => t.category === "Payment gateways")?.items ?? [];
-  // La vertical de academias, en el orden en que ocurrió: encargo → producto → encargo.
-  const bySlug = new Map(getAllProjects(c).map((p) => [p.slug, p]));
-  const academyCases = ["caucana-taekwondo", "academy-manager", "team-black"]
-    .map((slug) => bySlug.get(slug))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <PageMotion>
@@ -48,11 +42,12 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <Eyebrow>Casos destacados</Eyebrow>
             <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold sm:text-3xl">
-              Cuatro casos que sostienen lo que digo
+              Casos que sostienen lo que digo
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-              AI aplicada, mobile en producción, SaaS de dominio y producto fintech. Uno por
-              cada afirmación del titular.
+              Software en producción con usuarios reales: un POS que vende sin internet, la
+              acreditación de un campeonato nacional, mobile con dinero real, AI aplicada y
+              producto fintech.
             </p>
           </div>
           <TextLink href="/projects" arrow>
@@ -117,7 +112,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <AcademiesLine cases={academyCases} />
 
       <CareerProgression stages={c.careerProgression} />
 

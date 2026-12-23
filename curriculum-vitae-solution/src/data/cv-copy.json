@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Jhoan Burbano — AI Product Engineer",
-    "description": "AI Product Engineer. Llevo productos de AI, fintech y mobile del problema a producción: discovery, arquitectura, código, AI workflows y deployment. 8+ años construyendo sistemas donde el dinero es real.",
+    "description": "jsburbano · Jhoan Burbano, AI Product Engineer. Llevo tu producto del problema a producción: AI, pagos y mobile. Discovery, arquitectura, código, AI workflows y deployment, con 8+ años construyendo sistemas donde el dinero es real.",
     "siteUrl": "https://www.jsburbano.dev",
     "locale": "es_CO",
     "keywords": [
@@ -47,7 +47,7 @@
         "url": "https://linkedin.com/in/jsburbano"
       }
     ],
-    "promise": "Construyo producto de AI, fintech y mobile que llega a producción.",
+    "promise": "Llevo tu producto del problema a producción: AI, pagos y mobile.",
     "bookingUrl": "https://calendly.com/jsburbano/30min",
     "role": "AI Product Engineer",
     "specialties": [
@@ -56,7 +56,8 @@
       "Mobile",
       "Full-stack"
     ],
-    "proofLine": "8+ años entregando producto · Agentic Systems · Mobile · Fintech · Pagos"
+    "proofLine": "8+ años entregando producto · Agentic Systems · Mobile · Fintech · Pagos",
+    "brand": "jsburbano"
   },
   "professionalSummary": "Jhoan Burbano is an AI Product Engineer with 8+ years of software engineering experience, specializing in production AI systems, fintech, payments and mobile products. He combines product thinking, technical architecture and hands-on execution to take products from problem discovery to production.",
   "softSkills": [
@@ -361,6 +362,158 @@
   ],
   "projects": {
     "web": [
+      {
+        "slug": "mesa-lista",
+        "title": "Mesa Lista — POS offline-first para restaurantes",
+        "description": "POS que corre en la tablet del local y se usa desde los celulares y la TV del equipo. Vende sin internet. En producción en el restaurante Donde Blanca (Popayán) desde octubre de 2026.",
+        "overview": "Un POS para restaurantes de almuerzo de 6 a 30 mesas que no depende de internet, impresora ni PC nuevo. Primer cliente en producción: Donde Blanca, en Popayán, que paga soporte mensual.",
+        "context": "Los POS de nube (Siigo, Loggro, Alegra) exigen internet estable, impresora y PC, y no entienden cómo opera un corrientazo: menú del día rotativo, tiqueteras, pagos mixtos Bre-B/efectivo y una cuarta parte de pedidos para llevar. La mayoría de estos locales sigue en papel.",
+        "problem": "El negocio vive en una ventana de dos horas. Si el sistema se cae o depende de la red del operador, el servicio se detiene y el local vuelve al papel.",
+        "users": [
+          "Meseros que toman pedidos desde su celular",
+          "Cocina, que trabaja desde una TV (KDS)",
+          "Cajero y dueño, que cobran, cierran caja y ven el resumen del día"
+        ],
+        "constraints": [
+          "Funcionar sin internet: la venta no puede depender de la nube.",
+          "Cero hardware nuevo: tablet o PC del local, los celulares del equipo y las TVs que ya existen.",
+          "Instalación sin tocar el router del operador."
+        ],
+        "role": "AI Product Engineer · Product owner y desarrollo end-to-end",
+        "productApproach": "Local-first: el servidor corre en el local con SQLite y sincroniza a la nube cuando hay internet. Pedido en tres toques, KDS en la TV de cocina emparejada por QR, y reglas propias del corrientazo (menú del día, agotados por opción, tiqueteras, encargos).",
+        "productDecisions": [
+          "Local-first en vez de nube: el local vende aunque se caiga internet.",
+          "Celulares y TVs existentes en vez de hardware propietario: cero inversión para el cliente.",
+          "Medir desde el día uno: eventos de producto en cada pantalla para decidir con datos, no con opiniones.",
+          "Validar con 5 locales pagando antes de invertir en multi-tenant o marketing."
+        ],
+        "architecture": "Servidor Node.js + SQLite en el local · PWA para celulares, cocina (KDS) y TV de sala · sync a la nube, copias cifradas y versiones firmadas · analítica de eventos local exportable a CSV.",
+        "aiLeverage": "Desarrollo con flujo agentic (spec, código, revisión y pruebas E2E) y decisiones documentadas en RFCs y ADRs. La IA acelera la construcción; las decisiones de producto salen de los datos del piloto.",
+        "challenges": [
+          "Emparejar TVs y celulares sin que nadie escriba direcciones IP ni códigos en la TV.",
+          "Pagos mixtos, cuenta dividida y tiqueteras sin frenar a un cajero en hora pico.",
+          "Publicar versiones a un local en producción sin interrumpir el servicio (canario de 48 h)."
+        ],
+        "outcomes": [
+          "En producción en Donde Blanca desde el 3 de octubre de 2026, con un cliente que paga soporte mensual.",
+          "Piloto: 30 a 38 pedidos cerrados por día de servicio y comanda lista en 11 min (mediana).",
+          "Tomar un pedido toma 20 s de mediana; 68 % de los pagos entran por Bre-B.",
+          "Caja cuadrada: $0 de diferencia en los cierres del piloto."
+        ],
+        "lessons": [
+          "El producto lo decide el dato: el 90 % de los eventos venía del PIN de admin, así que lo primero fue arreglar el registro por mesero.",
+          "Quitar pasos que nadie usa (notas, propina, motivo) vale más que añadir funciones."
+        ],
+        "stack": [
+          "Node.js",
+          "SQLite",
+          "TypeScript",
+          "PWA",
+          "Vitest",
+          "Playwright"
+        ],
+        "year": "2026 — Present",
+        "highlight": "En producción",
+        "category": "SaaS",
+        "featured": true,
+        "spotlight": true,
+        "tier": 1,
+        "cover": {
+          "src": "/projects/mesa-lista/cover.webp",
+          "alt": "KDS de cocina de Mesa Lista en la TV del restaurante, con pedidos por mesa",
+          "width": 1280,
+          "height": 720
+        },
+        "gallery": [
+          {
+            "src": "/projects/mesa-lista/mobile.webp",
+            "alt": "Vista de mesas de Mesa Lista en el celular del mesero",
+            "width": 412,
+            "height": 700
+          }
+        ],
+        "detailParagraphs": [
+          "Un corrientazo vende casi todo en dos horas. Si el POS depende de internet o de una impresora, el servicio se cae justo cuando más importa.",
+          "Mesa Lista corre dentro del local y usa lo que el restaurante ya tiene: la tablet o el PC, los celulares del equipo y la TV de cocina.",
+          "Desde el primer día mide cada pantalla, así que las siguientes decisiones salen de datos del piloto y no de suposiciones."
+        ]
+      },
+      {
+        "slug": "tatami-pass",
+        "title": "Tatami Pass — acreditación y accesos del Campeonato Nacional ITF",
+        "description": "Sistema de acreditación y control de accesos del Campeonato Nacional de Taekwon-Do ITF 2026: credenciales con QR firmado que se validan en cada puerta aunque no haya red.",
+        "overview": "Inscripción online, importación desde SportData, emisión e impresión de credenciales y validación en puerta. Usado en el Campeonato Nacional de Taekwon-Do ITF 2026 en Popayán.",
+        "context": "La acreditación en los nacionales se hacía con escarapelas en papel, listas de Excel por delegación y voluntarios reconociendo a la gente de vista. Resultado: filas de 30 a 40 minutos el primer día y cero trazabilidad.",
+        "problem": "Validar a cada persona en la puerta en segundos, sin depender de la red del coliseo, y sin que una credencial falsa o duplicada entre.",
+        "users": [
+          "Competidores, coaches, jueces, prensa y staff",
+          "Voluntarios de puerta con 15 minutos de capacitación",
+          "Coordinación del evento"
+        ],
+        "constraints": [
+          "Sin red garantizada en el coliseo: cada puerta debe validar sola.",
+          "Sin API de SportData: importación por CSV/XLSX, idempotente.",
+          "Datos personales de menores: cifrado y purga a 90 días."
+        ],
+        "role": "AI Product Engineer · Producto, arquitectura y desarrollo",
+        "productApproach": "Tres niveles que funcionan sin el siguiente: el scanner valida offline, el host de la sede es la fuente de verdad, y la nube maneja inscripción y coordinación. Modo degradado en papel documentado por si todo falla.",
+        "productDecisions": [
+          "QR firmado con Ed25519: el scanner solo necesita la clave pública para validar offline.",
+          "Escaneos append-only: sin conflictos de sincronización y auditoría encadenada por hash.",
+          "App de escritorio para el host: la sede lo opera sin Docker ni terminal."
+        ],
+        "architecture": "Scanner PWA (React + Dexie) · Host Fastify + SQLite con panel de admin y app de escritorio (Electron) · Inscripción en Next.js con Postgres (Neon), Blob y Resend en Vercel · core de dominio compartido y probado con Vitest.",
+        "aiLeverage": "Construido con flujo agentic: decisiones en ADRs, pruebas por requisito y simulación de carga y corte de red antes del evento.",
+        "challenges": [
+          "Anti-passback y alertas de duplicado entre puertas sin red central.",
+          "Emitir, revocar y reimprimir credenciales en sitio durante el evento.",
+          "Que un voluntario sin experiencia opere la puerta tras 15 minutos de capacitación."
+        ],
+        "outcomes": [
+          "Usado en el Campeonato Nacional de Taekwon-Do ITF 2026 (Popayán, noviembre de 2026).",
+          "309 credenciales emitidas: 213 competidores, 55 coaches y 32 jueces, entre otros roles.",
+          "Credenciales impresas en lote a partir de una plantilla editable, con QR firmado y foto."
+        ],
+        "lessons": [
+          "Diseñar para el peor día: el modo sin red no es un extra, es el producto.",
+          "Un dominio que practico (Taekwon-Do) me deja ver problemas que un brief no cuenta."
+        ],
+        "stack": [
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Fastify",
+          "SQLite",
+          "Postgres",
+          "Electron",
+          "Ed25519"
+        ],
+        "year": "2026",
+        "highlight": "Usado en evento nacional",
+        "category": "Product",
+        "featured": true,
+        "spotlight": true,
+        "tier": 1,
+        "cover": {
+          "src": "/projects/tatami-pass/cover.webp",
+          "alt": "Panel de Tatami Pass: diseño de la credencial del Campeonato Nacional con vista previa",
+          "width": 1280,
+          "height": 800
+        },
+        "gallery": [
+          {
+            "src": "/projects/tatami-pass/radio.webp",
+            "alt": "Scanner de puerta de Tatami Pass con la radio entre puertas",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "detailParagraphs": [
+          "La acreditación de un nacional se hacía en papel y de memoria. Tatami Pass la convierte en credenciales con QR firmado y una puerta que valida en segundos.",
+          "Cada nivel funciona sin el siguiente: si cae la nube sigue el host de la sede, y si cae el host cada scanner valida solo.",
+          "Lo construí desde dentro del deporte: practico Taekwon-Do ITF, así que conozco el evento desde la fila y no desde un brief."
+        ]
+      },
       {
         "slug": "multi-agent-product-system",
         "title": "Sistema multi-agente de desarrollo de producto",
@@ -853,7 +1006,7 @@
         "year": "2025 — 2026",
         "highlight": "Client delivery",
         "category": "Client",
-        "featured": true,
+        "featured": false,
         "role": "Product engineer · Freelance",
         "problem": "Una academia con resultados fuertes competía en digital con landings genéricas o redes sin funnel. Perdía confianza y leads por falta de presencia seria.",
         "productApproach": "Traté el sitio como producto de captación: prueba social (logros), claridad de planes/precios y CTAs de inscripción — no un brochure estático.",
@@ -921,8 +1074,8 @@
           "Un encargo de cliente bien escuchado es discovery pagado: el sitio resolvió la presencia, pero el problema real estaba en la operación.",
           "De aquí salieron dos cosas distintas: un producto (Academy Manager) y una línea de servicio repetible (marca y landing para academias), que ya va por su tercer cliente con TEAM BLACK."
         ],
-        "tier": 2,
-        "spotlight": true,
+        "tier": 3,
+        "spotlight": false,
         "cover": {
           "src": "/projects/caucana-taekwondo/cover.webp",
           "alt": "Home de la Academia Caucana de Taekwon-Do con estudiantes, logros y reserva de clase",
@@ -1057,9 +1210,9 @@
         "year": "2026",
         "highlight": "Marca + landing",
         "category": "Client",
-        "featured": true,
-        "spotlight": true,
-        "tier": 2,
+        "featured": false,
+        "spotlight": false,
+        "tier": 3,
         "cover": {
           "src": "/projects/team-black/cover.webp",
           "alt": "Landing de TEAM BLACK: “El boxeo no se mira, se entrena”",
@@ -1074,37 +1227,6 @@
             "height": 1688
           }
         ]
-      },
-      {
-        "slug": "million-real-estate",
-        "title": "Million Luxury Real Estate",
-        "description": "Cliente Next de propiedades de lujo + API: catálogo, owners y trazas con arquitectura mantenible.",
-        "detailParagraphs": [
-          "Producto inmobiliario donde el catálogo y la confianza visual importan tanto como el CRUD: experiencia de búsqueda y ficha de propiedad.",
-          "Backend con Clean/Hexagonal (.NET o APIs asociadas) y cliente TypeScript de alto volumen de lógica de UI.",
-          "Conecta con la experiencia de growth inmobiliario: módulos de ventas y aprendizaje pueden crecer sobre la misma base."
-        ],
-        "stack": [
-          "Next.js",
-          "TypeScript",
-          "API",
-          "Real estate"
-        ],
-        "year": "2025",
-        "highlight": "Product + platform",
-        "category": "Product",
-        "featured": false,
-        "role": "Tech lead · Product delivery",
-        "problem": "Inventario y owners viven en sistemas frágiles; el usuario final necesita exploración fluida sin latencia percibida ni datos rotos.",
-        "productApproach": "Separé concerns de catálogo, media y ownership. Prioricé flujos de descubrimiento y ficha sobre paneles internos ruidosos.",
-        "aiLeverage": "Agentes para refactors, contratos API y documentación — review humano en persistencia y auth.",
-        "outcomes": [
-          "App desplegada en producción (demo pública fuera de línea temporalmente)",
-          "Repos cliente + API en GitHub",
-          "Base para growth modular (ventas / learning)"
-        ],
-        "repoUrl": "https://github.com/JhoanBurbano/real-state-client",
-        "tier": 3
       },
       {
         "slug": "sportiva",
@@ -1304,7 +1426,7 @@
         ],
         "webUrl": "https://www.jsburbano.dev",
         "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
-        "tier": 2,
+        "tier": 3,
         "cover": {
           "src": "/projects/portfolio-cv-next/cover.webp",
           "alt": "Home de jsburbano.dev en tema oscuro",
@@ -1660,7 +1782,7 @@
       "problem": "Tu plataforma web necesita SEO, rendimiento y un sistema de diseño coherente.",
       "whatIDo": "Next.js App Router, integraciones y deploy, con Core Web Vitals como criterio de entrega.",
       "timeline": "4 – 10 semanas",
-      "caseStudySlug": "million-real-estate"
+      "caseStudySlug": "academy-manager"
     },
     {
       "id": "landing-leads-pack",
@@ -1692,7 +1814,11 @@
     },
     {
       "name": "English",
-      "level": "Intermediate (working towards C1)"
+      "level": "B2 Upper Intermediate, EF SET certified"
+    },
+    {
+      "name": "Portuguese",
+      "level": "B1 Intermediate"
     }
   ],
   "footerLinks": [
@@ -1742,6 +1868,29 @@
   ],
   "audienceRoutes": [
     {
+      "id": "build",
+      "eyebrow": "Para founders y empresas",
+      "title": "Construyamos algo",
+      "description": "Tienes un producto que construir o un sistema que arreglar. Empieza por lo que hago y por casos comparables, y cerramos alcance en una llamada.",
+      "links": [
+        {
+          "label": "Servicios",
+          "href": "/services"
+        },
+        {
+          "label": "Case studies",
+          "href": "/projects"
+        },
+        {
+          "label": "Solicitar servicio",
+          "href": "/request-service"
+        }
+      ],
+      "ctaLabel": "Agendar 30 min",
+      "ctaHref": "https://calendly.com/jsburbano/30min",
+      "ctaExternal": true
+    },
+    {
       "id": "hire",
       "eyebrow": "Para equipos",
       "title": "Contrátame",
@@ -1772,29 +1921,6 @@
       ],
       "ctaLabel": "Ver CV completo",
       "ctaHref": "/cv"
-    },
-    {
-      "id": "build",
-      "eyebrow": "Para founders y empresas",
-      "title": "Construyamos algo",
-      "description": "Tienes un producto que construir o un sistema que arreglar. Empieza por lo que hago y por casos comparables, y cerramos alcance en una llamada.",
-      "links": [
-        {
-          "label": "Servicios",
-          "href": "/services"
-        },
-        {
-          "label": "Case studies",
-          "href": "/projects"
-        },
-        {
-          "label": "Solicitar servicio",
-          "href": "/request-service"
-        }
-      ],
-      "ctaLabel": "Agendar 30 min",
-      "ctaHref": "https://calendly.com/jsburbano/30min",
-      "ctaExternal": true
     }
   ],
   "about": {

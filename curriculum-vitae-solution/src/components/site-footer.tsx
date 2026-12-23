@@ -10,9 +10,10 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
           <p className="font-[family-name:var(--font-display)] text-lg font-bold">
-            {c.header.nameLine1} {c.header.nameLine2}
+            {c.header.brand ?? "jsburbano"}
+            <span className="font-medium text-[var(--muted)]"> · {c.header.nameLine1.charAt(0)}{c.header.nameLine1.slice(1).toLowerCase()} {c.header.nameLine2.charAt(0)}{c.header.nameLine2.slice(1).toLowerCase()}</span>
           </p>
-          <p className="mt-1 max-w-md text-sm text-[var(--muted)]">{c.header.subtitle}</p>
+          <p className="mt-1 max-w-md text-sm text-[var(--muted)]">{c.header.promise ?? c.header.subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-4 text-sm">
           {/* El CV vive aquí, no en el nav: sigue accesible sin competir con la oferta. */}

@@ -25,6 +25,8 @@ export function JsonLdPerson() {
         "@context": "https://schema.org",
         "@type": "Person",
         name,
+        // La marca (docs/BRAND.md): así los buscadores unen "jsburbano" con la persona.
+        alternateName: c.header.brand ?? "jsburbano",
         jobTitle: c.header.role ?? "AI Product Engineer",
         url: getSiteUrl(),
         image: `${getSiteUrl()}${c.header.image}`,

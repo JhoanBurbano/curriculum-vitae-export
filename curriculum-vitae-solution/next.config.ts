@@ -44,9 +44,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Million salió del portfolio (docs/BRAND.md): su backend de demo dejó de
+      // responder y usaba una marca ajena. Sus URLs llevan al listado.
       {
         source: "/projects/plataforma-growth-inmobiliario",
-        destination: "/projects/million-real-estate",
+        destination: "/projects",
+        permanent: true,
+      },
+      {
+        source: "/projects/million-real-estate",
+        destination: "/projects",
         permanent: true,
       },
       // El caso de Cheaf dejó de titularse de forma anónima (§14). La URL antigua
