@@ -254,7 +254,7 @@ export function ServiceRequestForm({ services, contactEmail }: { services: CvSer
         </div>
 
         {status === "ok" && (
-          <Message>Listo. Revisa tu bandeja en las próximas horas; si no llega nada, revisa spam.</Message>
+          <Message>Listo, recibí tu solicitud. Te envié una confirmación a tu correo (si no la ves en unos minutos, revisa spam) y te respondo personalmente con una propuesta o preguntas concretas.</Message>
         )}
         {status === "err" && (
           <Message tone="error">

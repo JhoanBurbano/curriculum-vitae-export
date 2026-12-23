@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-22 — Leads por email con marca, embudo y UTM
+
+Rama `feat/lead-emails`.
+
+### Leads y suscripciones (Resend)
+- Dominio `jsburbano.dev` verificado en Resend (región São Paulo). En el DNS de Vercel: DKIM `resend._domainkey`, CNAME `send` y `rsend`, y `_dmarc` con `p=none`. El MX de la raíz queda libre para el futuro buzón (ver [EMAIL-PLAN.md](EMAIL-PLAN.md)).
+- Variables en producción: `RESEND_API_KEY` (solo envío), `LEADS_TO_EMAIL` y `LEADS_FROM_EMAIL` (`jsburbano <leads@jsburbano.dev>`).
+- **Confirmación al cliente** con la marca jsburbano, el resumen de su mensaje y el botón para agendar 30 min. Sus respuestas llegan a Jhoan.
+- **Aviso a Jhoan en HTML** con los datos del lead, la hora en Colombia y un botón para responder.
+- **Bienvenida al suscriptor del blog.** Con `RESEND_CONTACTS_API_KEY` (key con Full access) también se guarda en Resend Contacts, y con `RESEND_SEGMENT_ID` se añade a un segmento.
+- El aviso a Jhoan es la entrega: si falla, la API responde 502. La confirmación, la bienvenida y el contacto no bloquean.
+- Plantillas en `src/lib/server/lead-emails.ts`: tablas y estilos en línea, colores en hex (los clientes de correo no leen `var(--token)`).
+
+### Embudo y UTM
+- Eventos de Clarity `service_request_started` y `service_request_submitted` en el formulario.
+- UTM en el enlace del CV en PDF (`utm_source=cv`) y en Calendly (`utm_source=jsburbano.dev`). PDF regenerado.
+- Enlaces listos para perfiles y firma en [UTM-LINKS.md](UTM-LINKS.md).
+
 ## 2026-12-22 — Marca jsburbano unificada
 
 Rama `feat/brand-consistency`. Las decisiones y el checklist por canal están en [BRAND.md](BRAND.md).

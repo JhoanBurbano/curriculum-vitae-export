@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { getCv } from "@/lib/cv";
 import { clientIp, fetchWithTimeout, isHoneypotFilled, isTooFast, rateLimit } from "@/lib/server/guard";
+import { leadConfirmationEmail, leadNotificationEmail } from "@/lib/server/lead-emails";
 
 /**
  * Recepción de solicitudes de servicio.
@@ -13,7 +14,8 @@ import { clientIp, fetchWithTimeout, isHoneypotFilled, isTooFast, rateLimit } fr
  *
  * Ahora el lead sale del servidor por un canal configurable, sin tocar disco:
  *
- *   1. RESEND_API_KEY + LEADS_TO_EMAIL  -> email vía la API de Resend
+ *   1. RESEND_API_KEY + LEADS_TO_EMAIL  -> email vía la API de Resend: aviso a
+ *      Jhoan y confirmación de marca al cliente (src/lib/server/lead-emails.ts)
  *   2. LEADS_WEBHOOK_URL                -> POST del JSON (Zapier, Make, n8n, Slack)
  *   3. ninguno                          -> 503 con `code: "unconfigured"`
  *
@@ -50,23 +52,33 @@ function renderText(lead: Lead): string {
   ].join("\n");
 }
 
+async function resendSend(key: string, payload: Record<string, unknown>): Promise<void> {
+  const res = await fetchWithTimeout("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Resend respondió ${res.status}`);
+}
+
 async function sendWithResend(lead: Lead): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEADS_TO_EMAIL;
   if (!key || !to) return false;
+  const from = process.env.LEADS_FROM_EMAIL ?? "Solicitudes <onboarding@resend.dev>";
 
-  const res = await fetchWithTimeout("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.LEADS_FROM_EMAIL ?? "Solicitudes <onboarding@resend.dev>",
-      to: [to],
-      reply_to: lead.email,
-      subject: `Solicitud: ${lead.serviceLabel} — ${lead.name}${lead.budget ? ` · ${lead.budget}` : ""}`,
-      text: renderText(lead),
-    }),
-  });
-  if (!res.ok) throw new Error(`Resend respondió ${res.status}`);
+  // 1. El aviso a Jhoan es la entrega del lead: si falla, la solicitud falla.
+  const notice = leadNotificationEmail(lead);
+  await resendSend(key, { from, to: [to], reply_to: lead.email, ...notice });
+
+  // 2. La confirmación al cliente es cortesía: si falla, el lead ya llegó y no
+  //    se le muestra un error a quien sí envió bien. Sus respuestas van a Jhoan.
+  try {
+    const confirmation = leadConfirmationEmail(lead);
+    await resendSend(key, { from, to: [lead.email], reply_to: to, ...confirmation });
+  } catch (err) {
+    console.error("[service-request] confirmación al cliente no enviada", err);
+  }
   return true;
 }
 

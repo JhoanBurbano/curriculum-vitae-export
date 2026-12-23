@@ -73,7 +73,7 @@ Español nativo · Inglés B2 (EF SET, certificado) · Portugués B1. En LinkedI
 | GitHub | Jhoan Burbano (`JhoanBurbano`) | ✅ bio | jsburbano.dev | ✅ |
 | CV (PDF) | Jhoan Burbano | ✅ | jsburbano.dev | Regenerar con cada cambio de contenido |
 | Calendly | jsburbano | — | — | Revisar nombre visible y foto |
-| Correo | joans.burbano@gmail.com | — | — | ⚠️ Deuda: correo con dominio propio |
+| Correo | joans.burbano@gmail.com (contacto) · `leads@jsburbano.dev` (correos automáticos vía Resend) | — | — | ⚠️ Deuda: buzón propio, plan en [EMAIL-PLAN.md](EMAIL-PLAN.md) |
 
 ## 9. Deuda de marca
 
