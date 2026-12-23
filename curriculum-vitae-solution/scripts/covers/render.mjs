@@ -8,9 +8,13 @@
  *
  * Por caso escribe en `public/projects/<slug>/`:
  * - `cover-<hash>.webp`: el póster, el primer cuadro en alta calidad;
- * - `cover-<hash>.mp4` (1600×1000) y `cover-<hash>-sm.mp4` (960×600): el loop
+ * - `cover-<hash>.mp4` (2560×1600, página del caso) y `cover-<hash>-sm.mp4`
+ *   (1600×1000, tarjetas): el loop
  *   de 12 s, renderizado cuadro a cuadro (no es una grabación de pantalla), así
  *   que sale nítido y cierra sin salto.
+ * La escena mide 1600×1000 pero se renderiza a 2x (3200×2000) y se reduce:
+ * a 1x las pantallas dentro del MacBook quedaban a ~1.000 px y se veían
+ * pixeladas en pantallas retina.
  * Y actualiza `cover` en `cv-copy.json` y `cv-copy.en.json`. El hash va en el
  * nombre porque el optimizador de imágenes y la CDN cachean por URL.
  *
@@ -84,20 +88,20 @@ const node = (x, y, label, sub, on = false) =>
 
 const covers = {
   // Montados en local con datos de demo (ver docs/auditorias/ux-ui-productos.md).
+  // Restaurante ficticio «Fonda de Ejemplo» de `npm run demo`: sus cifras
+  // son de práctica y el panel las marca como datos de demostración.
   "mesa-lista": () =>
     app(
       "mesa-lista",
-      // Sin el panel de admin: con la marca del restaurante, sus cifras de
-      // demo se leerían como ventas reales, y esas no se publican.
-      ["kitchen-tv.png"],
-      ["waiter-order-menu.png", "waiter-order.png", "waiter-tables.png", "cashier-checkout-breb.png"],
+      ["kitchen-tv.png", "admin-dashboard.png"],
+      ["waiter-tables.png", "waiter-order.png", "cashier-checkout.png"],
       [76, 14],
       { statusBar: false },
     ),
   "tatami-pass": () => app(
     "tatami-pass",
     ["admin-dashboard.png", "admin-alerts.png", "admin-credentials.png"],
-    ["scanner-valid.png", "scanner-denied.png", "scanner-valid.png"],
+    ["scanner-valid.png", "scanner-passback.png", "scanner-denied.png", "scanner-tampered.png"],
     [70, 12],
     { statusBar: false },
   ),
@@ -220,7 +224,14 @@ const covers = {
   "team-black": () => stage("team-black"),
   sportiva: () => stage("sportiva"),
   movelo: () => stage("movelo"),
-  "lingoquesto-case": () => stage("lingoquesto-case"),
+  // El backend ya no existe: se graba el modo demo (/demo?to=…&demo).
+  "lingoquesto-case": () =>
+    app(
+      "lingoquesto-case",
+      ["desktop-dashboard.png", "desktop-oral-practice.png", "desktop-achievements.png"],
+      ["phone-oral-practice.png", "phone-dashboard.png"],
+      [74, 16],
+    ),
   "portfolio-cv-next": () => stage("portfolio-cv-next"),
 };
 
@@ -231,13 +242,14 @@ const wanted = args.filter((a) => !a.startsWith("--"));
 const slugs = wanted.length ? wanted : Object.keys(covers);
 const template = readFileSync(join(here, "template.html"), "utf8");
 const build = join(here, ".build");
+const POSTER = { w: 2560, h: 1600 };
 mkdirSync(build, { recursive: true });
 
-function ffmpeg(out, size) {
+function ffmpeg(out, size, crf) {
   const p = spawn("ffmpeg", [
     "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
-    ...(size ? ["-vf", `scale=${size}:flags=lanczos`] : []),
-    "-c:v", "libx264", "-preset", "slow", "-crf", size ? "25" : "22", "-pix_fmt", "yuv420p",
+    "-vf", `scale=${size}:flags=lanczos`,
+    "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-tune", "animation", "-pix_fmt", "yuv420p",
     "-profile:v", "high", "-movflags", "+faststart", "-an", out,
   ]);
   const done = new Promise((ok, ko) => p.on("close", (c) => (c === 0 ? ok() : ko(new Error(`ffmpeg ${c}`)))));
@@ -247,7 +259,7 @@ function ffmpeg(out, size) {
 const write = (stream, buf) => new Promise((ok) => (stream.write(buf) ? ok() : stream.once("drain", ok)));
 
 const browser = await chromium.launch({ channel: "chrome", args: ["--allow-file-access-from-files"] });
-const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 2 });
 for (const slug of slugs) {
   const def = covers[slug];
   if (!def) throw new Error(`Sin portada definida: ${slug}`);
@@ -258,16 +270,20 @@ for (const slug of slugs) {
   await page.evaluate((T) => window.animate_(T), LOOP_MS);
   await page.evaluate(() => window.seek_(0));
 
-  const poster = await sharp(await page.screenshot({ type: "png" })).webp({ quality: 90 }).toBuffer();
+  const poster = await sharp(await page.screenshot({ type: "png" }))
+    .resize(POSTER.w, POSTER.h, { kernel: "lanczos3" })
+    .webp({ quality: 92, smartSubsample: true })
+    .toBuffer();
   const tmpBig = join(build, `${slug}.mp4`);
   const tmpSm = join(build, `${slug}-sm.mp4`);
   if (!stillOnly) {
-    const big = ffmpeg(tmpBig);
-    const sm = ffmpeg(tmpSm, "960:600");
+    const big = ffmpeg(tmpBig, "2560:1600", 19);
+    const sm = ffmpeg(tmpSm, "1600:1000", 21);
     const frames = Math.round((LOOP_MS / 1000) * FPS);
     for (let i = 0; i < frames; i++) {
       await page.evaluate((ms) => window.seek_(ms), (i * 1000) / FPS);
-      const png = await page.screenshot({ type: "png" });
+      // JPEG casi sin pérdida: a 3200×2000 el PNG por cuadro hace el render 3 veces más lento.
+      const png = await page.screenshot({ type: "jpeg", quality: 96 });
       await write(big.stdin, png);
       await write(sm.stdin, png);
     }
@@ -291,7 +307,7 @@ for (const slug of slugs) {
     const data = JSON.parse(readFileSync(path, "utf8"));
     for (const p of [...data.projects.web, ...data.projects.mobile]) {
       if (p.slug !== slug || !p.cover) continue;
-      p.cover = { ...p.cover, src: `/projects/${slug}/${base}.webp`, width: 1600, height: 1000 };
+      p.cover = { ...p.cover, src: `/projects/${slug}/${base}.webp`, width: POSTER.w, height: POSTER.h };
       delete p.cover.video;
       delete p.cover.videoSmall;
       if (!stillOnly) Object.assign(p.cover, { video: `/projects/${slug}/${base}.mp4`, videoSmall: `/projects/${slug}/${base}-sm.mp4` });

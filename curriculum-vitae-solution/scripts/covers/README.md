@@ -10,7 +10,13 @@ node scripts/covers/gallery.mjs [slug…]   # 3. galería → public/projects/<s
 
 `render.mjs --still` hace solo el póster, que sirve para iterar rápido. Los dos últimos pasos actualizan `cv-copy.json` y `cv-copy.en.json`.
 
-**Mesa Lista y Tatami Pass** no están en vivo. Hay que montarlos en local contra una base temporal con su seed de demostración y guardar los PNG en `captures/<slug>/` con los nombres que usan `render.mjs` y `gallery.mjs`. Las capturas son de escritorio a 2x y de celular a 3x. Nunca toques los datos reales del restaurante ni del evento.
+**Productos que se graban desde su modo demo** (capturas en `captures/<slug>/` con los nombres que usan `render.mjs` y `gallery.mjs`; escritorio a 2x, celular a 3x):
+
+- **Mesa Lista:** `npm run demo` en `mesa-lista-pos` (restaurante ficticio «Fonda de Ejemplo», PINs en su `docs/DEMO.md`). Si el demo lleva horas abierto, reinícialo: las comandas mostrarían cientos de minutos.
+- **Tatami Pass:** `npm run demo` en `tatamy-pass` (panel en `:8788/admin`, scanner en `:5180`, teclas 1–4 para los estados).
+- **LingoQuesto:** en vivo, por `https://lingoquesto-case.vercel.app/demo?to=/<ruta>&demo`.
+
+Nunca uses los datos reales del restaurante ni del evento.
 
 ## Reglas
 
