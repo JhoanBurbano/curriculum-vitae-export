@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { clientIp, fetchWithTimeout, isHoneypotFilled, isTooFast, rateLimit } from "@/lib/server/guard";
+import { subscribeWelcomeEmail } from "@/lib/server/lead-emails";
 
 /**
  * Suscripción al blog.
@@ -7,7 +8,8 @@ import { clientIp, fetchWithTimeout, isHoneypotFilled, isTooFast, rateLimit } fr
  * Mismos canales que `/api/service-request` y por el mismo motivo: nada de
  * filesystem, que en Vercel es de solo lectura y efímero.
  *
- *   1. RESEND_API_KEY + LEADS_TO_EMAIL  -> aviso por email de cada suscripción
+ *   1. RESEND_API_KEY + LEADS_TO_EMAIL  -> aviso por email de cada suscripción,
+ *      bienvenida al suscriptor y, con RESEND_CONTACTS_API_KEY, alta en Resend Contacts
  *   2. SUBSCRIBE_WEBHOOK_URL o LEADS_WEBHOOK_URL -> POST (Buttondown, Sheet, n8n…)
  *   3. ninguno -> 503 con `code: "unconfigured"`
  *
@@ -21,6 +23,44 @@ export const bodySchema = z.object({
   /** Desde qué post llegó, si aplica: dice qué tema convierte. */
   source: z.string().max(120).optional(),
 });
+
+async function resendPost(key: string, path: string, payload: Record<string, unknown>): Promise<void> {
+  const res = await fetchWithTimeout(`https://api.resend.com${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Resend ${path} respondió ${res.status}`);
+}
+
+/**
+ * Guarda al suscriptor en Resend Contacts para poder enviarle Broadcasts.
+ * Crear contactos necesita una key con "Full access"; la de los leads es solo
+ * de envío. Por eso usa RESEND_CONTACTS_API_KEY si existe. Sin ella, o si
+ * Resend la rechaza, el aviso por email a Jhoan sigue siendo el registro.
+ */
+async function addContact(email: string, source: string): Promise<void> {
+  const key = process.env.RESEND_CONTACTS_API_KEY;
+  if (!key) return;
+  const segment = process.env.RESEND_SEGMENT_ID;
+  try {
+    await resendPost(key, "/contacts", {
+      email,
+      unsubscribed: false,
+      ...(segment ? { segments: [{ id: segment }] } : {}),
+    });
+  } catch (err) {
+    console.error("[subscribe] contacto no guardado en Resend", { source, err });
+  }
+}
+
+async function welcome(key: string, from: string, replyTo: string, email: string): Promise<void> {
+  try {
+    await resendPost(key, "/emails", { from, to: [email], reply_to: replyTo, ...subscribeWelcomeEmail() });
+  } catch (err) {
+    console.error("[subscribe] bienvenida no enviada", err);
+  }
+}
 
 export async function POST(req: Request) {
   let json: unknown;
@@ -57,17 +97,16 @@ export async function POST(req: Request) {
 
   try {
     if (key && to) {
-      const res = await fetchWithTimeout("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: process.env.LEADS_FROM_EMAIL ?? "Blog <onboarding@resend.dev>",
-          to: [to],
-          subject: `Nueva suscripción al blog: ${email}`,
-          text: `Email: ${email}\nOrigen: ${source}\nFecha: ${at}`,
-        }),
+      const from = process.env.LEADS_FROM_EMAIL ?? "Blog <onboarding@resend.dev>";
+      // 1. Aviso a Jhoan: es la entrega; si falla, la suscripción falla.
+      await resendPost(key, "/emails", {
+        from,
+        to: [to],
+        subject: `Nueva suscripción al blog: ${email}`,
+        text: `Email: ${email}\nOrigen: ${source}\nFecha: ${at}`,
       });
-      if (!res.ok) throw new Error(`Resend respondió ${res.status}`);
+      // 2. Lista en Resend Contacts y bienvenida: cortesía, no bloquean.
+      await Promise.allSettled([addContact(email, source), welcome(key, from, to, email)]);
       return Response.json({ ok: true });
     }
 
