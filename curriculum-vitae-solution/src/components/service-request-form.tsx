@@ -6,43 +6,37 @@ import type { CvService } from "@/types/cv";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Message } from "@/components/ui/message";
 import { Honeypot } from "@/components/ui/honeypot";
+import type { Dictionary } from "@/lib/i18n";
+import { useDictionary, useLocale } from "@/providers/locale-provider";
 
 const initial = { name: "", email: "", company: "", budget: "", timeline: "", message: "", source: "" };
 
 export const NOT_SURE_ID = "not-sure";
 
-/** Atribución declarada: funciona aunque el visitante rechace Clarity. */
-const SOURCES = ["LinkedIn", "Recomendación de alguien", "Google", "GitHub", "Notas del blog", "Otro"];
+/*
+ * Los textos (fuentes de atribución, rangos de presupuesto, plazos, errores por
+ * campo) viven en el diccionario (`form.*`). Las fuentes son atribución declarada:
+ * funcionan aunque el visitante rechace Clarity; los rangos de presupuesto
+ * califican el lead sin gastar una ronda de correos.
+ */
 
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
-
-const FIELD_MSG: Record<keyof FieldErrors, string> = {
-  name: "Escribe tu nombre (mínimo 2 caracteres).",
-  email: "Revisa el email: no parece válido.",
-  message: "Cuéntame un poco más (mínimo 10 caracteres).",
-};
-
-/** Rangos de presupuesto. Calificar aquí evita una ronda de correos por cada lead. */
-const BUDGETS = ["Menos de USD 3k", "USD 3k – 8k", "USD 8k – 20k", "Más de USD 20k", "Todavía no lo sé"];
-const TIMELINES = ["Lo antes posible", "Este mes", "Próximo trimestre", "Solo explorando"];
-
-const messagePlaceholder = "¿Qué quieres construir o arreglar, y qué pasa si no se hace? Si tienes enlaces (Figma, web actual) pégalos aquí.";
 
 /** Compone un mailto con la solicitud ya redactada: la red de seguridad del funnel. */
 function buildMailto(d: {
   name: string; email: string; company: string; budget: string; timeline: string; message: string; serviceLabel: string; contactEmail: string;
-}): string {
+}, m: Dictionary["form"]["mailto"]): string {
   const body = [
-    `Servicio: ${d.serviceLabel}`,
-    `Nombre: ${d.name}`,
-    `Email: ${d.email}`,
-    d.company ? `Empresa: ${d.company}` : "",
-    d.budget ? `Presupuesto: ${d.budget}` : "",
-    d.timeline ? `Plazo: ${d.timeline}` : "",
+    `${m.service}: ${d.serviceLabel}`,
+    `${m.name}: ${d.name}`,
+    `${m.email}: ${d.email}`,
+    d.company ? `${m.company}: ${d.company}` : "",
+    d.budget ? `${m.budget}: ${d.budget}` : "",
+    d.timeline ? `${m.timeline}: ${d.timeline}` : "",
     "",
     d.message,
   ].filter(Boolean).join("\n");
-  return `mailto:${d.contactEmail}?subject=${encodeURIComponent(`Solicitud: ${d.serviceLabel}`)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${d.contactEmail}?subject=${encodeURIComponent(`${m.subject}: ${d.serviceLabel}`)}&body=${encodeURIComponent(body)}`;
 }
 
 export function ServiceRequestForm({
@@ -62,6 +56,8 @@ export function ServiceRequestForm({
   packIds?: string[];
   bookingUrl?: string;
 }) {
+  const locale = useLocale();
+  const t = useDictionary().form;
   const [serviceId, setServiceId] = useState(
     defaultService && services.some((s) => s.id === defaultService) ? defaultService : NOT_SURE_ID,
   );
@@ -122,6 +118,7 @@ export function ServiceRequestForm({
           message: form.message.trim(),
           source: form.source || undefined,
           ref: leadRef || undefined,
+          lang: locale,
           website: trap,
           startedAt: startedAt.current,
         }),
@@ -135,7 +132,7 @@ export function ServiceRequestForm({
       if (res.status === 422 && data.details?.fieldErrors) {
         const errs: FieldErrors = {};
         for (const k of Object.keys(data.details.fieldErrors) as (keyof FieldErrors)[]) {
-          if (k in FIELD_MSG) errs[k] = FIELD_MSG[k];
+          if (k in t.fieldErrors) errs[k] = t.fieldErrors[k];
         }
         setFieldErrors(errs);
         setStatus("idle");
@@ -148,11 +145,12 @@ export function ServiceRequestForm({
         setStatus("err");
         setErrMsg(
           data.code === "unconfigured"
-            ? "El envío automático no está disponible ahora mismo."
-            : data.error ?? "No se pudo enviar. Intenta de nuevo.",
+            ? t.unconfigured
+            : // La API responde en español; en inglés se muestra el texto genérico.
+              (locale === "es" ? data.error : undefined) ?? t.sendFailed,
         );
         // Nunca dejar caer la solicitud: se ofrece el mismo contenido por correo.
-        setFallbackHref(buildMailto({ ...form, serviceLabel: selected?.title ?? serviceId, contactEmail }));
+        setFallbackHref(buildMailto({ ...form, serviceLabel: selected?.title ?? serviceId, contactEmail }, t.mailto));
         clarityEvent("service_request_error");
         claritySetTag("service_request_last_error", String(res.status));
         clarityUpgrade("service_request_http_error");
@@ -166,8 +164,8 @@ export function ServiceRequestForm({
       claritySetTag("last_service_id", serviceId);
     } catch {
       setStatus("err");
-      setErrMsg("No pudimos enviar por un problema de conexión.");
-      setFallbackHref(buildMailto({ ...form, serviceLabel: selected?.title ?? serviceId, contactEmail }));
+      setErrMsg(t.networkError);
+      setFallbackHref(buildMailto({ ...form, serviceLabel: selected?.title ?? serviceId, contactEmail }, t.mailto));
       clarityEvent("service_request_error");
       clarityUpgrade("service_request_network_error");
     }
@@ -181,14 +179,13 @@ export function ServiceRequestForm({
         role="status"
         className="rounded-3xl border border-[var(--accent)] bg-[var(--surface)] p-6 shadow-form outline-none sm:p-9 lg:p-10"
       >
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">Listo, recibí tu solicitud</h2>
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">{t.successTitle}</h2>
         <p className="mt-3 leading-relaxed text-[var(--muted)]">
-          Te envié una confirmación a tu correo (si no la ves en unos minutos, revisa spam). Te respondo personalmente en
-          24–48 h hábiles con una propuesta o preguntas concretas.
+          {t.successBody}
         </p>
         {bookingUrl && (
           <>
-            <p className="mt-6 text-sm font-semibold">¿Lo hablamos ya?</p>
+            <p className="mt-6 text-sm font-semibold">{t.successTalk}</p>
             <a
               href={bookingUrl}
               target="_blank"
@@ -199,7 +196,7 @@ export function ServiceRequestForm({
               }}
               className="mt-3 inline-flex rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-fg)] hover:brightness-110"
             >
-              Agendar 30 min →
+              {t.successBooking}
             </a>
           </>
         )}
@@ -219,17 +216,17 @@ export function ServiceRequestForm({
       className="relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-form sm:p-9 lg:p-10"
     >
       <div className="border-b border-[var(--border)] pb-6">
-        <h2 className="font-[family-name:var(--font-display)] text-xl font-bold sm:text-2xl">Tu solicitud</h2>
-        <p className="mt-2 text-sm text-[var(--muted)]">Campos mínimos para responderte con una propuesta o preguntas concretas.</p>
+        <h2 className="font-[family-name:var(--font-display)] text-xl font-bold sm:text-2xl">{t.title}</h2>
+        <p className="mt-2 text-sm text-[var(--muted)]">{t.subtitle}</p>
       </div>
 
       <Honeypot value={trap} onChange={setTrap} />
 
       <div className="mt-8 space-y-6">
         <fieldset>
-          <Eyebrow as="legend" tracking="field">Tipo de trabajo</Eyebrow>
+          <Eyebrow as="legend" tracking="field">{t.workType}</Eyebrow>
           <label htmlFor="service" className="sr-only">
-            Servicio o pack
+            {t.serviceLabel}
           </label>
           <select
             id="service"
@@ -241,8 +238,8 @@ export function ServiceRequestForm({
             }}
             className="mt-3 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm font-medium outline-none ring-[var(--accent)] focus:ring-2"
           >
-            <option value={NOT_SURE_ID}>No estoy seguro: ayúdame a decidir</option>
-            <optgroup label="Servicios">
+            <option value={NOT_SURE_ID}>{t.notSure}</option>
+            <optgroup label={t.servicesGroup}>
               {coreServices.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.title}
@@ -250,7 +247,7 @@ export function ServiceRequestForm({
               ))}
             </optgroup>
             {packServices.length > 0 && (
-              <optgroup label="Packs de alcance fijo">
+              <optgroup label={t.packsGroup}>
                 {packServices.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.title}
@@ -265,7 +262,7 @@ export function ServiceRequestForm({
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <label htmlFor="name" className="text-sm font-semibold text-[var(--fg)]">
-              Nombre completo
+              {t.name}
             </label>
             <input
               id="name"
@@ -288,7 +285,7 @@ export function ServiceRequestForm({
           </div>
           <div>
             <label htmlFor="email" className="text-sm font-semibold text-[var(--fg)]">
-              Email
+              {t.email}
             </label>
             <input
               id="email"
@@ -313,7 +310,7 @@ export function ServiceRequestForm({
 
         <div>
           <label htmlFor="company" className="text-sm font-semibold text-[var(--fg)]">
-            Empresa / proyecto <span className="font-normal text-[var(--muted)]">(opcional)</span>
+            {t.company} <span className="font-normal text-[var(--muted)]">{t.optional}</span>
           </label>
           <input
             id="company"
@@ -329,7 +326,7 @@ export function ServiceRequestForm({
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <label htmlFor="budget" className="text-sm font-semibold text-[var(--fg)]">
-              Presupuesto aproximado
+              {t.budget}
             </label>
             <select
               id="budget"
@@ -338,15 +335,15 @@ export function ServiceRequestForm({
               onChange={(e) => setForm((f) => ({ ...f, budget: e.target.value }))}
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
             >
-              <option value="">Selecciona…</option>
-              {BUDGETS.map((b) => (
+              <option value="">{t.select}</option>
+              {t.budgets.map((b) => (
                 <option key={b} value={b}>{b}</option>
               ))}
             </select>
           </div>
           <div>
             <label htmlFor="timeline" className="text-sm font-semibold text-[var(--fg)]">
-              ¿Para cuándo?
+              {t.timeline}
             </label>
             <select
               id="timeline"
@@ -355,9 +352,9 @@ export function ServiceRequestForm({
               onChange={(e) => setForm((f) => ({ ...f, timeline: e.target.value }))}
               className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
             >
-              <option value="">Sin fecha definida</option>
-              {TIMELINES.map((t) => (
-                <option key={t} value={t}>{t}</option>
+              <option value="">{t.noDate}</option>
+              {t.timelines.map((tl) => (
+                <option key={tl} value={tl}>{tl}</option>
               ))}
             </select>
           </div>
@@ -365,7 +362,7 @@ export function ServiceRequestForm({
 
         <div>
           <label htmlFor="message" className="text-sm font-semibold text-[var(--fg)]">
-            Mensaje
+            {t.message}
           </label>
           <textarea
             id="message"
@@ -376,7 +373,7 @@ export function ServiceRequestForm({
             aria-describedby={fieldErrors.message ? "message-error" : undefined}
             rows={6}
             data-clarity-mask="true"
-            placeholder={messagePlaceholder}
+            placeholder={t.messagePlaceholder}
             value={form.message}
             onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
             className="mt-2 w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm leading-relaxed outline-none ring-[var(--accent)] placeholder:text-[var(--muted)]/70 focus:ring-2"
@@ -390,7 +387,7 @@ export function ServiceRequestForm({
 
         <div>
           <label htmlFor="source" className="text-sm font-semibold text-[var(--fg)]">
-            ¿Cómo llegaste aquí? <span className="font-normal text-[var(--muted)]">(opcional)</span>
+            {t.source} <span className="font-normal text-[var(--muted)]">{t.optional}</span>
           </label>
           <select
             id="source"
@@ -399,8 +396,8 @@ export function ServiceRequestForm({
             onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
             className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
           >
-            <option value="">Selecciona…</option>
-            {SOURCES.map((o) => (
+            <option value="">{t.select}</option>
+            {t.sources.map((o) => (
               <option key={o} value={o}>{o}</option>
             ))}
           </select>
@@ -411,11 +408,11 @@ export function ServiceRequestForm({
             {errMsg}{" "}
             {fallbackHref && (
               <>
-                Tu solicitud no se perdió:{" "}
+                {t.fallbackLead}{" "}
                 <a href={fallbackHref} className="font-semibold underline underline-offset-4" onClick={() => clarityEvent("service_request_mailto_fallback")}>
-                  envíala por correo con un clic
+                  {t.fallbackLink}
                 </a>
-                . Se abre con todo el contenido ya redactado.
+                {t.fallbackAfter}
               </>
             )}
           </Message>
@@ -423,14 +420,14 @@ export function ServiceRequestForm({
 
         <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[var(--muted)]">
-            Al enviar aceptas que te contacte sobre esta solicitud. Uso tus datos solo para responderte.
+            {t.consent}
           </p>
           <button
             type="submit"
             disabled={status === "loading"}
             className="inline-flex min-w-[200px] items-center justify-center rounded-full bg-[var(--accent)] px-8 py-3.5 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110 disabled:opacity-60 sm:ml-auto"
           >
-            {status === "loading" ? "Enviando…" : "Enviar solicitud"}
+            {status === "loading" ? t.sending : t.submit}
           </button>
         </div>
       </div>

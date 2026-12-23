@@ -127,6 +127,23 @@ describe("POST /api/service-request con Resend", () => {
     expect(confirmation.body.html).toContain("Hola Ana");
   });
 
+  it("con lang: en confirma al cliente en inglés y avisa a Jhoan en español", async () => {
+    resendEnv();
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}"));
+    const res = await serviceRequest(post("/api/service-request", { ...validLead, lang: "en" }));
+    expect(res.status).toBe(200);
+    const [notice, confirmation] = bodies(fetchMock);
+    expect(notice.body.html).toContain("Nueva solicitud");
+    expect(confirmation.body.html).toContain("Hi Ana");
+    expect(confirmation.body.html).toContain('lang="en"');
+    expect(confirmation.body.subject).toContain("I got your request");
+  });
+
+  it("rechaza un lang desconocido", async () => {
+    const res = await serviceRequest(post("/api/service-request", { ...validLead, lang: "fr" }));
+    expect(res.status).toBe(422);
+  });
+
   it("si falla solo la confirmación, el lead cuenta como entregado", async () => {
     resendEnv();
     vi.spyOn(console, "error").mockImplementation(() => {});

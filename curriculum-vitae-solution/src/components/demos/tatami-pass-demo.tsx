@@ -12,7 +12,7 @@ type Credential = {
   signature: Uint8Array | null;
   tampered?: boolean;
 };
-type LogEntry = { n: number; who: string; verdict: Verdict; hash: string };
+type LogEntry = { n: number; who: string; verdict: Verdict | "exit"; hash: string };
 
 const T = {
   es: {
@@ -125,7 +125,7 @@ export function TatamiPassDemo({ lang = "es" }: { lang?: DemoLang }) {
     );
   }
 
-  async function append(who: string, verdict: Verdict) {
+  async function append(who: string, verdict: Verdict | "exit") {
     const digest = await crypto.subtle.digest("SHA-256", enc.encode(`${lastHash.current}|${who}|${verdict}|${log.length}`));
     lastHash.current = hex(digest);
     setLog((l) => [{ n: l.length + 1, who, verdict, hash: lastHash.current.slice(0, 10) }, ...l].slice(0, 8));
@@ -150,7 +150,7 @@ export function TatamiPassDemo({ lang = "es" }: { lang?: DemoLang }) {
       n.delete(c.id);
       return n;
     });
-    void append(c.id, "valid");
+    void append(c.id, "exit");
   }
 
   const ok = result?.verdict === "valid";

@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-22 — Sitio bilingüe, demos interactivas y auditorías
+
+Rama `feat/growth-i18n-demos`. Auditorías y estado en [auditorias/README.md](auditorias/README.md).
+
+### Medición
+- **Vercel Web Analytics** activado en el proyecto y `<Analytics />` en el layout: cuenta todas las visitas y sus UTM, sin cookies, aunque el visitante rechace Clarity.
+- Clarity ya no se inicia en `localhost` (las pruebas locales aparecían en el proyecto real).
+- Nuevos eventos en CTAs de casos, servicios, blog, about, Calendly, formulario y demos. Lista y embudos en [UTM-LINKS.md](UTM-LINKS.md) §3.
+- Enlaces con UTM en el perfil: sitio web de LinkedIn (antes apuntaba al Framer viejo), sitio web de GitHub y Mesa Lista en Destacado de LinkedIn.
+
+### Demos en los casos
+- **Mesa Lista:** el visitante toma un pedido en el "celular del mesero", lo ve llegar a la TV de cocina y lo mueve por el KDS; con el interruptor de internet apagado sigue vendiendo y sincroniza al volver.
+- **Tatami Pass:** credenciales firmadas con **Ed25519 real** en el navegador. El scanner valida solo con la clave pública y muestra válida, anti-passback, revocada y firma alterada, con un registro encadenado por SHA-256.
+- **Fintru:** calculadora del gasto seguro del día.
+- Se cargan solo en su caso (`next/dynamic`, sin SSR) y están en `src/components/demos/`.
+
+### Casos y conversión
+- Cifras (`impact`) bajo el título de Mesa Lista y Tatami Pass, con datos ya publicados.
+- La cabecera del caso ya no arranca en `opacity: 0` (se veía en blanco hasta hidratar).
+- CTA final del caso: preselecciona el servicio, guarda `ref=case_<slug>` y ofrece Calendly.
+- **Formulario:** llega completo en el HTML (lee `searchParams` en el servidor), errores por campo con foco, opción "No estoy seguro", campo "¿Cómo llegaste aquí?", y panel de éxito con "Agendar 30 min". La API acepta `source`, `ref` y `not-sure`, y el correo del lead muestra "Llegó por".
+- Navegación: Casos · Servicios · Notas · Sobre mí · Experiencia. "Hablemos" visible desde tablet y la marca visible en móvil.
+- Foco visible global (`:focus-visible` con `--accent-ink`).
+
+### Contenido
+- Correcciones de las auditorías en `cv-copy.json`: voz (sin "vosotros"), marca ("jsburbano"), `proofLine` en el orden de BRAND, notas internas de LingoQuesto fuera, Fintru sin la fecha vencida, Cheaf con capacidades concretas en vez de resultados vagos, títulos en español en /about y en los casos.
+- Borradores para LinkedIn (sin publicar): [linkedin/posts-blog.md](linkedin/posts-blog.md) y pedidos de testimonios en [linkedin/testimonios.md](linkedin/testimonios.md).
+
+### Sitio bilingüe
+- Español sin prefijo (las URLs no cambian) e inglés bajo `/en`, con selector ES/EN en el menú.
+- Contenido en inglés en `src/data/cv-copy.en.json` y `src/data/posts/en/`; textos de interfaz en `src/i18n/`.
+- `hreflang` (`es`, `en`, `x-default`) en cada página y sitemap con ambos idiomas.
+
 ## 2026-12-22 — Leads por email con marca, embudo y UTM
 
 Rama `feat/lead-emails`.

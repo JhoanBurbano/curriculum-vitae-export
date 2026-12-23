@@ -5,12 +5,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { PostCard } from "@/components/blog/post-card";
 import { clarityEvent } from "@/lib/analytics/clarity";
 import { DUR_BASE, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
-import { TOPIC_LABELS, type BlogPost, type BlogTopic } from "@/types/blog";
+import type { BlogPost, BlogTopic } from "@/types/blog";
+import { useDictionary } from "@/providers/locale-provider";
 
 type Filter = "all" | BlogTopic;
 
 export function BlogIndex({ posts, topics }: { posts: BlogPost[]; topics: { topic: BlogTopic; count: number }[] }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const t = useDictionary().blog;
 
   const visible = useMemo(
     () => (filter === "all" ? posts : posts.filter((p) => p.topics.includes(filter))),
@@ -24,9 +26,9 @@ export function BlogIndex({ posts, topics }: { posts: BlogPost[]; topics: { topi
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar publicaciones por tema">
-        {([{ id: "all" as Filter, label: "Todos" }] as { id: Filter; label: string }[])
-          .concat(topics.map((t) => ({ id: t.topic, label: `${TOPIC_LABELS[t.topic]} · ${t.count}` })))
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.filterAria}>
+        {([{ id: "all" as Filter, label: t.all }] as { id: Filter; label: string }[])
+          .concat(topics.map((x) => ({ id: x.topic, label: `${t.topics[x.topic]} · ${x.count}` })))
           .map((f) => {
             const active = filter === f.id;
             return (
@@ -75,7 +77,7 @@ export function BlogIndex({ posts, topics }: { posts: BlogPost[]; topics: { topi
 
       {visible.length === 0 && (
         <p className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center text-sm text-[var(--muted)]">
-          Todavía no hay publicaciones en este tema.
+          {t.empty}
         </p>
       )}
     </div>

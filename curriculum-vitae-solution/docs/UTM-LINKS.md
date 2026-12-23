@@ -48,13 +48,40 @@ Eventos personalizados que dispara el sitio (Clarity → *Filtros → Eventos pe
 | 6c. Usó el correo de respaldo | `service_request_mailto_fallback` | Clic en el `mailto` |
 | Reserva | `final_cta_booking_clicked`, `calendar_clicked` | Clic hacia Calendly |
 
+#### Eventos añadidos en diciembre 2026
+
+| Evento | Dónde |
+|---|---|
+| `case_cta_request_clicked` | CTA final del caso → formulario (`?service=…&ref=case_<slug>`) |
+| `booking_clicked` | Cualquier clic a Calendly desde caso, post o éxito del formulario |
+| `services_booking_clicked` · `request_page_booking_clicked` · `success_booking_clicked` | Calendly en /services, en /request-service y en el panel de éxito |
+| `service_cta_clicked` | "Solicitar" de cada servicio (home y /services) |
+| `post_cta_request_clicked` · `about_cta_clicked` | CTA del final de cada post y de /about |
+| `service_request_invalid` (+ etiqueta `invalid_field`) | El formulario rechaza un campo |
+| `service_request_service_changed` | El visitante cambia el servicio preseleccionado |
+| Etiquetas `lead_source` y `service_request_source` | `?ref=` de la superficie y respuesta a "¿Cómo llegaste aquí?" |
+| `demo_<id>_viewed` → `demo_<id>_started` → hitos → `demo_<id>_cta_clicked` | Demos de Mesa Lista (`mesa_lista`), Tatami Pass (`tatami_pass`) y Fintru (`fintru`); etiqueta de sesión `demo_used` |
+| `lang_switched` (+ etiqueta `lang`) | Selector ES/EN |
+
+Hitos de cada demo: Mesa Lista `order_sent`, `order_sent_offline`, `went_offline`, `back_online`, `kds_*`; Tatami Pass `scan_valid`, `scan_passback`, `scan_revoked`, `scan_forged`, `exit`; Fintru `input_changed`, `spend_logged`.
+
+#### Embudos a configurar en Clarity
+
+Clarity solo permite usar en un embudo los eventos que ya recibió al menos una vez, así que se crean después de que cada evento dispare en producción.
+
+1. **Formulario:** URL `/request-service` → `service_request_started` → `service_request_submitted` → `service_request_success`.
+2. **Caso → lead:** URL `/projects/*` → `case_cta_request_clicked` → `service_request_started` → `service_request_success`.
+3. **Demo → lead:** `demo_*_started` → `demo_*_cta_clicked` → `service_request_success` (segmentar por `demo_used`).
+4. **Servicios → lead:** URL `/services` → `service_cta_clicked` → `service_request_started` → `service_request_success`.
+5. **Reserva:** cualquier `*booking_clicked` (Calendly no devuelve la conversión: crúzalo con sus reservas por UTM).
+
 Cómo leerlo: si muchos llegan a 3 y pocos a 4, la página no convence. Si llegan a 4 y no a 5, el formulario es largo o confuso. Si hay 5 sin 6a, falla la entrega.
 
 ### Límite importante
 
 Clarity **solo se carga si el visitante acepta el aviso de analítica** (GDPR y Ley 1581). Quien rechaza o ignora el aviso no aparece en Clarity ni en sus UTM. Las ~18 sesiones al mes son un **mínimo**, no el tráfico real.
 
-Para contar todas las visitas, activa **Vercel Web Analytics**, que funciona sin cookies, junto con el componente `<Analytics />` de `@vercel/analytics`. Vercel también desglosa por `utm_source`, `utm_medium` y `utm_campaign`. Clarity se queda para grabaciones y para el embudo detallado.
+Para contar todas las visitas está **Vercel Web Analytics** (activo desde el 2026-12-22, sin cookies, componente `<Analytics />` en el layout). Vercel también desglosa por `utm_source`, `utm_medium` y `utm_campaign`. Clarity se queda para grabaciones y para el embudo detallado.
 
 ## 4. Rutina mensual (15 min)
 

@@ -2,7 +2,8 @@ import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import type { ProjectWithKind } from "@/lib/projects";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { CaseImageFrame } from "@/components/case-image";
-import { formatPeriodEs } from "@/lib/format";
+import { formatPeriod } from "@/lib/format";
+import { getDictionary, localizePath, type Locale } from "@/lib/i18n";
 
 /**
  * Casos flagship en la home (§8, §24).
@@ -17,15 +18,16 @@ import { formatPeriodEs } from "@/lib/format";
  * mobile en producción, SaaS de dominio y producto fintech. La evidencia va en el
  * mismo orden que el claim.
  */
-export function FlagshipCases({ projects }: { projects: ProjectWithKind[] }) {
+export function FlagshipCases({ projects, lang }: { projects: ProjectWithKind[]; lang: Locale }) {
   if (!projects.length) return null;
+  const t = getDictionary(lang);
 
   return (
     <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
       {projects.map((p, i) => (
         <li key={p.slug}>
           <ClarityTrackedLink
-            href={`/projects/${p.slug}`}
+            href={localizePath(lang, `/projects/${p.slug}`)}
             clarityEventOnClick={`project_opened_${p.slug}`}
             className={`group grid gap-4 py-8 transition sm:gap-8 sm:py-10 ${p.cover ? "sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_300px]" : "sm:grid-cols-[auto_1fr]"}`}
           >
@@ -43,7 +45,7 @@ export function FlagshipCases({ projects }: { projects: ProjectWithKind[] }) {
                     {p.highlight}
                   </span>
                 )}
-                <span className="text-xs text-[var(--muted)]">{formatPeriodEs(p.year)}</span>
+                <span className="text-xs text-[var(--muted)]">{formatPeriod(p.year, lang)}</span>
               </div>
 
               <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-tight transition group-hover:text-[var(--accent-ink)] sm:text-3xl">
@@ -70,7 +72,7 @@ export function FlagshipCases({ projects }: { projects: ProjectWithKind[] }) {
               </ul>
 
               <span className="mt-5 inline-flex text-sm font-semibold text-[var(--fg)] underline-offset-4 transition group-hover:text-[var(--accent-ink)] group-hover:underline">
-                Ver el caso <span aria-hidden>&nbsp;→</span>
+                {t.flagship.viewCase} <span aria-hidden>&nbsp;→</span>
               </span>
             </div>
 

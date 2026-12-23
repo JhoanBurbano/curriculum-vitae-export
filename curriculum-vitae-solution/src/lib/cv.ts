@@ -1,10 +1,14 @@
 import raw from "@/data/cv-copy.json";
+import rawEn from "@/data/cv-copy.en.json";
 import type { CvCopy, CvExperienceItem } from "@/types/cv";
+import type { Locale } from "@/lib/i18n";
 
 export const cv: CvCopy = raw as CvCopy;
+const cvEn: CvCopy = rawEn as CvCopy;
 
-export function getCv(): CvCopy {
-  return cv;
+/** Contenido del sitio en `lang`. Sin argumento, el español (idioma canónico). */
+export function getCv(lang: Locale = "es"): CvCopy {
+  return lang === "en" ? cvEn : cv;
 }
 
 /**
@@ -26,6 +30,13 @@ export function getSiteUrl(): string {
 export function getSummaryEs(c: CvCopy = cv): string {
   return (c as CvCopy & { professionalSummaryEs?: string }).professionalSummaryEs ?? c.professionalSummary;
 }
+
+/**
+ * Resumen del sitio en el idioma de `c`. `cv-copy.en.json` tiene la misma forma
+ * que el español, así que su `professionalSummaryEs` es el resumen del sitio ya
+ * traducido; la lógica es la misma.
+ */
+export const getSiteSummary = getSummaryEs;
 
 const LAUNCH_IN_PERIOD = /\blaunch\b/i;
 

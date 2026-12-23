@@ -97,7 +97,7 @@ export function MesaListaDemo({ lang = "es" }: { lang?: DemoLang }) {
     track(online ? "order_sent" : "order_sent_offline");
     setOrders((o) => [
       ...o,
-      { id: Date.now(), table, items: draft, status: "new", synced: online, minute: clock },
+      { id: Date.now(), table, items: draft, status: "new", synced: online, minute: clock + 2 },
     ]);
     setDraft([]);
     setClock((c) => c + 2);

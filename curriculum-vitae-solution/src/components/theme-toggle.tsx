@@ -3,6 +3,7 @@
 import { useTheme } from "next-themes";
 import { clarityEvent } from "@/lib/analytics/clarity";
 import { IconButton } from "@/components/ui/icon-button";
+import { useDictionary } from "@/providers/locale-provider";
 
 /**
  * Toggle de tema.
@@ -16,10 +17,11 @@ import { IconButton } from "@/components/ui/icon-button";
  */
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const t = useDictionary();
 
   return (
     <IconButton
-      label="Cambiar tema"
+      label={t.nav.themeToggle}
       onClick={() => {
         clarityEvent("theme_toggle");
         setTheme(resolvedTheme === "dark" ? "light" : "dark");

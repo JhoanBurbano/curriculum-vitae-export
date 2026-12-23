@@ -3,6 +3,8 @@
 import Link from "next/link";
 import type { CvCopy } from "@/types/cv";
 import { clarityEvent } from "@/lib/analytics/clarity";
+import { localizeHref } from "@/lib/i18n";
+import { useDictionary, useLocale } from "@/providers/locale-provider";
 
 /**
  * Cierre de la home (§36).
@@ -12,6 +14,8 @@ import { clarityEvent } from "@/lib/analytics/clarity";
  * que cualifica al que escribe.
  */
 export function FinalCta({ cta, bookingUrl }: { cta?: CvCopy["finalCta"]; bookingUrl?: string }) {
+  const locale = useLocale();
+  const t = useDictionary().finalCta;
   if (!cta) return null;
 
   return (
@@ -24,14 +28,14 @@ export function FinalCta({ cta, bookingUrl }: { cta?: CvCopy["finalCta"]; bookin
           <p className="mt-5 text-base leading-relaxed text-[var(--muted)] sm:text-lg">{cta.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href={cta.primary.href}
+              href={localizeHref(locale, cta.primary.href)}
               onClick={() => clarityEvent("final_cta_primary_clicked")}
               className="inline-flex rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
             >
               {cta.primary.label}
             </Link>
             <Link
-              href={cta.secondary.href}
+              href={localizeHref(locale, cta.secondary.href)}
               onClick={() => clarityEvent("final_cta_secondary_clicked")}
               className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
             >
@@ -45,7 +49,7 @@ export function FinalCta({ cta, bookingUrl }: { cta?: CvCopy["finalCta"]; bookin
                 onClick={() => clarityEvent("final_cta_booking_clicked")}
                 className="inline-flex items-center px-2 py-3 text-sm font-semibold text-[var(--fg)] underline decoration-[var(--accent)] underline-offset-4 transition hover:text-[var(--accent-ink)]"
               >
-                o agenda 30 min →
+                {t.booking}
               </a>
             )}
           </div>

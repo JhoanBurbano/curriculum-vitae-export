@@ -4,6 +4,7 @@
  * imágenes OG.
  */
 import { getCv } from "@/lib/cv";
+import type { Locale } from "@/lib/i18n";
 
 /**
  * Correos de marca jsburbano (docs/BRAND.md).
@@ -51,8 +52,8 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function brand() {
-  const h = getCv().header;
+function brand(lang: Locale = "es") {
+  const h = getCv(lang).header;
   return {
     name: h.brand ?? "jsburbano",
     person: `${cap(h.nameLine1)} ${cap(h.nameLine2)}`,
@@ -82,10 +83,10 @@ function firstName(name: string): string {
   return name.trim().split(/\s+/)[0] ?? name;
 }
 
-function layout(preheader: string, body: string): string {
-  const b = brand();
+function layout(preheader: string, body: string, lang: Locale = "es"): string {
+  const b = brand(lang);
   return `<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${escapeHtml(b.name)}</title></head>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${escapeHtml(b.name)}</title></head>
 <body style="margin:0;padding:0;background:${C.bg};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg};">
@@ -157,8 +158,12 @@ ${button(`mailto:${encodeURIComponent(lead.email)}`, `Responder a ${firstName(le
   return { subject, html, text };
 }
 
-/** Confirmación al cliente: que sepa que llegó y qué pasa ahora. */
-export function leadConfirmationEmail(lead: LeadEmailInput): EmailContent {
+/**
+ * Confirmación al cliente: que sepa que llegó y qué pasa ahora. Va en el idioma
+ * en que llenó el formulario; el aviso a Jhoan siempre en español.
+ */
+export function leadConfirmationEmail(lead: LeadEmailInput, lang: Locale = "es"): EmailContent {
+  if (lang === "en") return leadConfirmationEmailEn(lead);
   const b = brand();
   const name = firstName(lead.name);
   const subject = `Recibí tu solicitud · ${b.name}`;
@@ -194,8 +199,47 @@ ${bookingHtml}
   return { subject, html, text };
 }
 
+/** Confirmación al cliente en inglés (formulario enviado desde `/en`). */
+export function leadConfirmationEmailEn(lead: LeadEmailInput): EmailContent {
+  const b = brand("en");
+  const name = firstName(lead.name);
+  const subject = `I got your request · ${b.name}`;
+
+  const bookingHtml = b.booking
+    ? `<p style="margin:24px 0 0;font-size:15px;line-height:1.6;">Rather talk it through? Book 30 minutes with me:</p>
+${button(b.booking, "Book 30 min")}`
+    : "";
+
+  const html = layout(
+    `I got your request for ${lead.serviceLabel}. I'll reply personally.`,
+    `<h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;">Hi ${escapeHtml(name)}, I got your request.</h1>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:${C.fg};">Thanks for writing to me about <strong>${escapeHtml(lead.serviceLabel)}</strong>. I'll read your message carefully and reply personally with a proposal or with the specific questions I need answered to put one together.</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:${C.muted};">Here's what you sent me:</p>
+${messageBlock(lead.message)}
+${bookingHtml}
+<p style="margin:24px 0 0;font-size:15px;line-height:1.6;">${escapeHtml(b.person)}</p>`,
+    "en",
+  );
+
+  const text = [
+    `Hi ${name}, I got your request.`,
+    "",
+    `Thanks for writing to me about ${lead.serviceLabel}. I'll read your message carefully and reply personally with a proposal or with the specific questions I need answered to put one together.`,
+    "",
+    "Here's what you sent me:",
+    lead.message,
+    ...(b.booking ? ["", `Rather talk it through? Book 30 minutes: ${b.booking}`] : []),
+    "",
+    b.person,
+    `${b.role} · ${b.site}/en`,
+  ].join("\n");
+
+  return { subject, html, text };
+}
+
 /** Bienvenida a quien se suscribe al blog. */
-export function subscribeWelcomeEmail(): EmailContent {
+export function subscribeWelcomeEmail(lang: Locale = "es"): EmailContent {
+  if (lang === "en") return subscribeWelcomeEmailEn();
   const b = brand();
   const subject = `Te suscribiste a las notas de ${b.name}`;
   const html = layout(
@@ -212,6 +256,31 @@ ${button(`${b.site}/blog`, "Leer las notas")}
     `Notas: ${b.site}/blog`,
     "",
     "Si no te suscribiste tú, ignora este correo o respóndelo y te saco de la lista.",
+    "",
+    b.person,
+  ].join("\n");
+  return { subject, html, text };
+}
+
+/** Bienvenida en inglés (suscripción desde `/en/blog`). */
+export function subscribeWelcomeEmailEn(): EmailContent {
+  const b = brand("en");
+  const subject = `You subscribed to ${b.name}'s notes`;
+  const html = layout(
+    "Thanks for subscribing. I'll write when I publish something new.",
+    `<h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;">Thanks for subscribing.</h1>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6;">I'll write when I publish a new note on applied AI, payments and mobile in production. Rarely, and only when it's worth it.</p>
+${button(`${b.site}/en/blog`, "Read the notes")}
+<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:${C.muted};">If you didn't subscribe, ignore this email or reply to it and I'll take you off the list.</p>`,
+    "en",
+  );
+  const text = [
+    "Thanks for subscribing.",
+    "",
+    "I'll write when I publish a new note on applied AI, payments and mobile in production. Rarely, and only when it's worth it.",
+    `Notes: ${b.site}/en/blog`,
+    "",
+    "If you didn't subscribe, ignore this email or reply to it and I'll take you off the list.",
     "",
     b.person,
   ].join("\n");

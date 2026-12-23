@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CvExperienceItem } from "@/types/cv";
-import { formatPeriodEs } from "@/lib/format";
+import { formatPeriod } from "@/lib/format";
+import { getDictionary, localizePath, type Locale } from "@/lib/i18n";
 
 /**
  * Timeline de experiencia (§17).
@@ -10,13 +11,14 @@ import { formatPeriodEs } from "@/lib/format";
  * mismo tamaño demuestra cantidad, no progresión — y entierra Cheaf y Aplazo
  * entre prácticas de bootcamp.
  */
-export function ExperienceTimeline({ experience }: { experience: CvExperienceItem[] }) {
+export function ExperienceTimeline({ experience, lang }: { experience: CvExperienceItem[]; lang: Locale }) {
+  const t = getDictionary(lang).experience;
   return (
     <ol className="relative mx-auto max-w-3xl border-l border-[var(--border)] pl-8">
       {experience.map((job, i) => (
         <li key={`${job.company}-${job.period}`} className="mb-12 last:mb-0">
           <span className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg)]" />
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-ink)]">{formatPeriodEs(job.period)}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-ink)]">{formatPeriod(job.period, lang)}</p>
           <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold">{job.role}</h3>
           <p className="text-sm font-medium text-[var(--muted)]">{job.company}</p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{job.description}</p>
@@ -37,17 +39,17 @@ export function ExperienceTimeline({ experience }: { experience: CvExperienceIte
               ingeniería sólida, no una reescritura retroactiva de la carrera. */}
           {job.aiLeverage && (
             <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
-              <span className="font-semibold uppercase tracking-field text-[var(--muted)]">AI leverage:</span>{" "}
+              <span className="font-semibold uppercase tracking-field text-[var(--muted)]">{t.aiLeverage}</span>{" "}
               {job.aiLeverage}
             </p>
           )}
 
           {job.caseStudySlug && (
             <Link
-              href={`/projects/${job.caseStudySlug}`}
+              href={localizePath(lang, `/projects/${job.caseStudySlug}`)}
               className="mt-4 inline-flex text-sm font-semibold text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline"
             >
-              Ver el caso <span aria-hidden>&nbsp;→</span>
+              {t.viewCase} <span aria-hidden>&nbsp;→</span>
             </Link>
           )}
 
@@ -66,7 +68,7 @@ export function ExperienceTimeline({ experience }: { experience: CvExperienceIte
  * Sigue estando —quitarla dejaría un hueco de años sin explicar—, pero ocupa una
  * línea cada una en lugar de un bloque.
  */
-export function EarlierExperience({ experience }: { experience: CvExperienceItem[] }) {
+export function EarlierExperience({ experience, lang }: { experience: CvExperienceItem[]; lang: Locale }) {
   if (!experience.length) return null;
 
   return (
@@ -74,7 +76,7 @@ export function EarlierExperience({ experience }: { experience: CvExperienceItem
       {experience.map((job) => (
         <li key={`${job.company}-${job.period}`} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6">
           <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-[var(--muted)] sm:w-32">
-            {formatPeriodEs(job.period)}
+            {formatPeriod(job.period, lang)}
           </span>
           <span className="flex-1">
             <span className="font-[family-name:var(--font-display)] text-base font-bold">{job.role}</span>

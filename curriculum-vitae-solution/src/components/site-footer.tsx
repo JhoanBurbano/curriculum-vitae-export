@@ -2,9 +2,11 @@ import Link from "next/link";
 import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import { getCv } from "@/lib/cv";
 import { ConsentReopenButton } from "@/components/consent-reopen-button";
+import { getDictionary, localizePath, type Locale } from "@/lib/i18n";
 
-export function SiteFooter() {
-  const c = getCv();
+export function SiteFooter({ lang }: { lang: Locale }) {
+  const c = getCv(lang);
+  const t = getDictionary(lang);
   return (
     <footer className="no-print mt-auto border-t border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -17,8 +19,8 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap items-center gap-4 text-sm">
           {/* El CV vive aquí, no en el nav: sigue accesible sin competir con la oferta. */}
-          <Link href="/cv" className="text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline">
-            CV
+          <Link href={localizePath(lang, "/cv")} className="text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline">
+            {t.footer.cv}
           </Link>
           {c.footerLinks.map((f) => (
             <ClarityTrackedLink

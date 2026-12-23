@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
 import {
   CONSENT_REOPEN_EVENT,
   claritySetTag,
@@ -11,6 +10,7 @@ import {
   type Consent,
 } from "@/lib/analytics/clarity";
 import { ConsentBanner } from "@/components/consent-banner";
+import { useLocale, useUnlocalizedPathname } from "@/providers/locale-provider";
 
 const projectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 const CONSENT_CHANGED_EVENT = "jsb:consent-changed";
@@ -33,7 +33,10 @@ function subscribe(onChange: () => void) {
  * pinta el banner para no hacerlo parpadear al hidratar.
  */
 export function ClarityProvider({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  // Ruta sin prefijo de idioma: /services y /en/services son la misma pantalla;
+  // el idioma va en su propia etiqueta.
+  const pathname = useUnlocalizedPathname();
+  const locale = useLocale();
   const stored = useSyncExternalStore(subscribe, readConsent, () => undefined);
   const [reopened, setReopened] = useState(false);
   const consent = reopened ? null : stored;
@@ -52,7 +55,8 @@ export function ClarityProvider({ children }: { children: React.ReactNode }) {
     if (!pathname || consent !== "granted") return;
     claritySetTag("route", pathname);
     claritySetTag("screen", pathname === "/" ? "home" : pathname.replace(/^\//, "").replace(/\//g, "_") || "home");
-  }, [pathname, consent]);
+    claritySetTag("lang", locale);
+  }, [pathname, consent, locale]);
 
   function choose(value: Consent) {
     writeConsent(value);

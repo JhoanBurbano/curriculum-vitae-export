@@ -1,5 +1,6 @@
 import type { CareerStage } from "@/types/cv";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 /**
  * Progresión de carrera (§16).
@@ -8,19 +9,19 @@ import { Eyebrow } from "@/components/ui/eyebrow";
  * ocho años y no como una etiqueta adoptada el año pasado. Una lista de once
  * empleos no comunica eso: comunica cantidad. Seis etapas sí.
  */
-export function CareerProgression({ stages }: { stages?: CareerStage[] }) {
+export function CareerProgression({ stages, lang }: { stages?: CareerStage[]; lang: Locale }) {
   if (!stages?.length) return null;
+  const t = getDictionary(lang).progression;
 
   return (
     <section className="border-t border-[var(--border)] bg-[var(--surface)]/40">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <Eyebrow>Progresión</Eyebrow>
+        <Eyebrow>{t.eyebrow}</Eyebrow>
         <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold sm:text-3xl">
-          Cómo se llega hasta aquí
+          {t.title}
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-          Ocho años en los que cada etapa se apoya en la anterior. La AI es la capa más
-          reciente, no el punto de partida.
+          {t.body}
         </p>
 
         <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">

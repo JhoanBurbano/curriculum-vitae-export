@@ -1,6 +1,7 @@
 "use client";
 
 import { clarityEvent } from "@/lib/analytics/clarity";
+import { useDictionary } from "@/providers/locale-provider";
 
 /** Añade `nocache` = timestamp para saltarse la caché del PDF. */
 function withNocache(base: string): string {
@@ -24,6 +25,7 @@ function withNocache(base: string): string {
  * uno por descarga en vez de uno por montaje.
  */
 export function CvActions({ pdfBaseUrl }: { pdfBaseUrl: string }) {
+  const t = useDictionary().cv;
   return (
     <div className="no-print fixed bottom-6 right-6 z-[200] flex flex-wrap items-center gap-2">
       <button
@@ -34,7 +36,7 @@ export function CvActions({ pdfBaseUrl }: { pdfBaseUrl: string }) {
         }}
         className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--fg)] shadow-lg transition hover:border-[var(--accent)]"
       >
-        Imprimir
+        {t.print}
       </button>
 
       <a
@@ -50,7 +52,7 @@ export function CvActions({ pdfBaseUrl }: { pdfBaseUrl: string }) {
         }}
         className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--accent)] bg-[var(--accent)] px-5 py-3 text-sm font-bold text-[var(--accent-fg)] shadow-[0_0_24px_rgba(204,255,0,0.35)] transition hover:brightness-110"
       >
-        Descargar PDF
+        {t.download}
       </a>
     </div>
   );

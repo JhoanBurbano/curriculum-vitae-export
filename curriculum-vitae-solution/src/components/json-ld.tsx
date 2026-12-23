@@ -1,4 +1,5 @@
-import { getCv, getSiteUrl } from "@/lib/cv";
+import { getCv, getSiteSummary, getSiteUrl } from "@/lib/cv";
+import { localizePath, type Locale } from "@/lib/i18n";
 
 function JsonLd({ payload }: { payload: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(payload) }} />;
@@ -14,8 +15,8 @@ function JsonLd({ payload }: { payload: unknown }) {
  * `description` es deliberadamente inequívoca (§29): un sistema de AI que resuma
  * este perfil debería poder decir qué construye Jhoan sin inferirlo.
  */
-export function JsonLdPerson() {
-  const c = getCv();
+export function JsonLdPerson({ lang }: { lang: Locale }) {
+  const c = getCv(lang);
   const name = `${c.header.nameLine1} ${c.header.nameLine2}`.trim();
   const email = c.header.contactLinks.find((l) => l.url.startsWith("mailto:"))?.url;
 
@@ -28,19 +29,19 @@ export function JsonLdPerson() {
         // La marca (docs/BRAND.md): así los buscadores unen "jsburbano" con la persona.
         alternateName: c.header.brand ?? "jsburbano",
         jobTitle: c.header.role ?? "AI Product Engineer",
-        url: getSiteUrl(),
+        url: `${getSiteUrl()}${localizePath(lang, "/")}`.replace(/\/$/, ""),
         image: `${getSiteUrl()}${c.header.image}`,
         email,
         sameAs: c.footerLinks.map((f) => f.url),
         knowsAbout: c.seo.keywords,
-        description: c.professionalSummary,
+        description: getSiteSummary(c),
         address: { "@type": "PostalAddress", addressCountry: "CO" },
       }}
     />
   );
 }
 
-/** Breadcrumb (§28). `items` va de la raíz a la página actual. */
+/** Breadcrumb (§28). `items` va de la raíz a la página actual; los `path` ya localizados. */
 export function JsonLdBreadcrumb({ items }: { items: Array<{ name: string; path: string }> }) {
   const base = getSiteUrl();
   return (
@@ -66,14 +67,16 @@ export function JsonLdCase({
   slug,
   stack,
   year,
+  lang,
 }: {
   title: string;
   description: string;
   slug: string;
   stack: string[];
   year: string;
+  lang: Locale;
 }) {
-  const c = getCv();
+  const c = getCv(lang);
   const base = getSiteUrl();
   const name = `${c.header.nameLine1} ${c.header.nameLine2}`.trim();
 
@@ -84,13 +87,13 @@ export function JsonLdCase({
         "@type": "CreativeWork",
         name: title,
         description,
-        url: `${base}/projects/${slug}`,
+        url: `${base}${localizePath(lang, `/projects/${slug}`)}`,
         creator: { "@type": "Person", name, url: base, jobTitle: c.header.role },
         author: { "@type": "Person", name, url: base },
-        image: `${base}/projects/${slug}/opengraph-image`,
+        image: `${base}${localizePath(lang, `/projects/${slug}`)}/opengraph-image`,
         keywords: stack.join(", "),
         dateCreated: year,
-        inLanguage: "es",
+        inLanguage: lang,
       }}
     />
   );

@@ -1,11 +1,18 @@
+"use client";
+
 import Link from "next/link";
-import { formatPostDate, getReadingMinutes } from "@/lib/blog";
+import { formatPostDate, getReadingMinutes } from "@/lib/blog-format";
+import { localizePath } from "@/lib/i18n";
+import { useDictionary, useLocale } from "@/providers/locale-provider";
 import { Badge } from "@/components/ui/badge";
 import { TextLink } from "@/components/ui/text-link";
-import { TOPIC_LABELS, type BlogPost } from "@/types/blog";
+import type { BlogPost } from "@/types/blog";
 
 /** Card de post. Mismo lenguaje que la card de proyecto: plano, borde 1px, el acento solo en el meta. */
 export function PostCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
+  const locale = useLocale();
+  const t = useDictionary().blog;
+  const href = localizePath(locale, `/blog/${post.slug}`);
   return (
     <article
       className={`group flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition hover:border-[var(--accent)]/45 ${
@@ -13,10 +20,10 @@ export function PostCard({ post, featured = false }: { post: BlogPost; featured?
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
-        {post.topics.map((t) => (
-          <Badge key={t}>{TOPIC_LABELS[t]}</Badge>
+        {post.topics.map((topic) => (
+          <Badge key={topic}>{t.topics[topic]}</Badge>
         ))}
-        <span className="ml-auto text-xs text-[var(--muted)]">{formatPostDate(post.date)}</span>
+        <span className="ml-auto text-xs text-[var(--muted)]">{formatPostDate(post.date, locale)}</span>
       </div>
 
       <h3
@@ -24,7 +31,7 @@ export function PostCard({ post, featured = false }: { post: BlogPost; featured?
           featured ? "text-2xl sm:text-3xl" : "text-xl"
         }`}
       >
-        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+        <Link href={href}>{post.title}</Link>
       </h3>
 
       <p className={`mt-3 flex-1 leading-relaxed text-[var(--muted)] ${featured ? "max-w-2xl text-base" : "text-sm"}`}>
@@ -32,10 +39,10 @@ export function PostCard({ post, featured = false }: { post: BlogPost; featured?
       </p>
 
       <div className="mt-5 flex items-center justify-between gap-3">
-        <TextLink href={`/blog/${post.slug}`} arrow>
-          Leer
+        <TextLink href={href} arrow>
+          {t.read}
         </TextLink>
-        <span className="text-xs text-[var(--muted)]">{getReadingMinutes(post)} min</span>
+        <span className="text-xs text-[var(--muted)]">{getReadingMinutes(post)} {t.min}</span>
       </div>
     </article>
   );

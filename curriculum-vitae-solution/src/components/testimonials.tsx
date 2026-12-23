@@ -1,5 +1,6 @@
 import type { CvTestimonial } from "@/types/cv";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 /**
  * Prueba social de terceros.
@@ -13,12 +14,12 @@ import { Eyebrow } from "@/components/ui/eyebrow";
  * Formato en `cv-copy.json`:
  *   { "quote": "...", "author": "Nombre", "role": "Cargo, Empresa", "url": "https://…" }
  */
-export function Testimonials({ items }: { items?: CvTestimonial[] }) {
+export function Testimonials({ items, lang }: { items?: CvTestimonial[]; lang: Locale }) {
   if (!items || items.length === 0) return null;
 
   return (
     <section className="mx-auto max-w-6xl border-t border-[var(--border)] px-4 py-16 sm:px-6 sm:py-20">
-      <Eyebrow>Lo que dicen</Eyebrow>
+      <Eyebrow>{getDictionary(lang).testimonials.eyebrow}</Eyebrow>
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         {items.map((t) => (
           <figure key={t.author} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">

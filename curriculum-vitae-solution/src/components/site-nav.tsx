@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -10,6 +9,9 @@ import { clarityEvent } from "@/lib/analytics/clarity";
 import { DUR_BASE, DUR_FAST, EASE_INOUT_QUINT, STAGGER } from "@/lib/motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { IconButton } from "@/components/ui/icon-button";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { localizePath } from "@/lib/i18n";
+import { useDictionary, useLocale, useUnlocalizedPathname } from "@/providers/locale-provider";
 
 function navClarityEvent(href: string) {
   const suffix = href === "/" ? "home" : href.slice(1).replace(/\//g, "_");
@@ -29,15 +31,19 @@ function navClarityEvent(href: string) {
  * reclutador y vive en el hero y en /experience.
  */
 const links = [
-  { href: "/projects", label: "Casos" },
-  { href: "/services", label: "Servicios" },
-  { href: "/blog", label: "Notas" },
-  { href: "/about", label: "Sobre mí" },
-  { href: "/experience", label: "Experiencia" },
+  { href: "/projects", key: "projects" },
+  { href: "/services", key: "services" },
+  { href: "/blog", key: "blog" },
+  { href: "/about", key: "about" },
+  { href: "/experience", key: "experience" },
 ] as const;
 
 export function SiteNav() {
-  const pathname = usePathname();
+  // Ruta sin prefijo de idioma: el pill activo y los eventos de Clarity son los
+  // mismos en /services y en /en/services.
+  const pathname = useUnlocalizedPathname();
+  const locale = useLocale();
+  const t = useDictionary();
   const [open, setOpen] = useState(false);
 
   function onNavigate(href: string) {
@@ -65,12 +71,12 @@ export function SiteNav() {
       <div className="bg-[var(--bg)]/80 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
           <Link
-            href="/"
+            href={localizePath(locale, "/")}
             onClick={() => onNavigate("/")}
             className="group inline-flex items-center gap-2 rounded-lg outline-none ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg)] focus-visible:ring-2"
           >
             <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/15 transition group-hover:ring-[var(--accent)]/50 sm:h-10 sm:w-10">
-              <Image src="/js-isotype.png" alt="jsburbano — inicio" fill className="object-contain p-1" sizes="40px" priority />
+              <Image src="/js-isotype.png" alt={t.nav.homeAlt} fill className="object-contain p-1" sizes="40px" priority />
             </span>
             <span className="hidden font-[family-name:var(--font-display)] text-base font-bold lowercase tracking-tight text-[var(--fg)] min-[380px]:inline">jsburbano</span>
           </Link>
@@ -84,7 +90,7 @@ export function SiteNav() {
               return (
                 <Link
                   key={l.href}
-                  href={l.href}
+                  href={localizePath(locale, l.href)}
                   onClick={() => onNavigate(l.href)}
                   className="relative px-3 py-2 text-sm font-medium text-[var(--muted)] transition hover:text-[var(--fg)]"
                 >
@@ -96,7 +102,7 @@ export function SiteNav() {
                     />
                   )}
                   <motion.span whileHover={{ y: -1 }} className="inline-block">
-                    {l.label}
+                    {t.nav.links[l.key]}
                   </motion.span>
                 </Link>
               );
@@ -104,17 +110,18 @@ export function SiteNav() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitcher className="hidden md:inline-flex" />
             <Link
-              href="/request-service"
+              href={localizePath(locale, "/request-service")}
               onClick={() => onNavigate("/request-service")}
               className="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 md:inline-flex"
             >
-              Hablemos <span aria-hidden>→</span>
+              {t.nav.cta} <span aria-hidden>→</span>
             </Link>
             <ThemeToggle />
             <IconButton
               shape="square"
-              label={open ? "Cerrar menú" : "Abrir menú"}
+              label={open ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={open}
               className="flex-col gap-1.5 md:hidden"
               onClick={() => setOpen((v) => !v)}
@@ -147,24 +154,25 @@ export function SiteNav() {
                   transition={{ delay: STAGGER * i, duration: DUR_FAST }}
                 >
                   <Link
-                    href={l.href}
+                    href={localizePath(locale, l.href)}
                     onClick={() => onNavigate(l.href)}
                     className="block font-[family-name:var(--font-display)] text-4xl font-bold leading-tight tracking-tight text-[var(--fg)] transition hover:text-[var(--accent-ink)]"
                   >
-                    {l.label}
+                    {t.nav.links[l.key]}
                   </Link>
                 </motion.div>
               ))}
             </nav>
             {/* El CTA también en móvil: es donde llega el tráfico de LinkedIn. */}
+            <LanguageSwitcher className="mb-6 flex text-base" onSwitch={() => setOpen(false)} />
             <Link
-              href="/request-service"
+              href={localizePath(locale, "/request-service")}
               onClick={() => onNavigate("/request-service")}
               className="mb-6 inline-flex w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 py-3.5 text-base font-bold text-[var(--accent-fg)]"
             >
-              Hablemos <span aria-hidden>&nbsp;→</span>
+              {t.nav.cta} <span aria-hidden>&nbsp;→</span>
             </Link>
-            <Eyebrow tone="muted">Navegación</Eyebrow>
+            <Eyebrow tone="muted">{t.nav.navigation}</Eyebrow>
           </motion.div>
         )}
       </AnimatePresence>

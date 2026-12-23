@@ -11,6 +11,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { HeroAsideConfig } from "@/types/cv";
+import { fmt } from "@/lib/i18n";
+import { useDictionary } from "@/providers/locale-provider";
 
 function parseExperienceYears(summary: string): number {
   const plus = summary.match(/(\d+)\s*\+\s*(years|años)/i) ?? summary.match(/(\d+)\s*\+/);
@@ -33,6 +35,7 @@ const shellClass =
 
 function YearsBlock({ professionalSummary }: { professionalSummary: string }) {
   const target = parseExperienceYears(professionalSummary);
+  const t = useDictionary().hero;
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
@@ -60,14 +63,14 @@ function YearsBlock({ professionalSummary }: { professionalSummary: string }) {
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.45, duration: 0.35 }}
-      aria-label={`Más de ${target} años construyendo producto`}
+      aria-label={fmt(t.yearsAria, { n: target })}
       className={shellClass}
     >
       <div aria-hidden className="flex flex-col items-center justify-center">
         <span className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-none tracking-tight text-[var(--accent)] tabular-nums [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
           {display}+
         </span>
-        <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#c8f090]/90">años</span>
+        <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#c8f090]/90">{t.years}</span>
       </div>
     </motion.aside>
   );
@@ -143,6 +146,7 @@ function RotateBlock({ lines, intervalMs }: { lines: string[]; intervalMs: numbe
 }
 
 function ProjectsBlock({ count }: { count: number }) {
+  const t = useDictionary().hero;
   const [display, setDisplay] = useState(0);
   useEffect(() => {
     if (count <= 0) return;
@@ -169,11 +173,11 @@ function ProjectsBlock({ count }: { count: number }) {
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.45, duration: 0.35 }}
-      aria-label={`${count} proyectos en este portafolio`}
+      aria-label={fmt(t.projectsAria, { n: count })}
       className={shellClass}
     >
       <span className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-none text-[var(--accent)] tabular-nums [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">{display}</span>
-      <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#c8f090]/90">casos</span>
+      <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#c8f090]/90">{t.cases}</span>
     </motion.aside>
   );
 }

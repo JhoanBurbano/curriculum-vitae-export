@@ -1,3 +1,7 @@
+"use client";
+
+import { useDictionary } from "@/providers/locale-provider";
+
 /**
  * Campo trampa para bots (ver `lib/server/guard.ts`).
  *
@@ -6,9 +10,10 @@
  * y `autoComplete="off"` evita que el navegador lo autocomplete.
  */
 export function Honeypot({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const t = useDictionary();
   return (
     <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-      <label htmlFor="website">No rellenes este campo</label>
+      <label htmlFor="website">{t.form.honeypot}</label>
       <input
         id="website"
         name="website"

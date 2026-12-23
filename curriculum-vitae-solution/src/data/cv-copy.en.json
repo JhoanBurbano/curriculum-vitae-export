@@ -1,0 +1,2000 @@
+{
+  "seo": {
+    "title": "Jhoan Burbano — AI Product Engineer",
+    "description": "jsburbano · Jhoan Burbano, AI Product Engineer. I take your product from problem to production: AI, payments and mobile. Discovery, architecture, code, AI workflows and deployment, with 8+ years building systems where the money is real.",
+    "siteUrl": "https://www.jsburbano.dev",
+    "locale": "en_US",
+    "keywords": [
+      "AI Product Engineer",
+      "Freelance AI Product Engineer",
+      "AI Product Engineer LATAM",
+      "Freelance Product Engineer",
+      "Agentic Systems Engineer",
+      "Multi-Agent Systems Engineer",
+      "React Native Fintech Engineer",
+      "Fintech Product Engineer",
+      "Payment Integration Engineer",
+      "AI MVP Development",
+      "Founding Engineer LATAM"
+    ]
+  },
+  "heroAside": {
+    "variant": "rotate",
+    "rotateLines": [
+      "Agentic Systems",
+      "Fintech & payments",
+      "Mobile in production"
+    ],
+    "rotateIntervalMs": 3000
+  },
+  "header": {
+    "subtitle": "I turn product problems into systems in production: discovery, UX, architecture, code, AI workflows and deployment.",
+    "nameLine1": "JHOAN",
+    "nameLine2": "BURBANO",
+    "image": "/photo.jpg",
+    "contactLine": "Colombia | www.jsburbano.dev | joans.burbano@gmail.com | linkedin.com/in/jsburbano",
+    "contactLinks": [
+      {
+        "label": "www.jsburbano.dev",
+        "url": "https://www.jsburbano.dev/?utm_source=cv&utm_medium=pdf&utm_campaign=cv"
+      },
+      {
+        "label": "joans.burbano@gmail.com",
+        "url": "mailto:joans.burbano@gmail.com"
+      },
+      {
+        "label": "linkedin.com/in/jsburbano",
+        "url": "https://linkedin.com/in/jsburbano"
+      }
+    ],
+    "promise": "I take your product from problem to production: AI, payments and mobile.",
+    "bookingUrl": "https://calendly.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar",
+    "role": "AI Product Engineer",
+    "specialties": [
+      "Agentic Systems",
+      "Fintech",
+      "Mobile",
+      "Full-stack"
+    ],
+    "proofLine": "8+ years shipping product to production · Agentic Systems · Fintech & payments · Mobile · Full-stack",
+    "brand": "jsburbano"
+  },
+  "professionalSummary": "Jhoan Burbano is an AI Product Engineer with 8+ years of software engineering experience, specializing in production AI systems, fintech, payments and mobile products. He combines product thinking, technical architecture and hands-on execution to take products from problem discovery to production.",
+  "softSkills": [
+    "Clear communication with product and stakeholders",
+    "Systems thinking and prioritization under uncertainty",
+    "Technical mentoring and constructive code reviews",
+    "Remote, async-first teamwork",
+    "Adaptability and continuous learning",
+    "Judgment and accountability in production AI"
+  ],
+  "softSkillsEn": [
+    "Clear communication with product and stakeholders",
+    "Systems thinking and prioritization under uncertainty",
+    "Technical mentoring and constructive code reviews",
+    "Remote, async-first teamwork",
+    "Adaptability and continuous learning",
+    "Judgment and accountability in production AI"
+  ],
+  "coreSkills": [
+    {
+      "category": "AI Engineering",
+      "items": [
+        "Agent orchestration",
+        "Context engineering",
+        "Structured outputs",
+        "Tool calling",
+        "RAG",
+        "Evaluation",
+        "Guardrails",
+        "Human-in-the-loop",
+        "Observability",
+        "AI-assisted SDLC",
+        "Prompt engineering"
+      ]
+    },
+    {
+      "category": "Product Engineering",
+      "items": [
+        "Product discovery",
+        "Domain modeling",
+        "MVP design",
+        "UX collaboration",
+        "Architecture",
+        "Experimentation",
+        "Analytics",
+        "Delivery"
+      ]
+    },
+    {
+      "category": "Mobile",
+      "items": [
+        "React Native",
+        "Production architecture",
+        "State management",
+        "Payments",
+        "Deep links",
+        "Release pipelines",
+        "iOS / Android"
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        "Node.js",
+        "NestJS",
+        "Express",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "MongoDB",
+        "APIs",
+        "Auth"
+      ]
+    },
+    {
+      "category": "Fintech",
+      "items": [
+        "Payments",
+        "Checkout",
+        "Transaction safety",
+        "Risk",
+        "Retry / idempotency",
+        "Payment gateway integrations"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "category": "AI stack",
+      "items": [
+        "OpenAI",
+        "Claude",
+        "Claude Code",
+        "Gemini",
+        "Cursor",
+        "Windsurf"
+      ]
+    },
+    {
+      "category": "Payment gateways",
+      "items": [
+        "Stripe",
+        "MercadoPago",
+        "Wompi",
+        "PayU",
+        "Kushki",
+        "Payválida",
+        "Conekta"
+      ]
+    },
+    {
+      "category": "Frontend & mobile",
+      "items": [
+        "React",
+        "React Native",
+        "Next.js",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "category": "Backend & data",
+      "items": [
+        "Node.js",
+        "NestJS",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "MongoDB",
+        "Firebase"
+      ]
+    },
+    {
+      "category": "Testing",
+      "items": [
+        "Jest",
+        "React Testing Library",
+        "Cypress",
+        "Playwright"
+      ]
+    },
+    {
+      "category": "CI/CD & infra",
+      "items": [
+        "GitHub Actions",
+        "Bitbucket Pipelines",
+        "CircleCI",
+        "Vercel"
+      ]
+    },
+    {
+      "category": "GenAI creative",
+      "items": [
+        "Midjourney",
+        "Firefly",
+        "Figma Make"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Senior Mobile Engineer (Team Lead)",
+      "company": "Cheaf",
+      "period": "2024 — Present",
+      "description": "I lead development of the mobile apps that run real transactional flows: checkout, delivery and validation. I use AI-assisted workflows to speed up development, refactoring and feature delivery, and I treat onboarding and the reliability of critical flows as part of the product, not as maintenance.",
+      "kind": "employment",
+      "weight": "flagship",
+      "highlights": [
+        "Real transactional flows end to end: checkout, delivery and post-payment validation.",
+        "Less onboarding friction, measured as time per step, not by gut feeling.",
+        "Reliability in failure states: retries, double taps and duplicate orders.",
+        "Technical leadership: per-feature boundaries, risk-driven reviews and production debugging."
+      ],
+      "caseStudySlug": "cheaf-marketplace-mobile",
+      "aiLeverage": "AI-assisted delivery for refactoring, documentation and feature generation; human review on payments and persistence.",
+      "descriptionEn": "Led development of mobile applications handling real transactional flows (checkout, delivery, validation). Applied AI-assisted workflows to accelerate development, refactoring, and feature delivery. Improved onboarding performance and reduced friction in critical flows. Increased reliability through better error handling and system design."
+    },
+    {
+      "role": "AI Product Engineer — Independent Products & AI R&D",
+      "company": "Freelance",
+      "period": "2023 — Present",
+      "description": "My own AI Product Engineering practice: I design and orchestrate multi-agent systems with defined roles, rules and execution flows, and apply them to the real development cycle — specification, code generation, refactoring, documentation and review. My own products also come out of here, where the discovery and the product decisions are mine.",
+      "kind": "independent",
+      "weight": "flagship",
+      "highlights": [
+        "Multi-agent product development system with an orchestrator, role-based agents and a human gate before production.",
+        "Context engineering and structured outputs so one agent's output can be consumed by the next, not just read.",
+        "Academy Manager, Fintru and Boolgool: my own products, where I chose the problem.",
+        "Brand and landing pages for academies as a repeatable line: Caucana, Academy Manager and TEAM BLACK."
+      ],
+      "caseStudySlug": "multi-agent-product-system",
+      "aiLeverage": "It is the work itself, not a helper: agents, tools, context, evaluation and human gates.",
+      "descriptionEn": "Independent AI Product Engineering practice: I design and orchestrate multi-agent systems with defined roles, rules and execution flows, applied to the real product development cycle — specification, code generation, refactoring, documentation and review. My own products originate here, where the discovery and the product decisions are mine.",
+      "roleEn": "AI Product Engineer — Independent Products & AI R&D"
+    },
+    {
+      "role": "Mobile Engineer (Team Lead)",
+      "company": "Teamcore",
+      "period": "2024 — 2025",
+      "description": "Built mobile apps for data-driven operational systems in retail. Worked on field execution flows and performance-sensitive features, with AI applied to code generation, refactoring and documentation. Focus on scalability and reliability in real-world conditions.",
+      "kind": "employment",
+      "weight": "flagship",
+      "highlights": [
+        "Field apps for retail: performance with incomplete data and spotty connectivity.",
+        "From spreadsheet to product: finite states and progressive saving.",
+        "AI-assisted delivery on refactors, with human review on persistence and permissions."
+      ],
+      "caseStudySlug": "operaciones-data-driven",
+      "aiLeverage": "AI-assisted code generation, refactoring and documentation; architecture decisions made by humans.",
+      "descriptionEn": "Developed mobile applications for data-driven operational systems in retail environments. Worked with execution workflows and performance-critical features. Leveraged AI tools for code generation, refactoring, and documentation. Focused on scalability, performance, and reliability in real-world conditions."
+    },
+    {
+      "role": "Senior Software Developer (Tech Lead)",
+      "company": "Somos Inmobiliarios",
+      "period": "2025 (Platform launch)",
+      "description": "Led development of a scalable real estate platform, combining product thinking, automation and system design. Built sales, learning and growth features, using AI-assisted workflows to speed up delivery, refactoring and documentation.",
+      "kind": "employment",
+      "weight": "standard",
+      "descriptionEn": "Led development of a scalable real estate platform combining product thinking, automation, and system design. Built features for sales, learning, and growth. Applied AI-assisted workflows to accelerate delivery, refactor systems, and generate documentation."
+    },
+    {
+      "role": "Product Engineer",
+      "company": "LingoQuesto",
+      "period": "2025 (MVP launch)",
+      "description": "Led product vision, design and development of an education product focused on real learning outcomes. Combined UX judgment with technical execution to build an MVP aligned with a market need.",
+      "kind": "employment",
+      "weight": "standard",
+      "caseStudySlug": "lingoquesto-case",
+      "descriptionEn": "Led product vision, design, and development of digital solutions focused on real user impact. Combined UX thinking with high-level technical execution to build scalable products aligned with market needs."
+    },
+    {
+      "role": "Frontend Engineer (Fintech)",
+      "company": "Aplazo",
+      "period": "2022 — 2023",
+      "description": "Owned payment and risk flows in a BNPL fintech. Implemented transaction validation logic and refactored critical modules as payment requirements evolved. Focus on reliability and edge-case handling in financial products.",
+      "kind": "employment",
+      "weight": "flagship",
+      "highlights": [
+        "Ownership of payment and risk flows in a production BNPL.",
+        "Transaction validation logic and refactoring of critical modules.",
+        "Handling financial edge cases: the happy path is the easy part."
+      ],
+      "caseStudySlug": "checkout-riesgo-aplazo",
+      "aiLeverage": "N/A in this period. AI came later, built on this foundation.",
+      "descriptionEn": "Owned and maintained payment and risk flows in a BNPL fintech environment. Implemented transaction validation logic and financial systems. Refactored critical modules aligned with evolving payment requirements. Focused on reliability and edge-case handling in financial products."
+    },
+    {
+      "role": "Software Developer",
+      "company": "e-volution",
+      "period": "2021 — 2022",
+      "description": "Led three fintech projects focused on payment systems and user experience. Built and maintained transactional systems, integrated payment gateways and improved the UX of financial flows.",
+      "kind": "employment",
+      "weight": "flagship",
+      "highlights": [
+        "Led three fintech projects focused on payment systems.",
+        "Payment gateway integrations and transactional systems.",
+        "Better UX in financial flows, where a copy mistake costs a transaction."
+      ],
+      "aiLeverage": "N/A in this period. AI came later, built on this foundation.",
+      "descriptionEn": "Led three fintech projects focused on payment systems and user experience. Built and maintained transactional systems, integrating payment gateways and improving UX in financial flows."
+    },
+    {
+      "role": "Team Lead",
+      "company": "SIA",
+      "period": "2022 — 2023",
+      "description": "Led the frontend team: sprint planning, progress tracking and aligning technical execution with business requirements. Oversaw feature delivery and refactoring strategy.",
+      "kind": "employment",
+      "weight": "earlier",
+      "aiLeverage": "N/A in this period. AI came later, built on this foundation.",
+      "descriptionEn": "Led frontend development team, planning sprints, tracking progress, and aligning technical execution with business requirements. Oversaw feature delivery and refactoring strategies to ensure product success."
+    },
+    {
+      "role": "Teaching Assistant (Full Stack)",
+      "company": "Henry",
+      "period": "2021 — 2022",
+      "description": "Supported students in a full-stack bootcamp with concepts, exercises and collaborative practices like pair programming, helping improve their learning process and technical understanding.",
+      "kind": "employment",
+      "weight": "earlier",
+      "aiLeverage": "N/A in this period. AI came later, built on this foundation.",
+      "descriptionEn": "Supported students in a full-stack bootcamp, guiding them through core concepts, exercises, and collaborative development practices like pair programming. Helped improve learning processes and technical understanding."
+    },
+    {
+      "role": "Full Stack Engineer",
+      "company": "Iuvity",
+      "period": "2020 — 2021",
+      "description": "Built web and mobile solutions with a focus on scalable architecture and user experience. Full-stack features and integrations across several products.",
+      "kind": "employment",
+      "weight": "earlier",
+      "aiLeverage": "N/A in this period. AI came later, built on this foundation.",
+      "descriptionEn": "Developed web and mobile solutions with focus on scalable architecture and user experience. Worked on fullstack features and integrations across different products."
+    },
+    {
+      "role": "Fullstack Engineer (Freelance)",
+      "company": "jsburbano",
+      "period": "2016 — 2020",
+      "description": "Built multiple fintech products and transactional systems on web and mobile. Implemented payment flows, transaction validation logic and data-driven dashboards, delivering end to end from product definition to production.",
+      "kind": "employment",
+      "weight": "earlier",
+      "aiLeverage": "N/A in this period. AI came later, built on this foundation.",
+      "descriptionEn": "Built multiple fintech-oriented products and transactional systems across web and mobile platforms. Implemented payment flows, transaction validation logic, and data-driven dashboards. Delivered end-to-end solutions from product definition to production."
+    }
+  ],
+  "projects": {
+    "web": [
+      {
+        "slug": "mesa-lista",
+        "title": "Mesa Lista — offline-first POS for restaurants",
+        "description": "A POS that runs on the restaurant's tablet and is used from the staff's phones and TV. It keeps selling without internet. In production at Donde Blanca restaurant (Popayán) since October 2026.",
+        "overview": "A POS for lunch restaurants with 6 to 30 tables that doesn't depend on internet, a printer or a new PC. First customer in production: Donde Blanca, in Popayán, which pays for monthly support.",
+        "context": "Cloud POS systems (Siigo, Loggro, Alegra) require stable internet, a printer and a PC, and don't understand how a Colombian set-lunch restaurant runs: a rotating daily menu, prepaid meal tickets, mixed Bre-B/cash payments and a quarter of orders to go. Most of these places still run on paper.",
+        "problem": "The business lives in a two-hour window. If the system goes down or depends on the carrier's network, service stops and the restaurant goes back to paper.",
+        "users": [
+          "Waiters taking orders from their phones",
+          "The kitchen, working from a TV (KDS)",
+          "The cashier and owner, who take payments, close the register and see the day's summary"
+        ],
+        "constraints": [
+          "Work without internet: sales can't depend on the cloud.",
+          "Zero new hardware: the restaurant's tablet or PC, the staff's phones and the TVs already on the walls.",
+          "Install without touching the carrier's router."
+        ],
+        "role": "AI Product Engineer · Product owner and end-to-end development",
+        "productApproach": "Local-first: the server runs in the restaurant on SQLite and syncs to the cloud when there's internet. Orders in three taps, a KDS on the kitchen TV paired by QR, and rules specific to set-lunch restaurants (daily menu, sold-out per option, meal tickets, pre-orders).",
+        "productDecisions": [
+          "Local-first instead of cloud: the restaurant keeps selling even if the internet goes down.",
+          "Existing phones and TVs instead of proprietary hardware: zero investment for the customer.",
+          "Measure from day one: product events on every screen to decide with data, not opinions.",
+          "Validate with 5 paying restaurants before investing in multi-tenancy or marketing."
+        ],
+        "architecture": "Node.js + SQLite server in the restaurant · PWA for phones, kitchen (KDS) and dining-room TV · cloud sync, encrypted backups and signed releases · local event analytics exportable to CSV.",
+        "aiLeverage": "Built with an agentic workflow (spec, code, review and E2E tests) with decisions documented in RFCs and ADRs. AI speeds up the build; product decisions come from pilot data.",
+        "challenges": [
+          "Pairing TVs and phones without anyone typing IP addresses or codes on the TV.",
+          "Mixed payments, split bills and meal tickets without slowing down a cashier at peak hour.",
+          "Shipping releases to a restaurant in production without interrupting service (48 h canary)."
+        ],
+        "outcomes": [
+          "In production at Donde Blanca since October 3, 2026, with a customer paying for monthly support.",
+          "Pilot: 30 to 38 orders closed per service day and tickets ready in 11 min (median).",
+          "Taking an order takes 20 s (median); 68% of payments come in through Bre-B.",
+          "Balanced register: $0 difference in the pilot's closeouts."
+        ],
+        "lessons": [
+          "Data decides the product: 90% of events came from the admin PIN, so the first fix was per-waiter sign-in.",
+          "Removing steps nobody uses (notes, tip, reason) is worth more than adding features."
+        ],
+        "stack": [
+          "Node.js",
+          "SQLite",
+          "TypeScript",
+          "PWA",
+          "Vitest",
+          "Playwright"
+        ],
+        "year": "2026 — Present",
+        "highlight": "In production",
+        "category": "SaaS",
+        "featured": true,
+        "spotlight": true,
+        "tier": 1,
+        "cover": {
+          "src": "/projects/mesa-lista/cover.webp",
+          "alt": "Mesa Lista kitchen display on the restaurant's TV, with orders by table",
+          "width": 1280,
+          "height": 720
+        },
+        "gallery": [
+          {
+            "src": "/projects/mesa-lista/mobile.webp",
+            "alt": "Mesa Lista table view on the waiter's phone",
+            "width": 412,
+            "height": 700
+          }
+        ],
+        "detailParagraphs": [
+          "A set-lunch restaurant makes almost all its sales in two hours. If the POS depends on internet or a printer, service fails exactly when it matters most.",
+          "Mesa Lista runs inside the restaurant and uses what it already has: the tablet or PC, the staff's phones and the kitchen TV.",
+          "It measures every screen from day one, so the next decisions come from pilot data, not assumptions."
+        ],
+        "impact": [
+          {
+            "value": "30–38",
+            "label": "orders closed per service day (pilot, Oct 2026)"
+          },
+          {
+            "value": "11 min",
+            "label": "ticket ready, median"
+          },
+          {
+            "value": "20 s",
+            "label": "to take an order, median"
+          },
+          {
+            "value": "$0",
+            "label": "difference in the pilot's register closeouts"
+          }
+        ]
+      },
+      {
+        "slug": "tatami-pass",
+        "title": "Tatami Pass — accreditation and access control for the ITF National Championship",
+        "description": "Accreditation and access-control system for the Colombian National Taekwon-Do ITF Championship 2026: credentials with a signed QR code, validated at every gate even with no network.",
+        "overview": "Online registration, import from SportData, credential issuing and printing, and gate validation. Used at the Colombian National Taekwon-Do ITF Championship 2026 in Popayán.",
+        "context": "Accreditation at nationals was done with paper badges, Excel lists per delegation and volunteers recognizing people by sight. The result: 30- to 40-minute lines on day one and zero traceability.",
+        "problem": "Validate every person at the gate in seconds, without depending on the arena's network, and without letting a fake or duplicate credential in.",
+        "users": [
+          "Competitors, coaches, judges, press and staff",
+          "Gate volunteers with 15 minutes of training",
+          "Event coordination"
+        ],
+        "constraints": [
+          "No guaranteed network in the arena: each gate must validate on its own.",
+          "No SportData API: idempotent CSV/XLSX import.",
+          "Personal data of minors: encryption and a 90-day purge."
+        ],
+        "role": "AI Product Engineer · Product, architecture and development",
+        "productApproach": "Three tiers that each work without the next: the scanner validates offline, the venue host is the source of truth, and the cloud handles registration and coordination. A documented paper fallback mode in case everything fails.",
+        "productDecisions": [
+          "QR codes signed with Ed25519: the scanner only needs the public key to validate offline.",
+          "Append-only scans: no sync conflicts and a hash-chained audit trail.",
+          "Desktop app for the host: the venue runs it without Docker or a terminal."
+        ],
+        "architecture": "Scanner PWA (React + Dexie) · Fastify + SQLite host with an admin panel and desktop app (Electron) · Registration in Next.js with Postgres (Neon), Blob and Resend on Vercel · shared domain core tested with Vitest.",
+        "aiLeverage": "Built with an agentic workflow: decisions in ADRs, tests per requirement, and load and network-outage simulation before the event.",
+        "challenges": [
+          "Anti-passback and duplicate alerts across gates with no central network.",
+          "Issuing, revoking and reprinting credentials on site during the event.",
+          "Letting an inexperienced volunteer run a gate after 15 minutes of training."
+        ],
+        "outcomes": [
+          "Used at the Colombian National Taekwon-Do ITF Championship 2026 (Popayán, November 2026).",
+          "309 credentials issued: 213 competitors, 55 coaches and 32 judges, among other roles.",
+          "Credentials batch-printed from an editable template, with a signed QR code and photo."
+        ],
+        "lessons": [
+          "Design for the worst day: offline mode isn't an extra, it's the product.",
+          "A domain I practice (Taekwon-Do) lets me see problems a brief doesn't mention."
+        ],
+        "stack": [
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Fastify",
+          "SQLite",
+          "Postgres",
+          "Electron",
+          "Ed25519"
+        ],
+        "year": "2026",
+        "highlight": "Used at a national event",
+        "category": "Product",
+        "featured": true,
+        "spotlight": true,
+        "tier": 1,
+        "cover": {
+          "src": "/projects/tatami-pass/cover.webp",
+          "alt": "Tatami Pass panel: National Championship credential design with preview",
+          "width": 1280,
+          "height": 800
+        },
+        "gallery": [
+          {
+            "src": "/projects/tatami-pass/radio.webp",
+            "alt": "Tatami Pass gate scanner with the gate-to-gate radio",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "detailParagraphs": [
+          "Accreditation at a national championship used to be done on paper and from memory. Tatami Pass turns it into credentials with a signed QR code and a gate that validates in seconds.",
+          "Each tier works without the next: if the cloud goes down the venue host keeps going, and if the host goes down each scanner validates on its own.",
+          "I built it from inside the sport: I practice ITF Taekwon-Do, so I know the event from the line, not from a brief."
+        ],
+        "impact": [
+          {
+            "value": "309",
+            "label": "credentials issued with a signed QR code"
+          },
+          {
+            "value": "213",
+            "label": "competitors accredited"
+          },
+          {
+            "value": "32",
+            "label": "judges accredited"
+          }
+        ]
+      },
+      {
+        "slug": "multi-agent-product-system",
+        "title": "Multi-agent product development system",
+        "description": "An orchestrator and role-based agents —product, design, engineering, QA— with a human gate before production. The system I build with, applied to my own work.",
+        "overview": "I build multi-agent systems for product and engineering workflows. This is the one I use every day: an orchestrator receives a product intent, routes it to agents with defined roles, and nothing reaches production without explicit human approval.",
+        "detailParagraphs": [
+          "Most agent demos work because the happy path is the only one tested. What changes when you put them to real work isn't the model: it's everything around the call — how context passes between steps, what happens when a tool fails, who decides something is done.",
+          "That's why the system isn't designed around prompts but around contracts: each agent receives a typed input and returns a structured output the next one can consume without interpretation. An agent that returns prose forces the next one to guess, and that's where errors pile up silently.",
+          "The most important product decision was where to put the human. Not at every step —that turns the system into an expensive form— but at the boundary where the cost of a mistake stops being reversible: before touching production."
+        ],
+        "context": "My own R&D practice, not a client engagement. It grew out of a concrete frustration: using code assistants one at a time works for isolated tasks, but it doesn't sustain a full product cycle — specify, design, build, verify.",
+        "problem": "A code assistant solves the step you ask for. It doesn't decide what gets built, doesn't keep the spec and the implementation consistent, and doesn't know when to stop. The result is local speed without real progress: lots of generated code, little convergence toward a product.",
+        "users": [
+          "Me, as an engineer running the full cycle of my own products.",
+          "The system applied to Academy Manager, Fintru and this site itself."
+        ],
+        "constraints": [
+          "A real token budget: every step costs money, so routing has to avoid unnecessary work, not maximize agents.",
+          "No team to review: the system must fail visibly, not degrade silently.",
+          "The products handle money (Fintru) and minors' data (Academy Manager): there are limits no agent crosses without approval."
+        ],
+        "role": "AI Product Engineer · design, implementation and operation",
+        "productApproach": "The system was designed around boundaries of responsibility, not model capabilities. Each agent exists because there's a distinct decision to make, not because the work can be split. If two agents make the same decision, one of them is redundant.",
+        "productDecisions": [
+          "An orchestrator, not a fixed chain: routing depends on intent, and a small request doesn't pay the cost of going through every role.",
+          "Mandatory structured outputs between agents. Prose is allowed only at the boundary with the human.",
+          "A single human gate, before production. Approving every step kills the leverage; approving none kills trust.",
+          "Retries are bounded and explicit. An agent that retries indefinitely turns a cheap failure into an expensive bill.",
+          "No persistent memory across unrelated runs: context is built per task. Global memory sounds powerful and in practice it contaminates."
+        ],
+        "architecture": "The orchestrator is the only component that holds run state: it knows the intent, decides routing, assembles each agent's context and consolidates the outputs. Agents are stateless — they get their full context on every call, which makes them retryable and testable on their own. Tools (repository reads, file writes, test runs, queries) are declared per role: a product agent has no write permission.",
+        "architectureDiagram": {
+          "title": "Orchestration",
+          "caption": "The three middle-tier agents are invoked based on intent, not always all three. The human gate is neither optional nor configurable.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "User",
+                  "note": "product intent"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Orchestrator",
+                  "note": "routing · context · consolidation"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Product Agent",
+                  "note": "what gets built and what doesn't"
+                },
+                {
+                  "label": "Design Agent",
+                  "note": "UX and structure"
+                },
+                {
+                  "label": "Engineer Agent",
+                  "note": "implementation"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "QA Agent",
+                  "note": "verification against the spec"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Human Gate",
+                  "note": "explicit approval"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Production"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "It's the subject of the case, not a side aid: orchestration, intent-based routing, context engineering, tool calling with per-role permissions, structured outputs, bounded retries, human-in-the-loop and per-run traces to reconstruct why the system decided what it decided.",
+        "challenges": [
+          "Context engineering: passing enough state without dragging the whole history along. Extra context isn't neutral — it degrades output and multiplies cost.",
+          "Tool failures versus reasoning failures: they look alike in the log and are fixed in opposite ways. Separating them required typing errors at each tool's boundary.",
+          "Evaluation beyond \"it worked\": verifying that what was implemented matches what was specified, not just that it compiles.",
+          "Observability: without per-step traces, a multi-agent system is a black box that's sometimes right.",
+          "Cost and latency: each added agent has to justify its price in output quality, not in architectural elegance."
+        ],
+        "outcomes": [
+          "Full spec → implementation → verification cycle run by the system, with human approval before production.",
+          "Academy Manager, Fintru and this site built with it.",
+          "Per-run traces that make it possible to reconstruct the reasoning behind a decision.",
+          "Per-role permissions: agents without write responsibility can't write."
+        ],
+        "lessons": [
+          "The bottleneck of an agentic system isn't the model: it's the design of context and boundaries.",
+          "Human-in-the-loop is a product decision —where you put the gate— not an AI pattern you switch on.",
+          "An agent that can't fail visibly isn't ready for real work.",
+          "More agents isn't more capability. Each one should exist because of a distinct decision."
+        ],
+        "stack": [
+          "TypeScript",
+          "Structured outputs",
+          "Tool calling",
+          "Claude",
+          "OpenAI",
+          "Evaluation",
+          "Observability"
+        ],
+        "year": "2023 — Present",
+        "highlight": "Agentic",
+        "category": "AI",
+        "featured": true,
+        "spotlight": true,
+        "tier": 1
+      },
+      {
+        "slug": "academy-manager",
+        "title": "Academy Manager",
+        "description": "Market-ready multi-academy SaaS: students, payments, late payments, scholarships, platform admin and product docs.",
+        "detailParagraphs": [
+          "Academy Manager was built so sports academies stop using spreadsheets and WhatsApp as their system of record: one tenant per academy, clear roles and explicit late-payment and scholarship rules.",
+          "The product includes the academy web app, a platform admin (plans, pricing per discipline) and Docusaurus documentation for operator onboarding — not just code, a business handover.",
+          "As an AI Product Engineer, I prioritized billable flows and student/payment states over cosmetic features: anything that causes late payments or billing friction was modeled as rules, not as UI exceptions."
+        ],
+        "stack": [
+          "Next.js",
+          "Express",
+          "Prisma",
+          "PostgreSQL",
+          "Multi-tenant",
+          "Docusaurus"
+        ],
+        "year": "2026",
+        "highlight": "Ready to operate",
+        "category": "SaaS",
+        "featured": true,
+        "role": "AI Product Engineer · Founder build",
+        "problem": "Academies grow in students and tournaments but run on spreadsheets and WhatsApp as their system of record. The risk isn't \"they're missing an app\": it's lost cash flow from late payments nobody sees and operational chaos when the owner isn't around.",
+        "productApproach": "I designed the domain around academy → student → plan/payment → late payment/scholarship. I separated the platform admin (multi-tenant) from the daily operations web app. I documented the business rules so the product can run without me.",
+        "aiLeverage": "AI orchestration to speed up the API ↔ web bridge, seeds, rule documentation and cross-validation. Human ownership stays intact on billing and permissions: that's where a mistake isn't a bug, it's money or a minor's privacy.",
+        "outcomes": [
+          "Monorepo with API + web + admin + docs",
+          "Late-payment, scholarship and per-discipline pricing rules modeled",
+          "Landing page at academy-manager.jsburbano.dev + a real customer at platform.caucanadetaekwondo.com"
+        ],
+        "webUrl": "https://academy-manager.jsburbano.dev",
+        "repoUrl": "https://github.com/JhoanBurbano/my-academy",
+        "spotlight": true,
+        "overview": "Multi-tenant SaaS for sports academies: students, plans, payments, late payments and scholarships. It came from running a real academy, not from a market analysis.",
+        "context": "It grew out of Caucana. When I delivered a real academy's website, the problems no website solves showed up: manual billing, invisible late payments and blurry roles. What started as a client project revealed a repeatable pattern.",
+        "users": [
+          "Academy owner — collects payments, sets prices and grants scholarships.",
+          "Administrator — enrolls students, records payments and chases late payments.",
+          "Instructor — checks their group and attendance.",
+          "Family / student — sees their plan and payment status."
+        ],
+        "constraints": [
+          "Multi-tenant from day one: no academy can see another's data, not even through a query mistake.",
+          "Minors' data: permissions and visibility aren't an optional feature.",
+          "The product has to be operable without me — hence documentation as a deliverable."
+        ],
+        "productDecisions": [
+          "Model late payments and scholarships as domain rules, not UI exceptions. What lives in the UI gets forgotten at the next redesign.",
+          "Prioritize billable flows over any cosmetic feature: the product exists so the academy gets paid.",
+          "Separate the platform admin (plans, pricing per discipline) from the academy's daily operations.",
+          "Business-rule documentation as part of the deliverable, not an appendix."
+        ],
+        "architecture": "Monorepo with API, academy web app, platform admin and documentation. Multi-tenancy per academy enforced at the data-access layer, so isolation doesn't depend on every query remembering to filter: every operation is tied to an academy by construction.",
+        "domainDiagram": {
+          "title": "Domain model",
+          "caption": "Every operation is tied to an academy: isolation is structural.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Academy",
+                  "note": "tenant"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Students"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Plans"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Payments"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Scholarships · Late payments · Status",
+                  "note": "explicit rules"
+                }
+              ]
+            }
+          ]
+        },
+        "challenges": [
+          "Multi-tenant isolation that doesn't depend on the discipline of whoever writes the query.",
+          "Late-payment and scholarship rules that interact: a scholarship student with a partial late payment isn't an edge case, it's Tuesday.",
+          "Pricing per discipline without duplicating the plan model."
+        ],
+        "lessons": [
+          "A well-done service is paid discovery: Caucana gave me the problem Academy Manager solves.",
+          "What's modeled as a rule survives; what's solved in the UI gets lost at the next redesign."
+        ],
+        "tier": 1,
+        "cover": {
+          "src": "/projects/academy-manager/cover.webp",
+          "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/academy-manager/mobile.webp",
+            "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics — mobile view",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "fintru",
+        "title": "Fintru — safe daily spend",
+        "description": "A waitlist-stage fintech product: one safe daily spending number so you follow the plan instead of abandoning it.",
+        "detailParagraphs": [
+          "Fintru tackles the knowing–doing gap: people know the savings advice, but they don't have a daily system that turns their finances into “how much can I spend today”.",
+          "The landing page drives early access, product belief and founding-member pricing — go-to-market design, not just UI.",
+          "The message avoids tip lists: daily control, runway in months and alerts before you drift."
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Product marketing",
+          "Waitlist"
+        ],
+        "year": "2026",
+        "highlight": "Fintech product",
+        "category": "Fintech",
+        "featured": true,
+        "role": "AI Product Engineer · Product owner",
+        "problem": "There's a gap between knowing and doing. People know the savings advice but don't have a daily system that turns their financial situation into a concrete decision. Spreadsheets and tip lists don't get followed when you're tired.",
+        "productApproach": "I cut the product down to two actionable numbers (today's safe spend and months of freedom). I validated the narrative and the waitlist funnel before overbuilding banking integrations.",
+        "aiLeverage": "AI for iterating conversion copy and landing structure, with strict human review of any financial claim.",
+        "outcomes": [
+          "Live domain fintru.co with a waitlist funnel",
+          "A message that sets it apart from “another budgeting app”: two daily numbers instead of twenty metrics",
+          "Live waitlist funnel at fintru.co; banking integrations deliberately postponed until the message is validated."
+        ],
+        "webUrl": "https://www.fintru.co",
+        "repoUrl": "https://github.com/JhoanBurbano/fintru",
+        "spotlight": true,
+        "overview": "A fintech product reduced to two actionable numbers: how much I can spend today without breaking the plan, and how many months of freedom I have. The story of this case is what got cut.",
+        "context": "My own product, in the waitlist stage. Financial complexity was available from the start: more than twenty possible metrics, all of them defensible.",
+        "users": [
+          "People with variable income and expenses who want daily control, not a monthly report."
+        ],
+        "constraints": [
+          "Responsible financial claims: no promised returns and no investment advice.",
+          "Validate the narrative before building banking integrations, which are expensive and slow to undo."
+        ],
+        "productDecisions": [
+          "From 20+ possible metrics to two numbers. Everything else was removed, not hidden in a menu.",
+          "Validate the message with a waitlist funnel before integrating with banks.",
+          "Avoid the tip-list format: the product gives a daily number, not financial education."
+        ],
+        "domainDiagram": {
+          "title": "Product decision",
+          "caption": "Product Engineering is also deciding what not to build.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Financial complexity",
+                  "note": "20+ possible metrics"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Product decision",
+                  "note": "what NOT to build"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Safe spend today"
+                },
+                {
+                  "label": "Months of freedom"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Waitlist MVP",
+                  "note": "validate before integrating"
+                }
+              ]
+            }
+          ]
+        },
+        "challenges": [
+          "Simplify without dumbing down: two numbers have to be enough to decide, not a summary that sends you looking for the details.",
+          "Set the message apart from \"another budgeting app\" without promising what the product doesn't do."
+        ],
+        "lessons": [
+          "Product Engineering is also deciding what NOT to build — and defending it when all 20 metrics were reasonable.",
+          "Validating the narrative takes weeks; building the wrong banking integrations takes months."
+        ],
+        "tier": 1,
+        "cover": {
+          "src": "/projects/fintru/cover.webp",
+          "alt": "Fintru landing page with the main message and the waitlist",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/fintru/mobile.webp",
+            "alt": "Fintru landing page with the main message and the waitlist — mobile view",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "boolgool",
+        "title": "Boolgool — ITF tournament infrastructure",
+        "description": "Vertical software for ITF Taekwon-Do tournaments: competition, rings, matches, judges and results. A domain I practice, not one I studied.",
+        "overview": "An ITF tournament is a scheduling problem and a refereeing problem at the same time: dozens of matches spread across several rings, with rotating judges and results that have to reach coaches and athletes without ambiguity.",
+        "detailParagraphs": [
+          "Most tournament software assumes a generic bracket model and leaves out what makes a real tournament hard: rings run in parallel at different paces, a judge can't referee their own student, and a poorly communicated result triggers an on-site protest.",
+          "The advantage of building here isn't technical: it's that I know the domain from the inside. I know what question a tournament director asks at nine in the morning and what a coach needs to see between two of their athlete's matches."
+        ],
+        "context": "My own product, born from the same thread as Caucana and Academy Manager: running and competing in ITF Taekwon-Do and running into the same operational problems handled with paper and WhatsApp groups.",
+        "problem": "Today a tournament is coordinated with printed sheets and messaging apps. The cost isn't inconvenience: it's that nobody has the real state of the event at any given moment — not the director, the judges, the coaches or the families.",
+        "users": [
+          "Tournament director — schedules, supervises and resolves conflicts.",
+          "Chief judge — assigns refereeing and controls conflicts of interest.",
+          "Judges — score matches in their ring.",
+          "Coaches — follow their athletes and receive results.",
+          "Athletes — check their bracket, ring and schedule.",
+          "Spectators — follow the event without interfering with operations."
+        ],
+        "constraints": [
+          "Sports-arena connectivity: the app can't assume a stable network.",
+          "Six roles with different permissions on the same event.",
+          "ITF rules: scoring rules are neither negotiable nor configurable at will.",
+          "Real time actually matters — a result that arrives late is useless."
+        ],
+        "role": "Product Engineer · own product",
+        "productApproach": "I modeled the tournament as an explicit hierarchy instead of a generic bracket, because operational decisions happen at the middle levels: a tournament gets stuck at the ring and in judge assignment, not in the bracket.",
+        "productDecisions": [
+          "The ring (tatami) is a first-class entity, not an attribute of the match: it's the unit that gets scheduled and the one that gets stuck.",
+          "Roles are modeled as permissions on the event, not as screens. A judge and a coach see the same match with different rights.",
+          "Scoring follows the ITF rules: what the rules already define isn't made configurable."
+        ],
+        "domainDiagram": {
+          "title": "Domain model",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Competition"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Rings",
+                  "note": "run in parallel"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Matches"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Judges",
+                  "note": "assignment and conflicts of interest"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Scoring",
+                  "note": "ITF rules"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Results"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Coach / Athlete",
+                  "note": "feedback"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "AI-assisted delivery for domain modeling, structure generation and documentation. Refereeing and scoring rules are validated by hand against the rulebook: exactly the kind of rule you don't delegate.",
+        "challenges": [
+          "Scheduling with real parallelism: several rings moving at different paces on a single schedule.",
+          "Refereeing conflicts of interest — a judge can't score their own student — as a system rule, not a social convention.",
+          "Shared, live state across six roles with different permissions."
+        ],
+        "outcomes": [
+          "Complete domain model of an ITF tournament: competition, rings, matches, judges, scoring and results.",
+          "Six roles with distinct permissions on the same event.",
+          "Vertical software in a domain where I don't need anyone to translate the requirements for me."
+        ],
+        "lessons": [
+          "In vertical software, domain knowledge is worth more than the choice of stack.",
+          "Modeling the entity that gets stuck —the ring— before the one people see —the bracket— changes the whole product."
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Domain modeling",
+          "Real time"
+        ],
+        "year": "2025 — Present",
+        "highlight": "Vertical",
+        "category": "Product",
+        "tier": 2
+      },
+      {
+        "slug": "caucana-taekwondo",
+        "title": "Academia Caucana de Taekwon-Do",
+        "description": "Website for a real academy: competitive history, plans, gallery and enrollment — a digital presence built to sign up students.",
+        "detailParagraphs": [
+          "A real client in Popayán with a competitive track record (national and international titles). The site had to convey authority and make enrollment easy.",
+          "Structured around track record, training plans, achievements and clear CTAs — UX aimed at parents and adults deciding to pay a monthly fee.",
+          "End-to-end freelance delivery: content, UI and deployment on its own domain."
+        ],
+        "stack": [
+          "Vite",
+          "TypeScript",
+          "Local SEO",
+          "Conversion"
+        ],
+        "year": "2025 — 2026",
+        "highlight": "Client",
+        "category": "Client",
+        "featured": false,
+        "role": "Product engineer · Freelance",
+        "problem": "An academy with strong results was competing online with generic landing pages or social media with no funnel. It was losing trust and leads for lack of a serious presence.",
+        "productApproach": "I treated the site as a lead-generation product: social proof (achievements), clear plans and pricing, and enrollment CTAs — not a static brochure.",
+        "aiLeverage": "I sped up layout, structured copy and assets with AI-assisted workflows, with human review of sports claims and prices.",
+        "outcomes": [
+          "caucanadetaekwondo.com domain in production",
+          "Plans and achievement story ready for conversion",
+          "Foundation for growing into operations (payments/students) through Academy Manager at platform.caucanadetaekwondo.com"
+        ],
+        "webUrl": "https://www.caucanadetaekwondo.com",
+        "repoUrl": "https://github.com/JhoanBurbano/caucana-taekwondo-website",
+        "overview": "Website for a real academy with a competitive track record. It's also the documented origin of Academy Manager: the client project that revealed the pattern.",
+        "domainDiagram": {
+          "title": "From service to product",
+          "caption": "Service → discovery → repeatable pattern → product.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Real client"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Caucana Taekwon-Do",
+                  "note": "website and lead generation"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Operational problems uncovered",
+                  "note": "billing, late payments, roles"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Repeatable pattern identified"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Academy Manager",
+                  "note": "product"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Potential SaaS"
+                }
+              ]
+            }
+          ]
+        },
+        "lessons": [
+          "A client project you actually listen to is paid discovery: the site solved the online presence, but the real problem was in operations.",
+          "Two separate things came out of this: a product (Academy Manager) and a repeatable service line (branding and landing pages for academies), now on its third client with TEAM BLACK."
+        ],
+        "tier": 3,
+        "spotlight": false,
+        "cover": {
+          "src": "/projects/caucana-taekwondo/cover.webp",
+          "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/caucana-taekwondo/mobile.webp",
+            "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking — mobile view",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "team-black",
+        "title": "TEAM BLACK — brand and landing page for a boxing club",
+        "description": "Brand identity and lead-generation site for a boxing club opening from scratch in Popayán: no members, no local reputation and nothing to show yet.",
+        "overview": "Full brand and landing page for TEAM BLACK · The Boxing Club. The brief wasn't “a web page”: it was to build the credibility a newly founded club doesn't have yet, and turn that credibility into booked trial classes.",
+        "detailParagraphs": [
+          "A gym that's just opening can't sell results, because it doesn't have members yet to prove them. The only thing it can sell is judgment: how it trains, how many people it takes per session and who does the correcting. The whole brand was built on that.",
+          "The voice is deliberately uncomfortable — “you don't come here to fill a spot”, “boxing isn't watched, it's trained” — because the member this club is for self-selects on that tone, and whoever leaves over that line wouldn't have stayed anyway.",
+          "It's the third project in the same vertical, after Caucana and Academy Manager. By now I don't start from zero: the skeleton of decisions — what a parent asks before paying, where conversion drops, what has to sit above the fold — is already solved, and what changes is the domain and the brand."
+        ],
+        "context": "Club founded in 2026 in Popayán, Cauca. No prior digital presence, competing for local attention against established gyms and against Instagram accounts with no funnel.",
+        "problem": "A new club has no social proof, so a generic gym landing page doesn't work: that template assumes a reputation that doesn't exist here. And the real conversion channel in Popayán isn't a form, it's WhatsApp — a site that ends in “send us an email” loses the prospect at the exact moment they decide.",
+        "users": [
+          "Adults starting from zero who are afraid of being the new person in the room.",
+          "Experienced boxers looking for sparring and amateur tournament prep.",
+          "People who want conditioning, not contact (Boxing Fit).",
+          "Parents evaluating discipline and safety for a child aged 7 to 15."
+        ],
+        "constraints": [
+          "Zero social proof: no testimonials, results or members to show yet.",
+          "The budget and timeline are those of a club that's opening, not a chain.",
+          "Conversion happens on WhatsApp, not in a CRM.",
+          "Local competition for “boxeo Popayán” searches against established businesses."
+        ],
+        "role": "Product engineer · brand and product — Freelance",
+        "productApproach": "If there are no results to show, credibility has to come from specificity. That's why every fact on the site is concrete and verifiable: twelve members max per group, three-minute rounds with sixty seconds of rest, check-ins every four weeks, open six days a week. A measurable promise convinces more than an adjective.",
+        "productDecisions": [
+          "The free first class is the page's core offer, not a footnote: it removes the only real friction when there's no reputation to back the payment.",
+          "Five programs as separate entry points — beginners, competition, boxing fit, kids, 1-on-1 — because a beginner's fear and a competitor's ambition aren't solved with the same message.",
+          "WhatsApp as the CTA across the whole page instead of a form: it's the channel where the decision actually closes in this market.",
+          "Visible prices and “no sign-up fee, no fine print”. Hiding the price filters out the prospect who was already convinced.",
+          "Coaches are introduced by role and approach, not by titles: the club is new and its track record isn't the argument yet."
+        ],
+        "architecture": "Static single-page site with anchor navigation and scroll reveals, deployed on Vercel. The schedule is split into three switchable time slots — morning, afternoon and Saturday — instead of a full weekly table, because on mobile a six-column grid forces zooming on exactly the data people check most. SportsActivityLocation structured data with address, phone numbers and opening hours for local search.",
+        "domainDiagram": {
+          "title": "Page funnel",
+          "caption": "Without social proof, specific facts carry the credibility.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Local search",
+                  "note": "“boxeo Popayán”"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Concrete promise",
+                  "note": "technique · groups of 12 · rounds"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Five programs",
+                  "note": "one door per type of member"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Schedule and prices",
+                  "note": "no fine print"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Free first class",
+                  "note": "the only friction that matters"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "WhatsApp",
+                  "note": "where it actually closes"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "AI-assisted exploration of art direction, copy variants and section structure. The brand voice and the club's operating data — schedules, group caps, prices — were validated by hand with the client: those are exactly what you don't delegate.",
+        "challenges": [
+          "Building authority without social proof: specificity replaces the testimonial.",
+          "Five programs with different messages without turning the page into an unreadable catalog.",
+          "Dense schedules on mobile, which is where people check them.",
+          "Real local SEO — address, phone numbers, hours, city radius — against competitors that already rank."
+        ],
+        "outcomes": [
+          "Complete brand: name, lockup, display type system and black/gold palette.",
+          "Landing page in production with club, five programs, schedule, team, plans, facilities, FAQ and contact.",
+          "Fourteen WhatsApp exit points spread across the journey, not just at the end.",
+          "SportsActivityLocation with address, two phone numbers and hours for local search in Popayán.",
+          "Third project in the academies vertical, after Caucana and Academy Manager."
+        ],
+        "lessons": [
+          "When there are no results to show, the concrete fact is the social proof: “twelve per group” convinces and “personalized attention” doesn't.",
+          "The conversion channel is part of the design. An elegant form where the market uses WhatsApp is a wrong product decision, not an aesthetic preference.",
+          "Repeating a vertical compounds: the third client in the same domain ships faster and with better decisions than the first."
+        ],
+        "stack": [
+          "Brand design",
+          "Landing",
+          "Local SEO",
+          "JSON-LD",
+          "WhatsApp funnel",
+          "Vercel"
+        ],
+        "webUrl": "https://team-black-mocha.vercel.app",
+        "year": "2026",
+        "highlight": "Brand + landing",
+        "category": "Client",
+        "featured": false,
+        "spotlight": false,
+        "tier": 3,
+        "cover": {
+          "src": "/projects/team-black/cover.webp",
+          "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained”",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/team-black/mobile.webp",
+            "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained” — mobile view",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "sportiva",
+        "title": "Sportiva",
+        "description": "Product landing page: connecting amateur athletes, games and community without the WhatsApp chaos.",
+        "detailParagraphs": [
+          "Sportiva frames the problem (fragmented coordination) and the solution (matchmaking + history) with a download funnel.",
+          "B2C narrative with social proof and clear steps: profile → explore → join → log results.",
+          "A product marketing case aligned with a mobile app on the roadmap."
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Product landing"
+        ],
+        "year": "2025",
+        "highlight": "Product marketing",
+        "category": "Product",
+        "role": "AI Product Engineer",
+        "problem": "Organizing amateur games still lives in WhatsApp and Excel: cancellations, no history and no community discovery.",
+        "productApproach": "A landing page that sells the job-to-be-done (play more, organize less) before features. App Store / Play CTAs as the primary conversion.",
+        "aiLeverage": "Fast iteration on sections, structural testimonials and visual hierarchy, with a review of traction claims.",
+        "outcomes": [
+          "Landing page deployed on Vercel",
+          "Product story ready for growth loops",
+          "Public reference repo"
+        ],
+        "webUrl": "https://sportiva-landing.vercel.app",
+        "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
+        "tier": 3,
+        "cover": {
+          "src": "/projects/sportiva/cover.webp",
+          "alt": "Sportiva landing page with the app mockup",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/sportiva/mobile.webp",
+            "alt": "Sportiva landing page with the app mockup — mobile view",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "movelo",
+        "title": "Movelo",
+        "description": "Local delivery marketplace: merchants + couriers, routes and WhatsApp — without abusive commissions.",
+        "detailParagraphs": [
+          "Movelo speaks to small merchants tired of expensive platforms: value on the route, cross-platform and WhatsApp notifications.",
+          "Dual lead-generation landing page (business / investment) with metrics and a demo CTA.",
+          "Product engineer focus: the local unit-economics message before over-engineering the routing."
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Marketplace narrative"
+        ],
+        "year": "2025",
+        "highlight": "Logistics product",
+        "category": "Product",
+        "role": "AI Product Engineer",
+        "problem": "Local merchants depend on apps with high commissions and little control over the last mile.",
+        "productApproach": "I positioned the promise around operational freedom and cost: connect nearby supply, optimize the route and communicate through the channel customers already use (WhatsApp).",
+        "aiLeverage": "AI to structure benefits, metrics and dual-CTA sections without diluting the core message.",
+        "outcomes": [
+          "Landing page live at movelo-landing.vercel.app",
+          "Clear B2B narrative for demos",
+          "Repo ready to iterate on pricing/features"
+        ],
+        "webUrl": "https://movelo-landing.vercel.app",
+        "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
+        "tier": 3,
+        "cover": {
+          "src": "/projects/movelo/cover.webp",
+          "alt": "Movelo landing page: faster deliveries for merchants",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/movelo/mobile.webp",
+            "alt": "Movelo landing page: faster deliveries for merchants — mobile view",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "lingoquesto-case",
+        "title": "LingoQuesto — case study",
+        "description": "A language-learning product case: vision, UX and technical execution of an MVP aimed at real impact.",
+        "detailParagraphs": [
+          "As Product Engineer at LingoQuesto, I brought together product vision, design and build for an MVP focused on learning impact.",
+          "The case documents scope decisions: what gets built first to validate learning, not just features.",
+          "The MVP scope was decided by what demonstrates learning, not by the amount of content."
+        ],
+        "stack": [
+          "Vue",
+          "TypeScript",
+          "EdTech",
+          "Case study"
+        ],
+        "year": "2025",
+        "highlight": "MVP launched",
+        "category": "Case",
+        "role": "Product Engineer",
+        "problem": "EdTech products fail when they prioritize static content over practice and retention loops.",
+        "productApproach": "MVP scope anchored to a measurable learning experience; UI in service of progression, not an endless catalog.",
+        "aiLeverage": "AI workflows to speed up prototyping and case documentation without skipping pedagogical validation.",
+        "outcomes": [
+          "Case deployed on Vercel",
+          "MVP scope defined by practice loops, not by catalog",
+          "Real product Vue/TS stack"
+        ],
+        "webUrl": "https://lingoquesto-case.vercel.app",
+        "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
+        "tier": 3,
+        "cover": {
+          "src": "/projects/lingoquesto-case/cover.webp",
+          "alt": "LingoQuesto sign-in screen",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/lingoquesto-case/mobile.webp",
+            "alt": "LingoQuesto sign-in screen — mobile view",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "checkout-riesgo-aplazo",
+        "title": "Checkout and risk (BNPL)",
+        "description": "Evolving payment and risk flows in production fintech: conversion, compliance and reliability.",
+        "detailParagraphs": [
+          "In BNPL, checkout and risk are the core of the business: visible or silent failures hit conversion and compliance.",
+          "Refactors by vertical slices, focused regression testing and alignment with risk/ops.",
+          "Production-first: traceable decisions and UX that reduces drop-off without hiding costs."
+        ],
+        "stack": [
+          "React",
+          "Fintech",
+          "Testing",
+          "Refactors"
+        ],
+        "year": "2022 — 2023",
+        "highlight": "Fintech",
+        "category": "Fintech",
+        "role": "Frontend Engineer · Fintech",
+        "problem": "Fragile payment and risk flows destroy trust and revenue in BNPL.",
+        "productApproach": "I treated every change as a business risk: clear intermediate states, validation and reconciliation with providers.",
+        "aiLeverage": "N/A during this period. The standard was engineering discipline and testing in production — the foundation everything else is built on later.",
+        "outcomes": [
+          "Critical modules maintained in production",
+          "Less friction in financial edge cases",
+          "Direct collaboration with risk and operations"
+        ],
+        "webUrl": "https://aplazo.mx",
+        "appUrl": "https://apps.apple.com/mx/app/aplazo/id1556818302",
+        "spotlight": true,
+        "overview": "Payment and risk flows in a BNPL product in production. This is where I learned that in a financial product, the failure state is the product.",
+        "lessons": [
+          "What fintech teaches carries over to any AI product: failure paths are designed, not patched."
+        ],
+        "tier": 2
+      },
+      {
+        "slug": "portfolio-cv-next",
+        "title": "Portfolio & web presence",
+        "description": "This site: typed JSON, SEO, services, Clarity and an exportable CV — a personal product built as a system.",
+        "detailParagraphs": [
+          "Portfolio, services and CV in a single typed source of truth, with static routes and project detail pages.",
+          "On-screen CV + official PDF; key event analytics with Microsoft Clarity.",
+          "Microinteractions and light/dark theme without sacrificing performance."
+        ],
+        "stack": [
+          "Next.js",
+          "Framer Motion",
+          "Tailwind",
+          "Clarity"
+        ],
+        "year": "2026",
+        "highlight": "This site",
+        "category": "Brand",
+        "role": "AI Product Engineer · Owner",
+        "problem": "A generic portfolio doesn't communicate product judgment or close service leads.",
+        "productApproach": "I treated the site as a product: service packs, a request flow, cases with a product-engineering narrative and a downloadable CV.",
+        "aiLeverage": "Agents for fast delivery of UI/copy/analytics while keeping control of the brand and the claims.",
+        "outcomes": [
+          "jsburbano.dev in production",
+          "Service request funnel",
+          "Cases with product + tech depth"
+        ],
+        "webUrl": "https://www.jsburbano.dev",
+        "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
+        "tier": 3,
+        "cover": {
+          "src": "/projects/portfolio-cv-next/cover.webp",
+          "alt": "jsburbano.dev home page in dark theme",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/portfolio-cv-next/mobile.webp",
+            "alt": "jsburbano.dev home page in dark theme — mobile view",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "slug": "cheaf-marketplace-mobile",
+        "title": "Cheaf — mobile marketplace in production",
+        "description": "Scaling a marketplace app that moves real money: checkout, delivery, validation and the failure states that decide whether users come back.",
+        "detailParagraphs": [
+          "Real orders demand network states, retries and immediate feedback. I reduced friction by measuring time per step.",
+          "Post-payment validation and tracking without duplicating orders on a double tap.",
+          "Leadership: per-feature boundaries and risk-oriented reviews."
+        ],
+        "stack": [
+          "React Native",
+          "TypeScript",
+          "Payments",
+          "Idempotency",
+          "Observability"
+        ],
+        "year": "2024 — Present",
+        "highlight": "Team Lead",
+        "category": "Mobile",
+        "featured": true,
+        "role": "Senior Mobile Engineer · Team Lead — Cheaf",
+        "problem": "In a marketplace with payments and delivery, onboarding friction and failures on the critical path aren't paid for in complaints: they're paid for in retention. A double tap that duplicates an order, or a payment left in an ambiguous state, destroys trust faster than any feature builds it.",
+        "productApproach": "I optimized the critical path (discover → order → pay → receive) by measuring drop-offs and hardening edge cases.",
+        "aiLeverage": "AI-assisted refactoring and documentation of critical flows, with a mandatory human gate on anything that touches payments or persistence.",
+        "outcomes": [
+          "Every action with a financial consequence is idempotent from the client: a double tap doesn't create two orders.",
+          "Onboarding measured step by step before redesigning it.",
+          "Per-feature boundaries that let the team ship in parallel."
+        ],
+        "webUrl": "https://www.cheaf.com",
+        "appUrl": "https://apps.apple.com/co/app/cheaf-salva-comida-y-ahorra/id1527621516",
+        "spotlight": true,
+        "overview": "Food-rescue marketplace app with real transactions. I lead the mobile team: architecture, critical features and the part of the product you only see when something goes wrong.",
+        "context": "Product in production with real users and merchants. Internal details are confidential; what follows are capabilities and decisions, not business data.",
+        "users": [
+          "Users who buy and pick up orders within a time window.",
+          "Merchants who publish listings and validate pickups."
+        ],
+        "constraints": [
+          "Real money: there's no acceptable intermediate state the user can't understand.",
+          "Unreliable mobile network at the exact moment of payment.",
+          "A mobile team shipping continuously on top of a codebase in production."
+        ],
+        "productDecisions": [
+          "Measure onboarding step by step before redesigning it: friction is rarely where you assume it is.",
+          "Treat failure states as part of the product, not as engineering exceptions.",
+          "Explicit per-feature boundaries so the team can ship in parallel without stepping on each other."
+        ],
+        "architecture": "Feature-based mobile architecture with explicit boundaries, local state scoped to the flow and a transaction layer that assumes retries: every action with a financial consequence is idempotent from the client, because the network doesn't guarantee a request was sent only once.",
+        "domainDiagram": {
+          "title": "Critical path",
+          "caption": "Every transition has an explicit, recoverable failure state.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Discover"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Order"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Pay",
+                  "note": "idempotency · retries"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Validate",
+                  "note": "post-payment"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Receive"
+                }
+              ]
+            }
+          ]
+        },
+        "challenges": [
+          "Double taps and network retries on actions with financial consequences: idempotency from the client.",
+          "Post-payment validation without duplicating orders or leaving the user without confirmation.",
+          "Debugging in production on devices and network conditions you can't reproduce locally.",
+          "Onboarding performance measured per step, not by feel."
+        ],
+        "lessons": [
+          "In transactional mobile, the real work is in the states the user should never see.",
+          "Leading means holding boundaries: without per-feature boundaries, team velocity turns into merge conflicts."
+        ],
+        "tier": 1
+      },
+      {
+        "slug": "operaciones-data-driven",
+        "title": "Data-driven operations",
+        "description": "Field apps for retail: performance, incomplete data and reliable execution.",
+        "detailParagraphs": [
+          "In the field the app competes with sunlight and battery: virtualization, small payloads, non-blocking UI.",
+          "From spreadsheet to product: finite states and progressive saving.",
+          "AI-assisted delivery on refactors; human review on persistence/permissions."
+        ],
+        "stack": [
+          "React Native",
+          "TypeScript",
+          "Offline-first patterns"
+        ],
+        "year": "2024 — 2025",
+        "highlight": "Team Lead",
+        "category": "Mobile",
+        "role": "Mobile Engineer · Team Lead",
+        "problem": "Retail operations depend on field data with poor connectivity and processes born in Excel.",
+        "productApproach": "I designed screens that tolerate incomplete data and prioritize the operator's job, not the dashboard ideal.",
+        "aiLeverage": "I sped up refactors and documentation with agents; a human on persistence changes.",
+        "outcomes": [
+          "More reliable operational flows",
+          "Better performance on large lists",
+          "Clear translation of ambiguous requirements into states"
+        ],
+        "spotlight": false,
+        "tier": 2
+      }
+    ]
+  },
+  "servicePacks": [
+    {
+      "badge": "Digital product",
+      "title": "Cross-platform web / mobile app",
+      "description": "Design and build of a unified experience in the browser and the mobile app (React Native + shared web where it applies), with clear navigation, loading states and foundations ready to scale.",
+      "includes": [
+        "Short discovery: critical flows, roles and pilot screens",
+        "UI kit / reusable components and reasonable accessibility",
+        "React Native app + web layer (Next or SPA) aligned to the same product domain",
+        "Authentication, navigation and at least one agreed transactional or core flow",
+        "Builds, staging environment and production launch checklist"
+      ],
+      "startingPrice": "USD 9k – 20k",
+      "priceNote": "Final range agreed on the 30-min call. USD, or COP at the day's exchange rate · VAT where applicable.",
+      "disclaimer": "The starting price applies to a tightly scoped MVP (number of screens and flows set in the proposal). Scope changes, complex integrations, offline-first, app store releases or in-app payments are quoted separately. Signed scope required before any billable development.",
+      "requestServiceId": "cross-platform-design-pack",
+      "ctaLabel": "Get a quote for a cross-platform app"
+    },
+    {
+      "badge": "Operations",
+      "title": "Automations & integrations",
+      "description": "Less manual work: sync between tools, alerts, data pipelines, webhooks and practical assistants (no magic — with logs and controls).",
+      "includes": [
+        "Mapping of the current process and friction points",
+        "Automation in n8n / Make / Zapier or Node scripts as needed",
+        "Webhooks, internal APIs, notifications (Slack, email, etc.)",
+        "Short documentation for maintenance and re-runs",
+        "Handover session and a limited post-go-live support window"
+      ],
+      "startingPrice": "USD 4k – 9k",
+      "priceNote": "Final range agreed on the 30-min call. USD, or COP at the day's exchange rate · VAT where applicable.",
+      "disclaimer": "Guide price for a low-to-medium complexity package. High volumes, strict SLAs, industry compliance or multi-tenant setups require a dedicated quote. Volume limits and retries are set in writing.",
+      "requestServiceId": "automation-pack",
+      "ctaLabel": "Get a quote for automation"
+    },
+    {
+      "badge": "Web",
+      "title": "Website + presence + contact",
+      "description": "Not just a landing page: a site or product section, lead-capture page, light blog or multi-section site as needed — always with performance, baseline SEO and a lead or contact form connected to your operation.",
+      "includes": [
+        "Information architecture and UI consistent with your brand",
+        "Responsive Next.js, Core Web Vitals and SEO metadata",
+        "Contact/lead form with validation and basic anti-spam mitigation",
+        "Lightweight integration (email, webhook, Sheet/CRM within agreed scope)",
+        "Deployment + handover + 1 round of UI/copy tweaks"
+      ],
+      "startingPrice": "USD 2k – 4k",
+      "priceNote": "Final range agreed on the 30-min call. USD, or COP at the day's exchange rate · VAT where applicable.",
+      "disclaimer": "Indicative starting price. The fixed budget depends on the number of pages/sections, CMS, multiple languages, animation, integrations (CRM, analytics, payments), compliance and timelines. No charge until written approval of scope and proposal.",
+      "requestServiceId": "landing-leads-pack",
+      "ctaLabel": "Get a quote for the web pack"
+    }
+  ],
+  "services": [
+    {
+      "id": "ai-product-engineering",
+      "title": "AI Product Engineering",
+      "description": "Take an AI capability from demo to production: agents, workflows and evaluation inside a real product, with human control where it matters.",
+      "problem": "You have an AI prototype that works in the demo and breaks as soon as someone else uses it. Or you know AI should add value to your product, but not where or with what guarantees.",
+      "whatIDo": "I define what the system decides and what a person decides, design the orchestration and the context, and build the failure paths before the happy path. It ships with evaluation and traces, not as a demo.",
+      "deliverables": [
+        "Agent architecture and orchestration",
+        "Tool calling with role-based permissions",
+        "Structured outputs and contracts between steps",
+        "Human-in-the-loop at the right boundary",
+        "Evaluation and observability"
+      ],
+      "timeline": "4 – 10 weeks depending on scope",
+      "priceHint": "Fixed-scope project or retainer · quote",
+      "caseStudySlug": "multi-agent-product-system",
+      "order": 1
+    },
+    {
+      "id": "product-engineering-mvp",
+      "title": "Product Engineering / MVP",
+      "description": "From a problem to a product in production: discovery, scope decisions, architecture and execution, without going through three different vendors.",
+      "problem": "You have a clear problem and a feature list that grows every week. What's missing is someone who decides what goes into the first version and owns making it work.",
+      "whatIDo": "I model the domain, decide with you what NOT to build, and deliver an MVP you can operate and measure. Cutting scope is the work, not a shortcut.",
+      "deliverables": [
+        "Discovery and domain modeling",
+        "MVP scope and what's left out, in writing",
+        "Architecture and implementation",
+        "Analytics for the events that matter",
+        "Deployment and documented handover"
+      ],
+      "timeline": "6 – 12 weeks",
+      "priceHint": "Scope-based · quote",
+      "caseStudySlug": "fintru",
+      "order": 2
+    },
+    {
+      "id": "mobile-product",
+      "title": "Mobile products (React Native)",
+      "description": "Design and build of apps with transactional flows, modular architecture and production-grade quality.",
+      "deliverables": [
+        "Architecture",
+        "Critical features",
+        "Code review",
+        "CI"
+      ],
+      "priceHint": "Project / retainer",
+      "order": 3,
+      "problem": "Your app moves money or critical data and fails where you can't see it: payments in an ambiguous state, duplicate orders, onboarding that loses people.",
+      "whatIDo": "Feature-based architecture, idempotency on every action with financial consequences, and step-by-step measurement of the critical path.",
+      "timeline": "Project or ongoing retainer",
+      "caseStudySlug": "cheaf-marketplace-mobile"
+    },
+    {
+      "id": "fintech-integration",
+      "title": "Fintech & payments",
+      "description": "Stripe, MercadoPago, Kushki, Conekta and transaction validation in real flows.",
+      "deliverables": [
+        "Checkout",
+        "Webhooks",
+        "Edge cases"
+      ],
+      "priceHint": "USD 8k – 25k per integration",
+      "order": 4,
+      "problem": "You need to integrate payments —or fix the ones you have— without checkout becoming a source of incidents and chargebacks.",
+      "whatIDo": "I integrate gateways, design failure states and reconciliation, and cover the financial edge cases. Seven gateways in production.",
+      "timeline": "3 – 8 weeks per integration",
+      "caseStudySlug": "checkout-riesgo-aplazo"
+    },
+    {
+      "id": "academy-brand-landing",
+      "title": "Brand and landing page for academies",
+      "description": "Identity and lead-generation site for sports academies and clubs: the same line I've already delivered to Caucana Taekwon-Do and TEAM BLACK.",
+      "problem": "Your academy competes online with an Instagram account and a WhatsApp number. You get scattered messages, not sign-ups, and no way to explain why someone should train with you instead of at the gym next door.",
+      "whatIDo": "I build the brand and the site as a single lead-generation system: identity, voice, programs, schedules, pricing with no fine print, and conversion where your market actually closes, usually WhatsApp. I know the domain first-hand; you don't need to explain how an academy runs.",
+      "deliverables": [
+        "Identity: applied name, lockup, typography and palette",
+        "Lead-generation landing page with programs, schedules and plans",
+        "Funnel to WhatsApp or the channel you already use",
+        "Local SEO with structured data and business profile",
+        "Deployment, domain and handover"
+      ],
+      "timeline": "2 – 5 weeks",
+      "priceHint": "USD 1.5k – 4k · quote",
+      "caseStudySlug": "team-black",
+      "order": 5
+    },
+    {
+      "id": "ai-workflows",
+      "title": "AI automation & team workflows",
+      "description": "Practical orchestration of agents, prompts and development automation without giving up human control.",
+      "deliverables": [
+        "Playbooks",
+        "Templates",
+        "Integration with your stack"
+      ],
+      "priceHint": "Workshop + implementation",
+      "order": 6,
+      "problem": "Your team uses AI assistants in scattered ways: everyone with their own method, no shared criteria for what gets delegated and what doesn't.",
+      "whatIDo": "I set up the workflows, playbooks and boundaries — what gets automated and what stays under human review — integrated into your stack.",
+      "timeline": "2 – 6 weeks",
+      "caseStudySlug": "multi-agent-product-system"
+    },
+    {
+      "id": "automation-pack",
+      "title": "Pack: Automations & integrations",
+      "description": "Flows between tools, webhooks and repeatable operations.",
+      "deliverables": [
+        "n8n/Make/Node",
+        "Webhooks",
+        "Docs",
+        "Handover"
+      ],
+      "priceHint": "USD 4k – 9k · quote",
+      "order": 7,
+      "problem": "Repeatable operations eat hours of your team's time every week and live stitched between tools that don't talk to each other.",
+      "whatIDo": "I connect the tools, define the webhooks and leave the handover documented.",
+      "timeline": "2 – 5 weeks"
+    },
+    {
+      "id": "cross-platform-design-pack",
+      "title": "Pack: Cross-platform web / mobile app",
+      "description": "One digital product across web and mobile app.",
+      "deliverables": [
+        "React Native",
+        "Aligned web app",
+        "UI system",
+        "Tightly scoped MVP"
+      ],
+      "priceHint": "USD 9k – 20k · quote",
+      "order": 8,
+      "problem": "You need the same product on web and mobile without duplicating the team or the decisions.",
+      "whatIDo": "Shared UI system, tightly scoped MVP and a single product architecture.",
+      "timeline": "8 – 14 weeks"
+    },
+    {
+      "id": "web-platform",
+      "title": "Web platforms (Next.js)",
+      "description": "SPAs and SSR with SEO, performance and consistent design systems.",
+      "deliverables": [
+        "Next.js App Router",
+        "API integrations",
+        "Deployment"
+      ],
+      "priceHint": "Scope-based",
+      "order": 9,
+      "problem": "Your web platform needs SEO, performance and a consistent design system.",
+      "whatIDo": "Next.js App Router, integrations and deployment, with Core Web Vitals as a delivery criterion.",
+      "timeline": "4 – 10 weeks",
+      "caseStudySlug": "academy-manager"
+    },
+    {
+      "id": "landing-leads-pack",
+      "title": "Pack: Website + presence + contact",
+      "description": "Website or landing page that captures and delivers leads.",
+      "deliverables": [
+        "Next.js",
+        "Baseline SEO",
+        "Form + integration",
+        "Deployment"
+      ],
+      "priceHint": "USD 2k – 4k · quote",
+      "order": 10,
+      "problem": "You need a credible web presence and a lead channel that reaches your operation.",
+      "whatIDo": "Information architecture, baseline SEO and a form connected to where you work.",
+      "timeline": "2 – 4 weeks",
+      "caseStudySlug": "caucana-taekwondo"
+    }
+  ],
+  "education": [
+    "Systems Engineering — Universidad ICESI",
+    "Full Stack Developer — Henry",
+    "Public Accounting (in progress) — UNAD"
+  ],
+  "languages": [
+    {
+      "name": "Spanish",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "B2 Upper Intermediate, EF SET certified"
+    },
+    {
+      "name": "Portuguese",
+      "level": "B1 Intermediate"
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "Portfolio",
+      "url": "https://www.jsburbano.dev"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/jsburbano"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JhoanBurbano"
+    }
+  ],
+  "cvPdf": {
+    "url": "/jhoan-burbano-cv.pdf"
+  },
+  "testimonials": [],
+  "professionalSummaryEs": "AI Product Engineer with 8+ years building software. I work where product, engineering and AI meet: I take a real problem, decide what gets built and what doesn't, design the architecture, write the code and run it in production. My background is fintech — payments, checkout and transactional flows — and that shapes how I build outside it too: failure states are part of the product.",
+  "careerProgression": [
+    {
+      "title": "Engineering foundations",
+      "detail": "Full-stack, web and mobile. Learning to ship software other people use."
+    },
+    {
+      "title": "Fintech",
+      "detail": "Payments, checkout and risk. Building where a silent failure costs money."
+    },
+    {
+      "title": "Senior product delivery",
+      "detail": "Web and mobile in production, with real users and real transactions."
+    },
+    {
+      "title": "Technical leadership",
+      "detail": "Teams, architecture and delivery. Deciding with others, not just for them."
+    },
+    {
+      "title": "Product Engineering",
+      "detail": "Discovery, UX, architecture and execution: from problem to product."
+    },
+    {
+      "title": "AI Product Engineering",
+      "detail": "Agents, AI workflows and automation applied to products in production."
+    }
+  ],
+  "audienceRoutes": [
+    {
+      "id": "build",
+      "eyebrow": "For founders and companies",
+      "title": "Let's build something",
+      "description": "You have a product to build or a system to fix. Start with what I do and comparable cases, and we'll pin down scope on a call.",
+      "links": [
+        {
+          "label": "Services",
+          "href": "/services"
+        },
+        {
+          "label": "Work",
+          "href": "/projects"
+        },
+        {
+          "label": "Request a project",
+          "href": "/request-service"
+        }
+      ],
+      "ctaLabel": "Book 30 min",
+      "ctaHref": "https://calendly.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar",
+      "ctaExternal": true
+    },
+    {
+      "id": "hire",
+      "eyebrow": "For teams",
+      "title": "Hire me",
+      "description": "You need a senior/lead who understands product, not just tickets. Start with the track record and the cases; the full CV is one click away.",
+      "links": [
+        {
+          "label": "Experience",
+          "href": "/experience"
+        },
+        {
+          "label": "View CV",
+          "href": "/cv"
+        },
+        {
+          "label": "Featured work",
+          "href": "/projects"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://linkedin.com/in/jsburbano",
+          "external": true
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/JhoanBurbano",
+          "external": true
+        }
+      ],
+      "ctaLabel": "View full CV",
+      "ctaHref": "/cv"
+    }
+  ],
+  "about": {
+    "intro": "This isn't a biography: these are the six things a team or a founder needs to know before working with me.",
+    "pillars": [
+      {
+        "title": "I build",
+        "body": "8+ years building software that people use every day, across web, mobile and backend. Most of that time on products in production, not prototypes."
+      },
+      {
+        "title": "Product",
+        "body": "Discovery, decisions and execution. A big part of my work is deciding what doesn't get built: at Fintru that meant going from 20+ possible metrics to two actionable numbers."
+      },
+      {
+        "title": "AI",
+        "body": "AI as a multiplier for product and engineering, not a separate category. Agent orchestration, tool calling, context engineering and human-in-the-loop applied to the real development cycle."
+      },
+      {
+        "title": "Systems where failure is costly",
+        "body": "Fintech, payments and transactional flows: BNPL, checkout, validation and risk. Seven payment gateways integrated in production. When money is involved, the failure state is part of the product."
+      },
+      {
+        "title": "Domain products",
+        "body": "My best products come from problems I know first-hand, not from a brief. Academy Manager and Boolgool came from running and competing in a domain, not from studying it."
+      },
+      {
+        "title": "Leadership",
+        "body": "Teams, architecture and delivery. Four roles with explicit technical leadership: planning, reviewing with a risk lens and holding boundaries between features."
+      }
+    ],
+    "domainNote": "I train and compete in ITF Taekwon-Do. It's not a fun fact: direct knowledge of the domain is what let me see the real operational problems of an academy and a tournament, and turn them into products — Caucana first, then Academy Manager and Boolgool. And it became repeatable: TEAM BLACK, a boxing club opening from scratch in Popayán, is the third project in the same vertical. It's the path from service → discovery → repeatable pattern → product, in a domain where nobody needs to translate the requirements for me."
+  },
+  "finalCta": {
+    "title": "Building something hard?",
+    "body": "I work where product, engineering and AI meet — especially when the product involves transactions, mobile systems or operational complexity.",
+    "primary": {
+      "label": "Let's talk about your product",
+      "href": "/request-service"
+    },
+    "secondary": {
+      "label": "View experience",
+      "href": "/experience"
+    }
+  }
+}

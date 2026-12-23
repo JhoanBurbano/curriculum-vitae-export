@@ -9,17 +9,13 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Chip } from "@/components/ui/chip";
 import { Badge } from "@/components/ui/badge";
 import { CaseImageFrame } from "@/components/case-image";
-import { formatPeriodEs } from "@/lib/format";
+import { formatPeriod } from "@/lib/format";
+import { localizePath } from "@/lib/i18n";
+import { useDictionary, useLocale } from "@/providers/locale-provider";
 
 type FilterId = "all" | "featured" | "web" | "mobile" | "saas";
 
-const filters: { id: FilterId; label: string }[] = [
-  { id: "all", label: "Todos" },
-  { id: "featured", label: "Destacados" },
-  { id: "saas", label: "SaaS" },
-  { id: "web", label: "Web" },
-  { id: "mobile", label: "Mobile" },
-];
+const filters: FilterId[] = ["all", "featured", "saas", "web", "mobile"];
 
 const ease = EASE_OUT_EXPO;
 
@@ -39,6 +35,8 @@ function matchesFilter(p: ProjectWithKind, filter: FilterId): boolean {
 }
 
 function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; index: number }) {
+  const locale = useLocale();
+  const t = useDictionary().projects;
   return (
     <motion.article
       layout
@@ -56,7 +54,7 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
         aria-hidden
       />
       <Link
-        href={`/projects/${project.slug}`}
+        href={localizePath(locale, `/projects/${project.slug}`)}
         className="relative flex flex-1 flex-col p-6 sm:p-8"
         onMouseMove={(e) => {
           const el = e.currentTarget.parentElement;
@@ -81,10 +79,10 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
           )}
           {project.featured && (
             <Badge variant="solid">
-              Destacado
+              {t.featuredBadge}
             </Badge>
           )}
-          <span className="ml-auto text-xs text-[var(--muted)]">{formatPeriodEs(project.year)}</span>
+          <span className="ml-auto text-xs text-[var(--muted)]">{formatPeriod(project.year, locale)}</span>
         </div>
 
         <h3
@@ -102,7 +100,7 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
 
         {project.problem && project.featured && index === 0 && (
           <p className="mt-4 max-w-2xl border-l-2 border-[var(--accent)]/50 pl-3 text-sm leading-relaxed text-[var(--muted)]">
-            <span className="font-semibold text-[var(--fg)]">Problema · </span>
+            <span className="font-semibold text-[var(--fg)]">{t.problem}</span>
             {project.problem}
           </p>
         )}
@@ -116,7 +114,7 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
         </ul>
 
         <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[var(--fg)]">
-          <span className="underline-offset-4 group-hover:underline">Ver caso</span>
+          <span className="underline-offset-4 group-hover:underline">{t.viewCase}</span>
           <motion.span aria-hidden className="inline-block" transition={{ type: "spring", stiffness: 400, damping: 22 }}>
             →
           </motion.span>
@@ -128,6 +126,7 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
 
 export function ProjectsShowcase({ projects }: { projects: ProjectWithKind[] }) {
   const [filter, setFilter] = useState<FilterId>("all");
+  const t = useDictionary().projects;
 
   const visible = useMemo(() => {
     const list = projects.filter((p) => matchesFilter(p, filter));
@@ -138,23 +137,25 @@ export function ProjectsShowcase({ projects }: { projects: ProjectWithKind[] }) 
     <div className="space-y-10">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <Eyebrow>Casos</Eyebrow>
+          <Eyebrow>{t.eyebrow}</Eyebrow>
           <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-            Proyectos
+            {t.title}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-            Selección con mirada de <span className="text-[var(--fg)]">AI Product Engineer</span>: problema de negocio, enfoque de
-            producto, leverage de AI y resultado — no solo stack.
+            {t.introBefore}
+            <span className="text-[var(--fg)]">{t.introHighlight}</span>
+            {t.introAfter}
           </p>
         </div>
         <p className="text-sm text-[var(--muted)]">
           <span className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--fg)]">{visible.length}</span>{" "}
-          visibles
+          {t.visible}
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar proyectos">
-        {filters.map((f) => {
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.filterAria}>
+        {filters.map((id) => {
+          const f = { id, label: t.filters[id] };
           const active = filter === f.id;
           return (
             <button
@@ -190,7 +191,7 @@ export function ProjectsShowcase({ projects }: { projects: ProjectWithKind[] }) 
 
       {visible.length === 0 && (
         <p className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-6 py-10 text-center text-[var(--muted)]">
-          No hay proyectos en este filtro.
+          {t.empty}
         </p>
       )}
     </div>
