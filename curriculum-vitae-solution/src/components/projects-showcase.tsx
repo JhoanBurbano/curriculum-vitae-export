@@ -66,9 +66,10 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
       >
         {project.cover && (
           <CaseImageFrame
+            variant="cover"
             image={project.cover}
-            sizes={project.featured && index === 0 ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
-            className="mb-6 transition duration-500 group-hover:border-[var(--accent)]/40"
+            sizes={project.featured && index === 0 ? "(min-width: 1024px) 960px, 100vw" : "(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"}
+            className="-mx-6 -mt-6 mb-7 border-b border-[var(--border)] sm:-mx-8 sm:-mt-8"
           />
         )}
         <div className="flex flex-wrap items-center gap-2">

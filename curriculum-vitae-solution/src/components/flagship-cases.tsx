@@ -29,7 +29,7 @@ export function FlagshipCases({ projects, lang }: { projects: ProjectWithKind[];
           <ClarityTrackedLink
             href={localizePath(lang, `/projects/${p.slug}`)}
             clarityEventOnClick={`project_opened_${p.slug}`}
-            className={`group grid gap-4 py-8 transition sm:gap-8 sm:py-10 ${p.cover ? "sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_300px]" : "sm:grid-cols-[auto_1fr]"}`}
+            className={`group grid gap-4 py-8 transition sm:gap-8 sm:py-10 ${p.cover ? "sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_360px]" : "sm:grid-cols-[auto_1fr]"}`}
           >
             <span className="font-[family-name:var(--font-display)] text-sm font-bold tabular-nums text-[var(--muted)] sm:pt-1">
               {String(i + 1).padStart(2, "0")}
@@ -78,9 +78,10 @@ export function FlagshipCases({ projects, lang }: { projects: ProjectWithKind[];
 
             {p.cover && (
               <CaseImageFrame
+                variant="cover"
                 image={p.cover}
-                sizes="(min-width: 1024px) 300px, 100vw"
-                className="hidden self-center transition duration-500 group-hover:border-[var(--accent)]/40 lg:block"
+                sizes="(min-width: 1024px) 360px, 100vw"
+                className="hidden self-center rounded-2xl border border-[var(--border)] lg:block"
               />
             )}
           </ClarityTrackedLink>

@@ -187,7 +187,13 @@ export function ProjectDetailView({
         </div>
 
         {project.cover && (
-          <CaseImageFrame image={project.cover} sizes="(min-width: 768px) 720px, 100vw" priority className="mt-12" />
+          <CaseImageFrame
+            variant="cover"
+            image={project.cover}
+            sizes="(min-width: 1024px) 960px, 100vw"
+            priority
+            className="mt-12 rounded-3xl border border-[var(--border)]"
+          />
         )}
 
         {hasDemo(project.slug) && (
@@ -308,9 +314,17 @@ export function ProjectDetailView({
             <section>
               <Eyebrow size="sm" weight="bold">{ts.gallery}</Eyebrow>
               <div className="mt-6 flex flex-wrap justify-center gap-6 sm:justify-start">
-                {project.gallery.map((img) => (
-                  <CaseImageFrame key={img.src} image={img} sizes="220px" className="w-[220px]" />
-                ))}
+                {project.gallery.map((img) => {
+                  const landscape = img.width > img.height;
+                  return (
+                    <CaseImageFrame
+                      key={img.src}
+                      image={img}
+                      sizes={landscape ? "(min-width: 640px) 480px, 100vw" : "220px"}
+                      className={landscape ? "w-full sm:w-[480px]" : "w-[220px]"}
+                    />
+                  );
+                })}
               </div>
             </section>
           )}

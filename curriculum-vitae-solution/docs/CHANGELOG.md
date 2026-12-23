@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-23 — Portadas de los casos
+
+Rama `feat/case-covers`.
+
+- **Portadas nuevas para los 13 casos con imagen** (`public/projects/<slug>/hero.webp`, 1600×1000). Todas siguen las mismas reglas: el negro del sitio, una sola luz lima, pantallas reales flotando en marcos mínimos y ningún texto de marketing. La marca se reconoce sin nombrarla.
+- Los casos sin capturas públicas (multi-agente, Cheaf, checkout BNPL) llevan un esquema del sistema en el mismo lenguaje visual. En Cheaf la app aparece como esqueleto, porque su interfaz es confidencial.
+- **Generador reproducible:** `node scripts/covers/render.mjs [slug…]` compone cada escena en `scripts/covers/template.html` con las pantallas de `scripts/covers/sources/`. Usa Chrome con `playwright-core` (dependencia de desarrollo).
+- **Archivo nuevo, URL nueva:** se llaman `hero.webp` y no `cover.webp`, porque el optimizador de imágenes cachea por URL y seguía sirviendo las capturas viejas.
+- **Cards:** la portada va a sangre arriba, sin marco de navegador, y se acerca un poco al pasar el cursor. Lo mismo en la cabecera del caso y en la home.
+- **Galería del caso:** la captura de escritorio original pasa a la galería (`screen.webp`) y se muestra ancha. Tatami Pass suma el scanner en verde.
+
 ## 2026-12-22 — Sitio bilingüe, demos interactivas y auditorías
 
 Rama `feat/growth-i18n-demos`. Auditorías y estado en [auditorias/README.md](auditorias/README.md).

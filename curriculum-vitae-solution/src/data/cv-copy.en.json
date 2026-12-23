@@ -419,12 +419,18 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/mesa-lista/cover.webp",
-          "alt": "Mesa Lista kitchen display on the restaurant's TV, with orders by table",
-          "width": 1280,
-          "height": 720
+          "src": "/projects/mesa-lista/hero.webp",
+          "alt": "Mesa Lista's kitchen screen with orders by table, and the waiter app building a lunch order",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/mesa-lista/screen.webp",
+            "alt": "Mesa Lista kitchen display on the restaurant's TV, with orders by table",
+            "width": 1280,
+            "height": 720
+          },
           {
             "src": "/projects/mesa-lista/mobile.webp",
             "alt": "Mesa Lista table view on the waiter's phone",
@@ -513,10 +519,10 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/tatami-pass/cover.webp",
-          "alt": "Tatami Pass panel: National Championship credential design with preview",
-          "width": 1280,
-          "height": 800
+          "src": "/projects/tatami-pass/hero.webp",
+          "alt": "A printed National Championship credential next to the gate scanner approving it in green",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
           {
@@ -524,6 +530,12 @@
             "alt": "Tatami Pass gate scanner with the gate-to-gate radio",
             "width": 1280,
             "height": 720
+          },
+          {
+            "src": "/projects/tatami-pass/scanner.webp",
+            "alt": "Gate scanner on a phone: valid credential, in green",
+            "width": 226,
+            "height": 508
           }
         ],
         "detailParagraphs": [
@@ -672,7 +684,13 @@
         "category": "AI",
         "featured": true,
         "spotlight": true,
-        "tier": 1
+        "tier": 1,
+        "cover": {
+          "src": "/projects/multi-agent-product-system/hero.webp",
+          "alt": "An orchestrator routes work to product, design, engineering and QA agents; a person approves before production",
+          "width": 1600,
+          "height": 1000
+        }
       },
       {
         "slug": "academy-manager",
@@ -781,12 +799,18 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/academy-manager/cover.webp",
-          "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics",
-          "width": 1440,
-          "height": 900
+          "src": "/projects/academy-manager/hero.webp",
+          "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics — on desktop and on mobile",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/academy-manager/screen.webp",
+            "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics",
+            "width": 1440,
+            "height": 900
+          },
           {
             "src": "/projects/academy-manager/mobile.webp",
             "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics — mobile view",
@@ -890,12 +914,18 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/fintru/cover.webp",
-          "alt": "Fintru landing page with the main message and the waitlist",
-          "width": 1440,
-          "height": 900
+          "src": "/projects/fintru/hero.webp",
+          "alt": "Fintru landing page with the main message and the waitlist — on desktop and on mobile",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/fintru/screen.webp",
+            "alt": "Fintru landing page with the main message and the waitlist",
+            "width": 1440,
+            "height": 900
+          },
           {
             "src": "/projects/fintru/mobile.webp",
             "alt": "Fintru landing page with the main message and the waitlist — mobile view",
@@ -1109,12 +1139,18 @@
         "tier": 3,
         "spotlight": false,
         "cover": {
-          "src": "/projects/caucana-taekwondo/cover.webp",
-          "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking",
-          "width": 1440,
-          "height": 900
+          "src": "/projects/caucana-taekwondo/hero.webp",
+          "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking — on desktop and on mobile",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/caucana-taekwondo/screen.webp",
+            "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking",
+            "width": 1440,
+            "height": 900
+          },
           {
             "src": "/projects/caucana-taekwondo/mobile.webp",
             "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking — mobile view",
@@ -1246,12 +1282,18 @@
         "spotlight": false,
         "tier": 3,
         "cover": {
-          "src": "/projects/team-black/cover.webp",
-          "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained”",
-          "width": 1440,
-          "height": 900
+          "src": "/projects/team-black/hero.webp",
+          "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained” — on desktop and on mobile",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/team-black/screen.webp",
+            "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained”",
+            "width": 1440,
+            "height": 900
+          },
           {
             "src": "/projects/team-black/mobile.webp",
             "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained” — mobile view",
@@ -1290,12 +1332,18 @@
         "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/sportiva/cover.webp",
-          "alt": "Sportiva landing page with the app mockup",
-          "width": 1440,
-          "height": 900
+          "src": "/projects/sportiva/hero.webp",
+          "alt": "Sportiva landing page with the app mockup — on desktop and on mobile",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/sportiva/screen.webp",
+            "alt": "Sportiva landing page with the app mockup",
+            "width": 1440,
+            "height": 900
+          },
           {
             "src": "/projects/sportiva/mobile.webp",
             "alt": "Sportiva landing page with the app mockup — mobile view",
@@ -1334,12 +1382,18 @@
         "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/movelo/cover.webp",
-          "alt": "Movelo landing page: faster deliveries for merchants",
-          "width": 1440,
-          "height": 900
+          "src": "/projects/movelo/hero.webp",
+          "alt": "Movelo landing page: faster deliveries for merchants — on desktop and on mobile",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/movelo/screen.webp",
+            "alt": "Movelo landing page: faster deliveries for merchants",
+            "width": 1440,
+            "height": 900
+          },
           {
             "src": "/projects/movelo/mobile.webp",
             "alt": "Movelo landing page: faster deliveries for merchants — mobile view",
@@ -1379,12 +1433,18 @@
         "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
         "tier": 3,
         "cover": {
-          "src": "/projects/lingoquesto-case/cover.webp",
-          "alt": "LingoQuesto sign-in screen",
-          "width": 1440,
-          "height": 900
+          "src": "/projects/lingoquesto-case/hero.webp",
+          "alt": "LingoQuesto sign-in screen — on desktop and on mobile",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/lingoquesto-case/screen.webp",
+            "alt": "LingoQuesto sign-in screen",
+            "width": 1440,
+            "height": 900
+          },
           {
             "src": "/projects/lingoquesto-case/mobile.webp",
             "alt": "LingoQuesto sign-in screen — mobile view",
@@ -1427,7 +1487,13 @@
         "lessons": [
           "What fintech teaches carries over to any AI product: failure paths are designed, not patched."
         ],
-        "tier": 2
+        "tier": 2,
+        "cover": {
+          "src": "/projects/checkout-riesgo-aplazo/hero.webp",
+          "alt": "Sketch of a buy-now-pay-later checkout and the risk decision that approves it",
+          "width": 1600,
+          "height": 1000
+        }
       },
       {
         "slug": "portfolio-cv-next",
@@ -1460,12 +1526,18 @@
         "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
         "tier": 3,
         "cover": {
-          "src": "/projects/portfolio-cv-next/cover.webp",
-          "alt": "jsburbano.dev home page in dark theme",
-          "width": 1440,
-          "height": 900
+          "src": "/projects/portfolio-cv-next/hero.webp",
+          "alt": "jsburbano.dev home page in dark theme — on desktop and on mobile",
+          "width": 1600,
+          "height": 1000
         },
         "gallery": [
+          {
+            "src": "/projects/portfolio-cv-next/screen.webp",
+            "alt": "jsburbano.dev home page in dark theme",
+            "width": 1440,
+            "height": 900
+          },
           {
             "src": "/projects/portfolio-cv-next/mobile.webp",
             "alt": "jsburbano.dev home page in dark theme — mobile view",
@@ -1578,7 +1650,13 @@
           "In transactional mobile, the real work is in the states the user should never see.",
           "Leading means holding boundaries: without per-feature boundaries, team velocity turns into merge conflicts."
         ],
-        "tier": 1
+        "tier": 1,
+        "cover": {
+          "src": "/projects/cheaf-marketplace-mobile/hero.webp",
+          "alt": "Sketch of the marketplace app and its critical path, with the idempotent payment highlighted",
+          "width": 1600,
+          "height": 1000
+        }
       },
       {
         "slug": "operaciones-data-driven",
