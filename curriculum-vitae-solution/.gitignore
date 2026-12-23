@@ -45,3 +45,4 @@ next-env.d.ts
 
 # API-persisted leads (local dev)
 .data/
+.claude/launch.json
