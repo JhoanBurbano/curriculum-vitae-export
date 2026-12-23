@@ -43,9 +43,21 @@ export function ServiceRequestForm({ services, contactEmail }: { services: CvSer
   const [fallbackHref, setFallbackHref] = useState("");
   const [trap, setTrap] = useState("");
   const startedAt = useRef(0);
+  const interacted = useRef(false);
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
+
+  /**
+   * Primer contacto con cualquier campo: abre el embudo
+   * vista de /request-service → started → submitted → success | error.
+   * Sin este paso no se distingue "no le interesó" de "empezó y se rindió".
+   */
+  function markStarted() {
+    if (interacted.current) return;
+    interacted.current = true;
+    clarityEvent("service_request_started");
+  }
 
   const selected = useMemo(() => services.find((s) => s.id === serviceId), [services, serviceId]);
 
@@ -53,6 +65,10 @@ export function ServiceRequestForm({ services, contactEmail }: { services: CvSer
     e.preventDefault();
     setStatus("loading");
     setErrMsg("");
+    clarityEvent("service_request_submitted");
+    claritySetTag("service_request_service_id", serviceId);
+    if (form.budget) claritySetTag("service_request_budget", form.budget);
+    if (form.timeline) claritySetTag("service_request_timeline", form.timeline);
     try {
       const res = await fetch("/api/service-request", {
         method: "POST",
@@ -102,6 +118,7 @@ export function ServiceRequestForm({ services, contactEmail }: { services: CvSer
   return (
     <form
       onSubmit={onSubmit}
+      onFocusCapture={markStarted}
       className="relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-form sm:p-9 lg:p-10"
     >
       <div className="border-b border-[var(--border)] pb-6">

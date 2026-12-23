@@ -36,7 +36,7 @@
     "contactLinks": [
       {
         "label": "www.jsburbano.dev",
-        "url": "https://www.jsburbano.dev"
+        "url": "https://www.jsburbano.dev/?utm_source=cv&utm_medium=pdf&utm_campaign=cv"
       },
       {
         "label": "joans.burbano@gmail.com",
@@ -48,7 +48,7 @@
       }
     ],
     "promise": "Llevo tu producto del problema a producción: AI, pagos y mobile.",
-    "bookingUrl": "https://calendly.com/jsburbano/30min",
+    "bookingUrl": "https://calendly.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar",
     "role": "AI Product Engineer",
     "specialties": [
       "Agentic Systems",
@@ -1887,7 +1887,7 @@
         }
       ],
       "ctaLabel": "Agendar 30 min",
-      "ctaHref": "https://calendly.com/jsburbano/30min",
+      "ctaHref": "https://calendly.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar",
       "ctaExternal": true
     },
     {
