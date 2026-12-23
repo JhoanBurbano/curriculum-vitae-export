@@ -23,6 +23,8 @@ export type LeadEmailInput = {
   company?: string;
   budget?: string;
   timeline?: string;
+  source?: string;
+  ref?: string;
   message: string;
   at: string;
 };
@@ -135,6 +137,7 @@ export function leadNotificationEmail(lead: LeadEmailInput): EmailContent {
     ["Empresa", lead.company || "—"],
     ["Presupuesto", lead.budget || "no indicado"],
     ["Plazo", lead.timeline || "no indicado"],
+    ["Llegó por", `${lead.source || "no indicado"}${lead.ref ? ` (${lead.ref})` : ""}`],
     ["Recibido", formatBogota(lead.at)],
   ];
 

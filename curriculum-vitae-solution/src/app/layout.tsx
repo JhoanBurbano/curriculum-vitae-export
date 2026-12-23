@@ -7,6 +7,7 @@ import { MotionProvider } from "@/providers/motion-provider";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLdPerson } from "@/components/json-ld";
+import { Analytics } from "@vercel/analytics/next";
 import { getCv, getSiteUrl } from "@/lib/cv";
 
 const geistSans = Geist({
@@ -83,6 +84,9 @@ export default function RootLayout({
             </ClarityProvider>
           </MotionProvider>
         </ThemeProvider>
+        {/* Vercel Web Analytics: sin cookies ni datos personales, así que cuenta
+            todas las visitas (con UTM) aunque el visitante rechace Clarity. */}
+        <Analytics />
       </body>
     </html>
   );

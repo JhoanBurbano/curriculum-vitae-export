@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClarityTrackedAnchor } from "@/components/clarity-tracked-anchor";
+import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import { PageMotion } from "@/providers/page-motion";
 import { ServicePackCard } from "@/components/service-pack-card";
 import { getCv } from "@/lib/cv";
@@ -44,14 +46,15 @@ export default function ServicesPage() {
             móviles y complejidad operativa. Cada servicio enlaza al caso que lo respalda.
           </p>
           {c.header.bookingUrl && (
-            <a
+            <ClarityTrackedAnchor
+              clarityEventOnClick="services_booking_clicked"
               href={c.header.bookingUrl}
               target="_blank"
               rel="noreferrer"
               className="mt-7 inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
             >
               Agendar 30 min para cerrar el rango
-            </a>
+            </ClarityTrackedAnchor>
           )}
           <dl className="mt-10 grid gap-6 border-t border-[var(--border)] pt-10 sm:grid-cols-3">
             <div>
@@ -139,12 +142,13 @@ export default function ServicesPage() {
                         </Link>
                       </div>
                     )}
-                    <Link
-                      href={`/request-service?service=${encodeURIComponent(s.id)}`}
+                    <ClarityTrackedLink
+                      clarityEventOnClick="service_cta_clicked"
+                      href={`/request-service?service=${encodeURIComponent(s.id)}&ref=services`}
                       className="mt-auto inline-flex w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
                     >
                       Solicitar
-                    </Link>
+                    </ClarityTrackedLink>
                   </aside>
                 </div>
               </li>

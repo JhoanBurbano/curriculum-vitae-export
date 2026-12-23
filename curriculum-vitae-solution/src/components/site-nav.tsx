@@ -29,11 +29,11 @@ function navClarityEvent(href: string) {
  * reclutador y vive en el hero y en /experience.
  */
 const links = [
-  { href: "/projects", label: "Trabajo" },
-  { href: "/experience", label: "Experiencia" },
-  { href: "/blog", label: "Notas" },
+  { href: "/projects", label: "Casos" },
   { href: "/services", label: "Servicios" },
+  { href: "/blog", label: "Notas" },
   { href: "/about", label: "Sobre mí" },
+  { href: "/experience", label: "Experiencia" },
 ] as const;
 
 export function SiteNav() {
@@ -72,7 +72,7 @@ export function SiteNav() {
             <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/15 transition group-hover:ring-[var(--accent)]/50 sm:h-10 sm:w-10">
               <Image src="/js-isotype.png" alt="jsburbano — inicio" fill className="object-contain p-1" sizes="40px" priority />
             </span>
-            <span className="hidden font-[family-name:var(--font-display)] text-base font-bold lowercase tracking-tight text-[var(--fg)] sm:inline">jsburbano</span>
+            <span className="hidden font-[family-name:var(--font-display)] text-base font-bold lowercase tracking-tight text-[var(--fg)] min-[380px]:inline">jsburbano</span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
@@ -107,7 +107,7 @@ export function SiteNav() {
             <Link
               href="/request-service"
               onClick={() => onNavigate("/request-service")}
-              className="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 lg:inline-flex"
+              className="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 md:inline-flex"
             >
               Hablemos <span aria-hidden>→</span>
             </Link>

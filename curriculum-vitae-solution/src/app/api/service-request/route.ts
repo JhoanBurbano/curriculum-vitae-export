@@ -24,6 +24,8 @@ import { leadConfirmationEmail, leadNotificationEmail } from "@/lib/server/lead-
  * mientras no haya credenciales configuradas.
  */
 
+export const NOT_SURE_ID = "not-sure";
+
 export const bodySchema = z.object({
   serviceId: z.string().min(1),
   name: z.string().min(2).max(120),
@@ -34,6 +36,10 @@ export const bodySchema = z.object({
   /** Plazo deseado. El otro calificador que decide si el proyecto es viable. */
   timeline: z.string().max(60).optional(),
   message: z.string().min(10).max(8000),
+  /** "¿Cómo llegaste aquí?": atribución que no depende del consentimiento de Clarity. */
+  source: z.string().max(60).optional(),
+  /** Superficie que trajo al lead (`?ref=case_mesa-lista`, `demo_tatami-pass`…). */
+  ref: z.string().max(80).optional(),
 });
 
 type Lead = z.infer<typeof bodySchema> & { at: string; serviceLabel: string };
@@ -46,6 +52,7 @@ function renderText(lead: Lead): string {
     `Empresa:      ${lead.company || "—"}`,
     `Presupuesto:  ${lead.budget || "no indicado"}`,
     `Plazo:        ${lead.timeline || "no indicado"}`,
+    `Llegó por:    ${lead.source || "no indicado"}${lead.ref ? ` (${lead.ref})` : ""}`,
     `Recibido:     ${lead.at}`,
     "",
     lead.message,
@@ -123,7 +130,11 @@ export async function POST(req: Request) {
   }
 
   const services = getCv().services;
-  const service = services.find((s) => s.id === parsed.data.serviceId);
+  // "not-sure": el visitante no sabe qué servicio necesita. Es un lead válido.
+  const service =
+    parsed.data.serviceId === NOT_SURE_ID
+      ? { title: "Por definir (pide orientación)" }
+      : services.find((s) => s.id === parsed.data.serviceId);
   if (!service) {
     return Response.json({ error: "Servicio no válido" }, { status: 422 });
   }

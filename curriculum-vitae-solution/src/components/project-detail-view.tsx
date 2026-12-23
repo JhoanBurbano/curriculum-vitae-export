@@ -9,6 +9,8 @@ import { EASE_OUT_EXPO } from "@/lib/motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { CaseImageFrame } from "@/components/case-image";
 import { formatPeriodEs } from "@/lib/format";
+import { CaseDemo, hasDemo } from "@/components/demos/case-demo";
+import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 
 const ease = EASE_OUT_EXPO;
 
@@ -70,10 +72,20 @@ function Bullets({ items }: { items: string[] }) {
 export function ProjectDetailView({
   project,
   related,
+  serviceId,
+  bookingUrl,
 }: {
   project: ProjectWithKind;
   related: ProjectWithKind[];
+  /** Servicio cuyo `caseStudySlug` es este caso: preselecciona el formulario. */
+  serviceId?: string;
+  bookingUrl?: string;
 }) {
+  const eventSlug = project.slug.replace(/-/g, "_");
+  const requestHref = `/request-service?${new URLSearchParams({
+    ...(serviceId ? { service: serviceId } : {}),
+    ref: `case_${project.slug}`,
+  }).toString()}`;
   const web = project.webUrl;
   const kindLabel = project.kind === "web" ? "Web" : "Mobile";
 
@@ -90,7 +102,9 @@ export function ProjectDetailView({
       <div className="pointer-events-none absolute -right-16 top-40 h-64 w-64 rounded-full bg-[var(--accent-2)]/15 blur-3xl" aria-hidden />
 
       <div className="relative mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-        <motion.div initial={fadeUp.initial} animate={fadeUp.animate} transition={{ duration: 0.4, ease }}>
+        {/* Sin animación de entrada: es lo primero que se ve y no debe esperar a
+            que React hidrate (antes arrancaba en opacity 0). */}
+        <div>
           <Link href="/projects" className="text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--accent-ink)]">
             ← Todos los proyectos
           </Link>
@@ -112,6 +126,21 @@ export function ProjectDetailView({
           </h1>
           {project.role && <p className="mt-3 text-sm font-medium text-[var(--accent-ink)] sm:text-base">{project.role}</p>}
           <p className="mt-5 text-lg leading-relaxed text-[var(--muted)] sm:text-xl">{project.description}</p>
+
+          {/* Las cifras van arriba: es lo primero que un comprador busca. Solo
+              se pintan si el caso tiene números reales (`impact` en el JSON). */}
+          {project.impact && project.impact.length > 0 && (
+            <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {project.impact.map((m) => (
+                <div key={m.label} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                  <dd className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-none text-[var(--accent-ink)] sm:text-3xl">
+                    {m.value}
+                  </dd>
+                  <dt className="mt-2 text-xs leading-snug text-[var(--muted)]">{m.label}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <div className="mt-8 flex flex-wrap gap-3">
             {web && (
@@ -148,15 +177,37 @@ export function ProjectDetailView({
               </ClarityTrackedAnchor>
             )}
           </div>
-        </motion.div>
+        </div>
 
         {project.cover && (
           <CaseImageFrame image={project.cover} sizes="(min-width: 768px) 720px, 100vw" priority className="mt-12" />
         )}
 
+        {hasDemo(project.slug) && (
+          <section className="mt-14" aria-labelledby="demo-title">
+            <Eyebrow size="sm" weight="bold">Pruébalo</Eyebrow>
+            <h2 id="demo-title" className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold tracking-tight sm:text-2xl">
+              La idea central, en 30 segundos
+            </h2>
+            <div className="mt-6">
+              <CaseDemo slug={project.slug} />
+            </div>
+            <p className="mt-4 text-sm text-[var(--muted)]">
+              ¿Quieres algo así para tu negocio?{" "}
+              <ClarityTrackedLink
+                href={`${requestHref.replace("ref=case_", "ref=demo_")}`}
+                clarityEventOnClick={`demo_${eventSlug}_cta_clicked`}
+                className="font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline"
+              >
+                Hablemos →
+              </ClarityTrackedLink>
+            </p>
+          </section>
+        )}
+
         <div className="mt-16 space-y-14 border-t border-[var(--border)] pt-14">
           {project.overview && (
-            <SectionBlock eyebrow={step()} title="Overview" delay={0.06}>
+            <SectionBlock eyebrow={step()} title="Resumen" delay={0.06}>
               <p>{project.overview}</p>
             </SectionBlock>
           )}
@@ -210,7 +261,7 @@ export function ProjectDetailView({
           )}
 
           {project.aiLeverage && (
-            <SectionBlock eyebrow={step()} title="AI leverage" delay={0.17}>
+            <SectionBlock eyebrow={step()} title="Cómo usé AI" delay={0.17}>
               <p>{project.aiLeverage}</p>
             </SectionBlock>
           )}
@@ -226,19 +277,6 @@ export function ProjectDetailView({
               {/* Las cifras van primero: es lo único de esta página que un comprador
                   lee de verdad. Se renderiza solo si el caso tiene números reales —
                   ver el campo `impact` en cv-copy.json. */}
-              {project.impact && project.impact.length > 0 && (
-                <dl className="mb-6 grid gap-4 sm:grid-cols-3">
-                  {project.impact.map((m) => (
-                    <div key={m.label} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                      <dt className="sr-only">{m.label}</dt>
-                      <dd className="font-[family-name:var(--font-display)] text-3xl font-extrabold leading-none text-[var(--accent-ink)]">
-                        {m.value}
-                      </dd>
-                      <p className="mt-2 text-xs leading-snug text-[var(--muted)]">{m.label}</p>
-                    </div>
-                  ))}
-                </dl>
-              )}
               <Bullets items={project.outcomes} />
             </SectionBlock>
           )}
@@ -308,20 +346,37 @@ export function ProjectDetailView({
           </motion.aside>
         )}
 
-        <div className="mt-16 flex flex-wrap gap-3 border-t border-[var(--border)] pt-10">
-          <Link
-            href="/request-service"
-            className="inline-flex rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-fg)] hover:brightness-110"
-          >
-            Solicitar un proyecto similar
-          </Link>
-          <Link
-            href="/services"
-            className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold hover:border-[var(--accent)]"
-          >
-            Ver servicios
-          </Link>
-        </div>
+        <section className="mt-16 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8" aria-labelledby="case-cta">
+          <h2 id="case-cta" className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
+            ¿Tienes un problema parecido?
+          </h2>
+          <p className="mt-2 text-[var(--muted)]">
+            Cuéntame qué quieres construir o arreglar. Te respondo en 24–48 h hábiles con preguntas concretas o una propuesta.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ClarityTrackedLink
+              href={requestHref}
+              clarityEventOnClick="case_cta_request_clicked"
+              className="inline-flex rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-fg)] hover:brightness-110"
+            >
+              Solicitar un proyecto similar
+            </ClarityTrackedLink>
+            {bookingUrl && (
+              <ClarityTrackedAnchor
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                clarityEventOnClick="booking_clicked"
+                className="inline-flex rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-semibold hover:border-[var(--accent)]"
+              >
+                Agendar 30 min
+              </ClarityTrackedAnchor>
+            )}
+            <Link href="/services" className="inline-flex items-center px-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--fg)]">
+              Ver servicios →
+            </Link>
+          </div>
+        </section>
       </div>
     </article>
   );

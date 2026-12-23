@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClarityTrackedAnchor } from "@/components/clarity-tracked-anchor";
+import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import { notFound } from "next/navigation";
 import { PageMotion } from "@/providers/page-motion";
 import { PostBody } from "@/components/blog/post-body";
@@ -136,21 +138,23 @@ export default async function BlogPostPage({ params }: Props) {
             Trabajo con equipos que necesitan llevar esto a producción, no solo probarlo. Cuéntame el caso y te digo qué haría.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              href="/request-service"
+            <ClarityTrackedLink
+              clarityEventOnClick="post_cta_request_clicked"
+              href={`/request-service?ref=post_${post.slug}`}
               className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110"
             >
               Solicitar servicio
-            </Link>
+            </ClarityTrackedLink>
             {c.header.bookingUrl && (
-              <a
+              <ClarityTrackedAnchor
+                clarityEventOnClick="booking_clicked"
                 href={c.header.bookingUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
               >
                 Agendar 30 min
-              </a>
+              </ClarityTrackedAnchor>
             )}
           </div>
         </section>

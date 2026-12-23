@@ -54,7 +54,12 @@ export default async function ProjectDetailPage({ params }: Props) {
           { name: p.title, path: `/projects/${p.slug}` },
         ]}
       />
-      <ProjectDetailView project={p} related={related} />
+      <ProjectDetailView
+        project={p}
+        related={related}
+        serviceId={c.services?.find((sv) => sv.caseStudySlug === p.slug)?.id}
+        bookingUrl={c.header.bookingUrl}
+      />
     </PageMotion>
   );
 }

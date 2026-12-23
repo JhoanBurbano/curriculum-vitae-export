@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import { PageMotion } from "@/providers/page-motion";
 import { HeroHome } from "@/components/hero-home";
 import { AudienceRoutes } from "@/components/audience-routes";
@@ -153,12 +154,13 @@ export default function HomePage() {
               >
                 <h3 className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight">{s.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--muted)]">{s.description}</p>
-                <Link
+                <ClarityTrackedLink
+                  clarityEventOnClick="service_cta_clicked"
                   href={`/request-service?service=${encodeURIComponent(s.id)}`}
                   className="mt-5 inline-flex w-fit text-sm font-semibold text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline"
                 >
                   Solicitar <span aria-hidden>&nbsp;→</span>
-                </Link>
+                </ClarityTrackedLink>
               </li>
             ))}
           </ul>

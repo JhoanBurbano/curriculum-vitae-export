@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import { PageMotion } from "@/providers/page-motion";
 import { CareerProgression } from "@/components/career-progression";
 import { getCv, getSummaryEs } from "@/lib/cv";
@@ -112,12 +113,13 @@ export default function AboutPage() {
             >
               Experiencia
             </Link>
-            <Link
-              href="/request-service"
+            <ClarityTrackedLink
+              clarityEventOnClick="about_cta_clicked"
+              href="/request-service?ref=about"
               className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] hover:brightness-110"
             >
               Hablemos
-            </Link>
+            </ClarityTrackedLink>
           </div>
         </div>
       </section>

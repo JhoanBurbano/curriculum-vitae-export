@@ -35,6 +35,11 @@ export function writeConsent(value: Consent): void {
   }
 }
 
+/** Desarrollo o preview local: nunca se graba en el proyecto real. */
+export function isLocalHost(hostname: string): boolean {
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]" || hostname.endsWith(".localhost");
+}
+
 /**
  * Inicializa Clarity una vez por pestaña si hay `projectId`.
  *
@@ -43,6 +48,9 @@ export function writeConsent(value: Consent): void {
  */
 export function initClarityIfNeeded(projectId: string | undefined): void {
   if (typeof window === "undefined" || !projectId?.trim()) return;
+  // Las pruebas locales ensuciaban el proyecto real ("http://localhost/" en
+  // Páginas principales). En desarrollo o preview local no se graba nada.
+  if (isLocalHost(window.location.hostname)) return;
   const id = projectId.trim();
   if (initializedProjectId === id) return;
   Clarity.init(id);
