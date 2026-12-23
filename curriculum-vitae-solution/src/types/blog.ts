@@ -6,8 +6,11 @@
  * compilación y se renderiza con los tokens del design system sin arrastrar un
  * pipeline de markdown ni dependencias nuevas.
  *
- * En los textos se permiten dos marcas inline, resueltas por `renderInline`:
- *   **negrita**   y   `código`
+ * En los textos se permiten tres marcas inline, resueltas por `renderInline`:
+ *   **negrita**,   `código`   y   [texto](/ruta)
+ * Las rutas internas se escriben sin idioma (`/projects/mesa-lista`): el
+ * renderer las localiza. Enlazar a casos y servicios es la forma de que una
+ * nota lleve a quien la lee hacia algo que puede contratar.
  */
 
 export type BlogTopic = "agentic" | "mobile" | "ios" | "android" | "producto";
@@ -52,4 +55,9 @@ export type BlogPost = {
   /** Obligatorio en posts sobre releases de terceros: el lector debe poder verificar. */
   sources?: BlogSource[];
   featured?: boolean;
+  /**
+   * CTA propio del post: preselecciona el servicio en el formulario y cambia el
+   * texto genérico por uno que nombra el problema del lector.
+   */
+  cta?: { serviceId: string; title: string; body: string };
 };

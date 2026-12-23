@@ -20,7 +20,7 @@ export function IconButton({
   shape?: "circle" | "square";
   className?: string;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "aria-label" | "className" | "children">) {
-  const size = shape === "circle" ? "h-9 w-9 rounded-full" : "h-10 w-10 rounded-lg";
+  const size = shape === "circle" ? "h-10 w-10 rounded-full" : "h-10 w-10 rounded-lg";
   return (
     <button
       type="button"

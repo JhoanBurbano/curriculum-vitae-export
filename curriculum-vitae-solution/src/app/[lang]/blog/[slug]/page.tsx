@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { PageMotion } from "@/providers/page-motion";
 import { PostBody } from "@/components/blog/post-body";
 import { PostCard } from "@/components/blog/post-card";
+import { PostTracker } from "@/components/blog/post-tracker";
+import { bookingHref } from "@/lib/booking";
 import { SubscribeForm } from "@/components/blog/subscribe-form";
 import { getCv, getSiteUrl } from "@/lib/cv";
 import { formatPostDate, getAllPosts, getPostBySlug, getReadingMinutes, getRelatedPosts } from "@/lib/blog";
@@ -53,6 +55,11 @@ export default async function BlogPostPage({ params }: Props) {
   const author = `${c.header.nameLine1} ${c.header.nameLine2}`.trim();
   const related = getRelatedPosts(post.slug, 2, lang);
   const postPath = localizePath(lang, `/blog/${post.slug}`);
+  const cta = post.cta;
+  const requestHref = localizePath(
+    lang,
+    `/request-service?${cta ? `service=${encodeURIComponent(cta.serviceId)}&` : ""}ref=post_${post.slug}`,
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -69,6 +76,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <PageMotion>
+      <PostTracker slug={post.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <JsonLdBreadcrumb
         items={[
@@ -116,7 +124,7 @@ export default async function BlogPostPage({ params }: Props) {
           <p className="mt-2 leading-relaxed text-[var(--fg)]">{post.takeaway}</p>
         </aside>
 
-        <PostBody body={post.body} />
+        <PostBody body={post.body} lang={lang} />
 
         {post.sources && post.sources.length > 0 && (
           <section className="mt-14 border-t border-[var(--border)] pt-8">
@@ -138,17 +146,18 @@ export default async function BlogPostPage({ params }: Props) {
           </section>
         )}
 
-        <section className="mt-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+        <section className="mt-12 rounded-2xl border border-[var(--accent)]/30 bg-[var(--surface)] p-6 shadow-pack sm:p-8">
           <h2 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">
-            {t.post.ctaTitle}
+            {cta?.title ?? t.post.ctaTitle}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-            {t.post.ctaBody}
+            {cta?.body ?? t.post.ctaBody}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <ClarityTrackedLink
               clarityEventOnClick="post_cta_request_clicked"
-              href={localizePath(lang, `/request-service?ref=post_${post.slug}`)}
+              clarityTags={{ post_slug: post.slug, ...(cta ? { service_id: cta.serviceId } : {}) }}
+              href={requestHref}
               className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110"
             >
               {t.post.ctaRequest}
@@ -156,7 +165,8 @@ export default async function BlogPostPage({ params }: Props) {
             {c.header.bookingUrl && (
               <ClarityTrackedAnchor
                 clarityEventOnClick="booking_clicked"
-                href={c.header.bookingUrl}
+                clarityTags={{ booking_surface: "post", post_slug: post.slug }}
+                href={bookingHref(c.header.bookingUrl, "post")}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"

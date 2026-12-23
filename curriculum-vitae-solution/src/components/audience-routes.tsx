@@ -3,7 +3,8 @@
 import Link from "next/link";
 import type { AudienceRoute } from "@/types/cv";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { clarityEvent } from "@/lib/analytics/clarity";
+import { clarityEvent, trackEvent } from "@/lib/analytics/clarity";
+import { bookingHref } from "@/lib/booking";
 import { localizeHref } from "@/lib/i18n";
 import { useDictionary, useLocale } from "@/providers/locale-provider";
 
@@ -41,9 +42,11 @@ export function AudienceRoutes({ routes }: { routes?: AudienceRoute[] }) {
               <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
                 {r.title}
               </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--muted)]">{r.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{r.description}</p>
+              {/* mt-auto: las dos tarjetas alinean sus enlaces y CTAs aunque una tenga más texto. */}
+              <div className="mt-auto" />
 
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1">
                 {r.links.map((l) =>
                   l.external ? (
                     <li key={l.href}>
@@ -52,7 +55,7 @@ export function AudienceRoutes({ routes }: { routes?: AudienceRoute[] }) {
                         target="_blank"
                         rel="noreferrer"
                         onClick={() => clarityEvent(`route_${r.id}_${slug(l.label)}`)}
-                        className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--fg)]"
+                        className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline"
                       >
                         {l.label}
                       </a>
@@ -62,7 +65,7 @@ export function AudienceRoutes({ routes }: { routes?: AudienceRoute[] }) {
                       <Link
                         href={localizeHref(locale, l.href)}
                         onClick={() => clarityEvent(`route_${r.id}_${slug(l.label)}`)}
-                        className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--fg)]"
+                        className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline"
                       >
                         {l.label}
                       </Link>
@@ -73,11 +76,15 @@ export function AudienceRoutes({ routes }: { routes?: AudienceRoute[] }) {
 
               {r.ctaExternal ? (
                 <a
-                  href={r.ctaHref}
+                  href={r.id === "build" ? bookingHref(r.ctaHref, "route_build") : r.ctaHref}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => clarityEvent(r.id === "hire" ? "route_hire_cta" : "calendar_clicked")}
-                  className="mt-7 inline-flex w-fit rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
+                  onClick={() => {
+                    if (r.id === "hire") return clarityEvent("route_hire_cta");
+                    clarityEvent("calendar_clicked");
+                    trackEvent("booking_clicked", { booking_surface: "route_build" });
+                  }}
+                  className={ctaClass(r.id)}
                 >
                   {r.ctaLabel}
                 </a>
@@ -85,7 +92,7 @@ export function AudienceRoutes({ routes }: { routes?: AudienceRoute[] }) {
                 <Link
                   href={localizeHref(locale, r.ctaHref)}
                   onClick={() => clarityEvent(`route_${r.id}_cta`)}
-                  className="mt-7 inline-flex w-fit rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
+                  className={ctaClass(r.id)}
                 >
                   {r.ctaLabel}
                 </Link>
@@ -96,6 +103,17 @@ export function AudienceRoutes({ routes }: { routes?: AudienceRoute[] }) {
       </div>
     </section>
   );
+}
+
+/**
+ * Relleno lima solo para el CTA de conversión (auditoría 2026-12, B3): la ruta
+ * "Contrátame" no es el embudo principal, así que su CTA va en contorno.
+ */
+function ctaClass(id: string): string {
+  const base = "mt-7 inline-flex min-h-11 w-fit items-center rounded-full px-5 py-2.5 text-sm font-bold transition";
+  return id === "hire"
+    ? `${base} border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)] hover:border-[var(--accent)]`
+    : `${base} bg-[var(--accent)] text-[var(--accent-fg)] hover:brightness-110`;
 }
 
 function slug(label: string): string {

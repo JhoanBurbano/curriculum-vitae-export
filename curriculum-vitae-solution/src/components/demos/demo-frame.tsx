@@ -78,7 +78,7 @@ export function DemoSwitch({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs font-semibold transition hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs font-semibold transition hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]"
     >
       <span
         aria-hidden
@@ -94,6 +94,6 @@ export function DemoSwitch({
 }
 
 export const demoButton =
-  "inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)] disabled:cursor-not-allowed disabled:opacity-40";
 export const demoPrimary = `${demoButton} bg-[var(--accent)] text-[var(--accent-fg)] hover:brightness-110`;
 export const demoSecondary = `${demoButton} border border-[var(--border)] hover:border-[var(--accent)]`;

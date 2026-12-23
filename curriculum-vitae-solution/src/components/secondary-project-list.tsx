@@ -17,7 +17,8 @@ export function SecondaryProjectList({ projects, lang }: { projects: ProjectWith
 
   return (
     <section className="mt-16 border-t border-[var(--border)] pt-10">
-      <Eyebrow tone="muted">{getDictionary(lang).projects.secondaryEyebrow}</Eyebrow>
+      {/* h2 con estilo de eyebrow: /projects saltaba de H1 a H3. */}
+      <Eyebrow as="h2" tone="muted">{getDictionary(lang).projects.secondaryEyebrow}</Eyebrow>
       <ul className="mt-5 divide-y divide-[var(--border)]">
         {projects.map((p) => (
           <li key={p.slug}>

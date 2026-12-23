@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "Jhoan Burbano — AI Product Engineer",
+    "title": "Jhoan Burbano — AI Product Engineer freelance: AI, pagos y mobile",
     "description": "jsburbano · Jhoan Burbano, AI Product Engineer. Llevo tu producto del problema a producción: AI, pagos y mobile. Discovery, arquitectura, código, AI workflows y deployment, con 8+ años construyendo sistemas donde el dinero es real.",
     "siteUrl": "https://www.jsburbano.dev",
     "locale": "es_CO",
@@ -28,7 +28,7 @@
     "rotateIntervalMs": 3000
   },
   "header": {
-    "subtitle": "Convierto problemas de producto en sistemas en producción: discovery, UX, arquitectura, código, AI workflows y deployment.",
+    "subtitle": "Para startups y empresas en EE. UU., LATAM y Europa que necesitan un producto en producción, no un prototipo. Trabajo en tu zona horaria (UTC−5), en español o inglés.",
     "nameLine1": "JHOAN",
     "nameLine2": "BURBANO",
     "image": "/photo.jpg",
@@ -56,7 +56,7 @@
       "Mobile",
       "Full-stack"
     ],
-    "proofLine": "8+ años entregando producto en producción · Agentic Systems · Fintech & pagos · Mobile · Full-stack",
+    "proofLine": "8+ años entregando producto en producción · Sistemas agénticos · Fintech & pagos · Mobile · Full-stack",
     "brand": "jsburbano"
   },
   "professionalSummary": "Jhoan Burbano is an AI Product Engineer with 8+ years of software engineering experience, specializing in production AI systems, fintech, payments and mobile products. He combines product thinking, technical architecture and hands-on execution to take products from problem discovery to production.",
@@ -595,7 +595,7 @@
       {
         "slug": "multi-agent-product-system",
         "title": "Sistema multi-agente de desarrollo de producto",
-        "description": "Un orquestador y agentes por rol —producto, diseño, ingeniería, QA— con gate humano antes de producción. El sistema con el que construyo, aplicado a mi propio trabajo.",
+        "description": "Un orquestador y agentes por rol —producto, diseño, ingeniería, QA— con aprobación humana antes de producción. El sistema con el que construyo, aplicado a mi propio trabajo.",
         "overview": "Construyo sistemas multi-agente para flujos de producto e ingeniería. Este es el que uso a diario: un orquestador recibe una intención de producto, la rutea a agentes con roles definidos, y nada llega a producción sin aprobación humana explícita.",
         "detailParagraphs": [
           "La mayoría de las demos de agentes funcionan porque el camino feliz es el único que se prueba. Lo que cambia al llevarlos a trabajo real no es el modelo: es todo lo que rodea a la llamada — cómo se pasa el contexto entre pasos, qué pasa cuando una herramienta falla, quién decide que algo está terminado.",
@@ -618,14 +618,14 @@
         "productDecisions": [
           "Un orquestador, no una cadena fija: el routing depende de la intención, y una petición pequeña no paga el coste de recorrer todos los roles.",
           "Salidas estructuradas obligatorias entre agentes. La prosa se permite solo en la frontera con el humano.",
-          "Un único gate humano, antes de producción. Aprobar cada paso mata el leverage; no aprobar ninguno mata la confianza.",
+          "Una única aprobación humana, antes de producción. Aprobar cada paso mata el leverage; no aprobar ninguno mata la confianza.",
           "Los reintentos son acotados y explícitos. Un agente que reintenta indefinidamente convierte un fallo barato en una factura cara.",
           "Sin memoria persistente entre ejecuciones no relacionadas: el contexto se construye por tarea. La memoria global suena potente y en la práctica contamina."
         ],
         "architecture": "El orquestador es el único componente con estado de la ejecución: conoce la intención, decide el routing, arma el contexto de cada agente y consolida las salidas. Los agentes son sin estado — reciben su contexto completo en cada llamada, lo que los hace reintentables y testeables por separado. Las tools (lectura de repositorio, escritura de ficheros, ejecución de tests, consultas) se declaran por rol: un agente de producto no tiene permiso de escritura.",
         "architectureDiagram": {
           "title": "Orquestación",
-          "caption": "Los tres agentes del nivel medio se invocan según la intención, no siempre los tres. El gate humano no es opcional ni configurable.",
+          "caption": "Los tres agentes del nivel medio se invocan según la intención, no siempre los tres. La aprobación humana no es opcional ni configurable.",
           "levels": [
             {
               "nodes": [
@@ -731,7 +731,7 @@
       {
         "slug": "academy-manager",
         "title": "Academy Manager",
-        "description": "SaaS multi-academia listo para mercado: estudiantes, pagos, mora, becas, admin de plataforma y docs de producto.",
+        "description": "SaaS multi-academia con un cliente real en producción: estudiantes, pagos, mora, becas, admin de plataforma y docs de producto.",
         "detailParagraphs": [
           "Academy Manager nació para que academias deportivas dejen hojas de cálculo y WhatsApp como sistema de verdad: un tenant por academia, roles claros y reglas de mora/becas explícitas.",
           "El producto incluye web de academia, admin de plataforma (planes, precios por disciplina) y documentación Docusaurus para onboarding de operadores — no solo código, handover de negocio.",
@@ -860,9 +860,9 @@
       {
         "slug": "fintru",
         "title": "Fintru — gasto seguro del día",
-        "description": "Producto fintech de waitlist: un número diario de gasto seguro para ejecutar el plan, no abandonarlo.",
+        "description": "Producto fintech en lista de espera: un número diario de gasto seguro para ejecutar el plan, no abandonarlo.",
         "detailParagraphs": [
-          "Fintru ataca el gap knowing–doing: la gente conoce consejos de ahorro, pero no tiene un sistema diario que traduzca riqueza en “cuánto puedo gastar hoy”.",
+          "Fintru ataca la brecha entre saber y hacer: la gente conoce consejos de ahorro, pero no tiene un sistema diario que traduzca riqueza en “cuánto puedo gastar hoy”.",
           "La landing empuja early access, creencia de producto y pricing de founding members — diseño de go-to-market, no solo UI.",
           "El mensaje evita tip lists: control diario, runway en meses y alertas antes de desviarse."
         ],
@@ -870,7 +870,7 @@
           "Next.js",
           "TypeScript",
           "Marketing de producto",
-          "Waitlist"
+          "Lista de espera"
         ],
         "year": "2026",
         "highlight": "Producto fintech",
@@ -878,18 +878,18 @@
         "featured": true,
         "role": "AI Product Engineer · Product owner",
         "problem": "Existe un gap entre saber y hacer. La gente conoce los consejos de ahorro pero no tiene un sistema diario que traduzca su situación financiera en una decisión concreta. Las hojas de cálculo y las listas de tips no se ejecutan bajo fatiga.",
-        "productApproach": "Reduje el producto a dos números accionables (gasto seguro del día y meses de libertad). Validé narrativa y funnel de waitlist antes de overbuild de banking integrations.",
+        "productApproach": "Reduje el producto a dos números accionables (gasto seguro del día y meses de libertad). Validé narrativa y embudo de lista de espera antes de construir de más con integraciones bancarias.",
         "aiLeverage": "AI para iteración de copy de conversión y estructura de landing, con revisión humana estricta en cualquier afirmación financiera.",
         "outcomes": [
-          "Dominio live fintru.co con funnel de waitlist",
+          "Dominio live fintru.co con lista de espera",
           "Mensaje diferenciado de “otra app de presupuesto”: dos números diarios en vez de veinte métricas",
-          "Funnel de waitlist en vivo en fintru.co; integraciones bancarias pospuestas a propósito hasta validar el mensaje."
+          "Lista de espera en vivo en fintru.co; integraciones bancarias pospuestas a propósito hasta validar el mensaje."
         ],
         "webUrl": "https://www.fintru.co",
         "repoUrl": "https://github.com/JhoanBurbano/fintru",
         "spotlight": true,
         "overview": "Producto fintech reducido a dos números accionables: cuánto puedo gastar hoy sin romper el plan, y cuántos meses de libertad tengo. La historia del caso es qué se eliminó.",
-        "context": "Producto propio en fase de waitlist. La complejidad financiera estaba disponible desde el principio: más de veinte métricas posibles, todas defendibles.",
+        "context": "Producto propio en fase de lista de espera. La complejidad financiera estaba disponible desde el principio: más de veinte métricas posibles, todas defendibles.",
         "users": [
           "Personas con ingresos y gastos variables que quieren control diario, no un informe mensual."
         ],
@@ -899,7 +899,7 @@
         ],
         "productDecisions": [
           "De 20+ métricas posibles a dos números. Todo lo demás se eliminó, no se escondió en un menú.",
-          "Validar el mensaje con un funnel de waitlist antes de integrar con bancos.",
+          "Validar el mensaje con un embudo de lista de espera antes de integrar con bancos.",
           "Evitar el formato de lista de consejos: el producto da una cifra diaria, no educación financiera."
         ],
         "domainDiagram": {
@@ -935,7 +935,7 @@
             {
               "nodes": [
                 {
-                  "label": "MVP de waitlist",
+                  "label": "MVP con lista de espera",
                   "note": "validar antes de integrar"
                 }
               ]
@@ -1364,12 +1364,12 @@
         "highlight": "Marketing de producto",
         "category": "Product",
         "role": "AI Product Engineer",
-        "problem": "Organizar partidos amateur sigue en WhatsApp y Excel: cancelaciones, sin historial y sin comunidad discovery.",
+        "problem": "Organizar partidos amateur sigue en WhatsApp y Excel: cancelaciones, sin historial y sin forma de encontrar con quién jugar.",
         "productApproach": "Landing que vende el job-to-be-done (jugar más, organizar menos) antes de features. CTAs App Store / Play como conversión primaria.",
-        "aiLeverage": "Iteración rápida de secciones, testimonios estructurales y hierarchy visual con revisión de claims de tracción.",
+        "aiLeverage": "Iteración rápida de secciones y jerarquía visual, con revisión de cada afirmación de tracción antes de publicarla.",
         "outcomes": [
           "Landing desplegada en Vercel",
-          "Story de producto lista para growth loops",
+          "Historia de producto clara: problema, solución y descarga",
           "Repo público de referencia"
         ],
         "webUrl": "https://sportiva-landing.vercel.app",
@@ -1420,7 +1420,7 @@
         "productApproach": "Posicioné la promesa en libertad operativa y costo: conectar oferta cercana, optimizar ruta y comunicar por el canal que el cliente ya usa (WhatsApp).",
         "aiLeverage": "AI para estructurar benefits, métricas y secciones dual-CTA sin diluir el mensaje core.",
         "outcomes": [
-          "Landing live movelo-landing.vercel.app",
+          "Landing publicada en movelo-landing.vercel.app",
           "Narrativa B2B clara para demos",
           "Repo listo para iterar pricing/features"
         ],
@@ -1452,11 +1452,11 @@
       },
       {
         "slug": "lingoquesto-case",
-        "title": "LingoQuesto — case study",
-        "description": "Case de producto educativo de idiomas: visión, UX y ejecución técnica de un MVP orientado a impacto real.",
+        "title": "LingoQuesto — MVP para aprender idiomas",
+        "description": "Caso de producto educativo de idiomas: visión, UX y ejecución técnica de un MVP orientado a aprendizaje real.",
         "detailParagraphs": [
           "Como Product Engineer en LingoQuesto, uní visión de producto, diseño y build para un MVP de impacto en aprendizaje.",
-          "El case documenta decisiones de alcance: qué se construye primero para validar aprendizaje, no solo features.",
+          "El caso documenta decisiones de alcance: qué se construye primero para validar aprendizaje, no solo features.",
           "El alcance del MVP se decidió por lo que demuestra aprendizaje, no por la cantidad de contenido."
         ],
         "stack": [
@@ -1473,7 +1473,7 @@
         "productApproach": "Alcance MVP anclado a experiencia de aprendizaje medible; UI al servicio de progresión, no de catálogo infinito.",
         "aiLeverage": "Workflows AI para acelerar prototipado y documentación de case sin saltarse validación pedagógica.",
         "outcomes": [
-          "Case desplegado en Vercel",
+          "Caso publicado en Vercel",
           "Alcance de MVP definido por loops de práctica, no por catálogo",
           "Stack Vue/TS de producto real"
         ],
@@ -1526,9 +1526,9 @@
         "productApproach": "Traté cada cambio como riesgo de negocio: estados intermedios claros, validación y reconciliación con proveedores.",
         "aiLeverage": "N/A durante este período. El estándar fue disciplina de ingeniería y testing en producción — la base sobre la que después se apoya todo lo demás.",
         "outcomes": [
-          "Módulos críticos mantenidos en producción",
-          "Menos fricción en edge cases financieros",
-          "Colaboración directa con riesgo y operaciones"
+          "Cada cambio en checkout y riesgo tratado como riesgo de negocio, con regresión focalizada",
+          "Estados intermedios del pago visibles para el usuario, sin ocultar costos",
+          "Trabajo directo con riesgo y operaciones en cada cambio de flujo"
         ],
         "webUrl": "https://aplazo.mx",
         "appUrl": "https://apps.apple.com/mx/app/aplazo/id1556818302",
@@ -1609,7 +1609,7 @@
         "detailParagraphs": [
           "Pedidos reales exigen estados de red, reintentos y feedback inmediato. Reduje fricción midiendo tiempos por paso.",
           "Validación post-pago y seguimiento sin duplicar órdenes ante doble tap.",
-          "Liderazgo: boundaries por feature y reviews orientadas a riesgo."
+          "Liderazgo: fronteras por feature y revisiones orientadas a riesgo."
         ],
         "stack": [
           "React Native",
@@ -1625,7 +1625,7 @@
         "role": "Senior Mobile Engineer · Team Lead — Cheaf",
         "problem": "En un marketplace con pago y entrega, la fricción de onboarding y los fallos en el camino crítico no se pagan en quejas: se pagan en retención. Un doble tap que duplica una orden o un pago que queda en un estado ambiguo destruyen la confianza más rápido de lo que cualquier feature la construye.",
         "productApproach": "Optimicé el camino crítico (descubrir → pedir → pagar → recibir) midiendo drop-offs y endureciendo edge cases.",
-        "aiLeverage": "AI-assisted refactor y documentación de flujos críticos, con gate humano obligatorio en todo lo que toca pagos o persistencia.",
+        "aiLeverage": "Refactor y documentación de flujos críticos asistidos por AI, con revisión humana obligatoria en todo lo que toca pagos o persistencia.",
         "outcomes": [
           "Toda acción con consecuencia económica es idempotente desde el cliente: un doble tap no crea dos órdenes.",
           "Onboarding medido paso a paso antes de rediseñarlo.",
@@ -1719,9 +1719,9 @@
         "title": "Operaciones data-driven",
         "description": "Apps de campo para retail: performance, datos incompletos y ejecución confiable.",
         "detailParagraphs": [
-          "En campo la app compite con sol y batería: virtualización, payloads cortos, UI no bloqueante.",
-          "De spreadsheet a producto: estados finitos y guardado progresivo.",
-          "AI-assisted delivery en refactors; review humana en persistencia/permisos."
+          "En campo la app compite con el sol y la batería: listas virtualizadas, respuestas ligeras y una UI que no se bloquea.",
+          "De hoja de cálculo a producto: estados finitos y guardado progresivo.",
+          "Refactors acelerados con AI; revisión humana en persistencia y permisos."
         ],
         "stack": [
           "React Native",
@@ -1736,9 +1736,9 @@
         "productApproach": "Diseñé pantallas que toleran datos incompletos y priorizan el job del operador, no el ideal del dashboard.",
         "aiLeverage": "Aceleré refactors y documentación con agentes; humano en cambios de persistencia.",
         "outcomes": [
-          "Flujos operativos más confiables",
-          "Mejor rendimiento en listas grandes",
-          "Traducción clara de requisitos ambiguos a estados"
+          "Pantallas que toleran datos incompletos y guardan el avance paso a paso",
+          "Listas grandes virtualizadas para trabajar en campo con equipos de gama media",
+          "Requisitos ambiguos traducidos a estados finitos que el equipo puede probar"
         ],
         "spotlight": false,
         "tier": 2
@@ -1840,10 +1840,10 @@
       "title": "Productos mobile (React Native)",
       "description": "Diseño e implementación de apps con flujos transaccionales, modularización y calidad de producción.",
       "deliverables": [
-        "Arquitectura",
-        "Features críticos",
-        "Code review",
-        "CI"
+        "Arquitectura por features que tu equipo puede extender",
+        "Flujos críticos con idempotencia y estados de fallo",
+        "Code review con criterio de riesgo",
+        "CI con builds y releases reproducibles"
       ],
       "priceHint": "Proyecto / retainer",
       "order": 3,
@@ -1857,9 +1857,10 @@
       "title": "Fintech & pagos",
       "description": "Stripe, MercadoPago, Kushki, Conekta y validación de transacciones en flujos reales.",
       "deliverables": [
-        "Checkout",
-        "Webhooks",
-        "Edge cases"
+        "Checkout con estados de fallo explícitos",
+        "Webhooks con reintentos e idempotencia",
+        "Conciliación con la pasarela",
+        "Edge cases financieros cubiertos con pruebas"
       ],
       "priceHint": "USD 8k – 25k por integración",
       "order": 4,
@@ -1888,12 +1889,12 @@
     },
     {
       "id": "ai-workflows",
-      "title": "AI automation & workflows de equipo",
-      "description": "Orquestación práctica de agentes, prompts y automatización de desarrollo sin sacrificar control humano.",
+      "title": "Automatización con AI para equipos de desarrollo",
+      "description": "Para tu equipo de desarrollo: orquestación práctica de agentes, prompts y automatización del ciclo de desarrollo sin perder el control humano. Si lo que quieres automatizar son operaciones de negocio, mira el pack de automatizaciones.",
       "deliverables": [
-        "Playbooks",
-        "Plantillas",
-        "Integración con tu stack"
+        "Playbooks de qué se delega y qué se revisa",
+        "Plantillas de prompts y de revisión",
+        "Integración con tu stack y tu CI"
       ],
       "priceHint": "Workshop + implementación",
       "order": 6,
@@ -1905,12 +1906,12 @@
     {
       "id": "automation-pack",
       "title": "Pack: Automatizaciones & integraciones",
-      "description": "Flujos entre herramientas, webhooks y operaciones repetibles.",
+      "description": "Para operaciones de negocio: flujos entre herramientas, webhooks y tareas repetibles. (La automatización del desarrollo de software es otro servicio.)",
       "deliverables": [
-        "n8n/Make/Node",
-        "Webhooks",
-        "Docs",
-        "Handover"
+        "Flujos en n8n, Make o Node",
+        "Webhooks con reintentos",
+        "Documentación de mantenimiento",
+        "Handover y soporte acotado"
       ],
       "priceHint": "USD 4k – 9k · cotización",
       "order": 7,
@@ -1923,15 +1924,15 @@
       "title": "Pack: App web / mobile cross-platform",
       "description": "Producto digital unificado en web y app móvil.",
       "deliverables": [
-        "React Native",
-        "Web alineada",
-        "UI system",
+        "App React Native",
+        "Web alineada al mismo dominio",
+        "Sistema de UI compartido",
         "MVP acotado"
       ],
       "priceHint": "USD 9k – 20k · cotización",
       "order": 8,
       "problem": "Necesitas el mismo producto en web y móvil sin duplicar equipo ni criterio.",
-      "whatIDo": "UI system compartido, MVP acotado y una sola arquitectura de producto.",
+      "whatIDo": "Sistema de UI compartido, MVP acotado y una sola arquitectura de producto.",
       "timeline": "8 – 14 semanas"
     },
     {
@@ -1939,9 +1940,9 @@
       "title": "Plataformas web (Next.js)",
       "description": "SPAs y SSR con SEO, performance y sistemas de diseño coherentes.",
       "deliverables": [
-        "Next.js App Router",
-        "Integraciones API",
-        "Deploy"
+        "Next.js App Router con SSR donde aporta",
+        "Integraciones con tus APIs",
+        "Deploy con Core Web Vitals medidos"
       ],
       "priceHint": "Por alcance",
       "order": 9,
@@ -1955,9 +1956,9 @@
       "title": "Pack: Web + presencia + contacto",
       "description": "Sitio o landing con captación y entrega de leads.",
       "deliverables": [
-        "Next.js",
+        "Sitio en Next.js",
         "SEO base",
-        "Formulario + integración",
+        "Formulario conectado a tu operación",
         "Deploy"
       ],
       "priceHint": "USD 2k – 4k · cotización",
@@ -2130,5 +2131,37 @@
       "label": "Ver experiencia",
       "href": "/experience"
     }
-  }
+  },
+  "faq": [
+    {
+      "id": "outside-colombia",
+      "question": "¿Trabajas con empresas fuera de Colombia?",
+      "answer": "Sí. Trabajo en UTC−5 (la misma hora que Nueva York en invierno), en español o en inglés (B2 certificado), y cotizo en USD o en COP."
+    },
+    {
+      "id": "pricing",
+      "question": "¿Cómo cobras?",
+      "answer": "Proyecto cerrado o retainer acotado. El alcance y la propuesta económica van por escrito y se aprueban antes de cualquier cobro."
+    },
+    {
+      "id": "after-launch",
+      "question": "¿Qué pasa después del lanzamiento?",
+      "answer": "Handover documentado y una ventana de soporte acotada. Si hace falta más, seguimos con un retainer."
+    },
+    {
+      "id": "ai-coding",
+      "question": "¿Usas AI para programar?",
+      "answer": "Sí, para acelerar código, refactors y documentación. Pagos, persistencia y permisos tienen siempre revisión humana."
+    },
+    {
+      "id": "response-time",
+      "question": "¿Cuánto tardas en responder?",
+      "answer": "24–48 h hábiles, con preguntas concretas o una propuesta."
+    },
+    {
+      "id": "not-sure",
+      "question": "¿Y si no sé qué servicio necesito?",
+      "answer": "Elige “No estoy seguro” en el formulario o agenda 30 min. En esa llamada decidimos qué tiene sentido construir primero y el rango."
+    }
+  ]
 }

@@ -1,18 +1,36 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
+import { localizePath, type Locale } from "@/lib/i18n";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import type { BlogBlock } from "@/types/blog";
 
 /**
- * Resuelve las dos marcas inline del contenido: **negrita** y `código`.
+ * Resuelve las marcas inline del contenido: **negrita**, `código` y
+ * [texto](/ruta). Un enlace interno se localiza; uno externo abre en otra
+ * pestaña.
  *
  * Tokeniza a nodos de React, nunca a HTML: el texto de un post no puede inyectar
  * markup ni scripts aunque el contenido venga de otra mano.
  */
-export function renderInline(text: string): ReactNode[] {
+export function renderInline(text: string, lang: Locale = "es"): ReactNode[] {
   return text
-    .split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
+    .split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g)
     .filter(Boolean)
     .map((part, i) => {
+      const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+      if (link) {
+        const [, label, href] = link;
+        const className = "font-medium text-[var(--fg)] underline decoration-[var(--accent)] underline-offset-4 transition hover:text-[var(--accent-ink)]";
+        return href.startsWith("/") ? (
+          <Link key={i} href={localizePath(lang, href)} className={className}>
+            {label}
+          </Link>
+        ) : (
+          <a key={i} href={href} target="_blank" rel="noreferrer" className={className}>
+            {label}
+          </a>
+        );
+      }
       if (part.startsWith("**") && part.endsWith("**")) {
         return (
           <strong key={i} className="font-semibold text-[var(--fg)]">
@@ -31,7 +49,7 @@ export function renderInline(text: string): ReactNode[] {
     });
 }
 
-function Block({ block }: { block: BlogBlock }) {
+function Block({ block, lang }: { block: BlogBlock; lang: Locale }) {
   switch (block.kind) {
     case "h2":
       return (
@@ -46,7 +64,7 @@ function Block({ block }: { block: BlogBlock }) {
       );
 
     case "p":
-      return <p className="mt-5 leading-relaxed text-[var(--muted)]">{renderInline(block.text)}</p>;
+      return <p className="mt-5 leading-relaxed text-[var(--muted)]">{renderInline(block.text, lang)}</p>;
 
     case "ul":
       return (
@@ -54,7 +72,7 @@ function Block({ block }: { block: BlogBlock }) {
           {block.items.map((item) => (
             <li key={item} className="flex gap-3 leading-relaxed text-[var(--muted)]">
               <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-ink)]" />
-              <span>{renderInline(item)}</span>
+              <span>{renderInline(item, lang)}</span>
             </li>
           ))}
         </ul>
@@ -68,7 +86,7 @@ function Block({ block }: { block: BlogBlock }) {
               <span aria-hidden className="mt-0.5 w-5 shrink-0 font-mono text-xs font-semibold text-[var(--accent-ink)]">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span>{renderInline(item)}</span>
+              <span>{renderInline(item, lang)}</span>
             </li>
           ))}
         </ol>
@@ -99,7 +117,7 @@ function Block({ block }: { block: BlogBlock }) {
           <Eyebrow size="sm" weight="bold" tracking="label" tone={warning ? "warning" : "accent"}>
             {block.title}
           </Eyebrow>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{renderInline(block.text)}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{renderInline(block.text, lang)}</p>
         </aside>
       );
     }
@@ -108,7 +126,7 @@ function Block({ block }: { block: BlogBlock }) {
       return (
         <blockquote className="mt-8 border-l-2 border-[var(--accent)] pl-5">
           <p className="font-[family-name:var(--font-display)] text-lg font-semibold leading-snug tracking-tight text-[var(--fg)]">
-            {renderInline(block.text)}
+            {renderInline(block.text, lang)}
           </p>
         </blockquote>
       );
@@ -135,7 +153,7 @@ function Block({ block }: { block: BlogBlock }) {
                 <tr key={row.join("|")} className="border-t border-[var(--border)]">
                   {row.map((cell, i) => (
                     <td key={i} className={`px-4 py-3 align-top ${i === 0 ? "font-medium text-[var(--fg)]" : "text-[var(--muted)]"}`}>
-                      {renderInline(cell)}
+                      {renderInline(cell, lang)}
                     </td>
                   ))}
                 </tr>
@@ -147,11 +165,11 @@ function Block({ block }: { block: BlogBlock }) {
   }
 }
 
-export function PostBody({ body }: { body: BlogBlock[] }) {
+export function PostBody({ body, lang = "es" }: { body: BlogBlock[]; lang?: Locale }) {
   return (
-    <div className="text-base">
+    <div id="post-body" className="text-base">
       {body.map((block, i) => (
-        <Block key={i} block={block} />
+        <Block key={i} block={block} lang={lang} />
       ))}
     </div>
   );

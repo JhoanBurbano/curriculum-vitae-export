@@ -68,7 +68,7 @@ export default async function OgImage({ params }: { params: Promise<{ lang: stri
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{ height: 1, background: "#262626" }} />
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ color: "#a3a3a3", fontSize: 26 }}>{c.header.subtitle}</div>
+            <div style={{ color: "#a3a3a3", fontSize: 26 }}>{c.header.promise ?? c.header.subtitle}</div>
             <div style={{ color: "#f5f5f5", fontSize: 24, fontWeight: 600 }}>jsburbano.dev</div>
           </div>
         </div>

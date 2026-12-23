@@ -8,12 +8,17 @@ export const agenticEnProduccion: BlogPost = {
   date: "2026-08-04",
   topics: ["agentic", "producto"],
   featured: true,
+  cta: {
+    serviceId: "ai-product-engineering",
+    title: "¿Tu demo de AI tiene que llegar a producción?",
+    body: "Te ayudo a decidir qué decide el agente y qué decide una persona, y a construir los caminos de fallo antes que el camino feliz. Cuéntame qué tienes hoy.",
+  },
   takeaway:
     "Si no puedes responder «qué pasa cuando el agente se equivoca» con un mecanismo y no con una intención, todavía no tienes un producto: tienes un demo con suerte.",
   body: [
     {
       kind: "p",
-      text: "He construido sistemas multi-agente con roles, reglas y flujos de ejecución definidos desde 2023, y he integrado pagos en apps con transacciones reales. La distancia entre esas dos cosas es la que casi nadie mide: un agente que acierta el 95% de las veces es un demo espectacular y un producto inaceptable si el 5% restante toca dinero.",
+      text: "He construido [sistemas multi-agente](/projects/multi-agent-product-system) con roles, reglas y flujos de ejecución definidos desde 2023, y he [integrado pagos en apps con transacciones reales](/projects/cheaf-marketplace-mobile). La distancia entre esas dos cosas es la que casi nadie mide: un agente que acierta el 95% de las veces es un demo espectacular y un producto inaceptable si el 5% restante toca dinero.",
     },
     { kind: "h2", text: "El demo miente por construcción" },
     {

@@ -73,12 +73,12 @@ export function SiteNav() {
           <Link
             href={localizePath(locale, "/")}
             onClick={() => onNavigate("/")}
-            className="group inline-flex items-center gap-2 rounded-lg outline-none ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg)] focus-visible:ring-2"
+            className="group inline-flex items-center gap-2 rounded-lg outline-none ring-[var(--accent-ink)] ring-offset-2 ring-offset-[var(--bg)] focus-visible:ring-2"
           >
-            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/15 transition group-hover:ring-[var(--accent)]/50 sm:h-10 sm:w-10">
+            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/15 transition group-hover:ring-[var(--accent-ink)]/50 sm:h-10 sm:w-10">
               <Image src="/js-isotype.png" alt={t.nav.homeAlt} fill className="object-contain p-1" sizes="40px" priority />
             </span>
-            <span className="hidden font-[family-name:var(--font-display)] text-base font-bold lowercase tracking-tight text-[var(--fg)] min-[380px]:inline">jsburbano</span>
+            <span className="font-[family-name:var(--font-display)] text-sm font-bold lowercase tracking-tight text-[var(--fg)] sm:text-base">jsburbano</span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">

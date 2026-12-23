@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { clarityEvent, claritySetTag, clarityUpgrade } from "@/lib/analytics/clarity";
+import { clarityEvent, claritySetTag, clarityUpgrade, trackEvent } from "@/lib/analytics/clarity";
+import { bookingHref } from "@/lib/booking";
+import { localizePath } from "@/lib/i18n";
 import type { CvService } from "@/types/cv";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Message } from "@/components/ui/message";
@@ -187,12 +189,12 @@ export function ServiceRequestForm({
           <>
             <p className="mt-6 text-sm font-semibold">{t.successTalk}</p>
             <a
-              href={bookingUrl}
+              href={bookingHref(bookingUrl, "success")}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
                 clarityEvent("success_booking_clicked");
-                clarityEvent("booking_clicked");
+                trackEvent("booking_clicked", { booking_surface: "success" });
               }}
               className="mt-3 inline-flex rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-fg)] hover:brightness-110"
             >
@@ -236,7 +238,7 @@ export function ServiceRequestForm({
               clarityEvent("service_request_service_changed");
               setServiceId(e.target.value);
             }}
-            className="mt-3 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm font-medium outline-none ring-[var(--accent)] focus:ring-2"
+            className="mt-3 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm font-medium outline-none ring-[var(--accent-ink)] focus:ring-2"
           >
             <option value={NOT_SURE_ID}>{t.notSure}</option>
             <optgroup label={t.servicesGroup}>
@@ -275,7 +277,7 @@ export function ServiceRequestForm({
               data-clarity-mask="true"
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent-ink)] focus:ring-2"
             />
             {fieldErrors.name && (
               <p id="name-error" className="mt-1.5 text-xs text-[var(--danger-ink)]">
@@ -298,7 +300,7 @@ export function ServiceRequestForm({
               data-clarity-mask="true"
               value={form.email}
               onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent-ink)] focus:ring-2"
             />
             {fieldErrors.email && (
               <p id="email-error" className="mt-1.5 text-xs text-[var(--danger-ink)]">
@@ -319,7 +321,7 @@ export function ServiceRequestForm({
             data-clarity-mask="true"
             value={form.company}
             onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))}
-            className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent-ink)] focus:ring-2"
           />
         </div>
 
@@ -333,7 +335,7 @@ export function ServiceRequestForm({
               name="budget"
               value={form.budget}
               onChange={(e) => setForm((f) => ({ ...f, budget: e.target.value }))}
-              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent-ink)] focus:ring-2"
             >
               <option value="">{t.select}</option>
               {t.budgets.map((b) => (
@@ -350,7 +352,7 @@ export function ServiceRequestForm({
               name="timeline"
               value={form.timeline}
               onChange={(e) => setForm((f) => ({ ...f, timeline: e.target.value }))}
-              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent-ink)] focus:ring-2"
             >
               <option value="">{t.noDate}</option>
               {t.timelines.map((tl) => (
@@ -376,7 +378,7 @@ export function ServiceRequestForm({
             placeholder={t.messagePlaceholder}
             value={form.message}
             onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-            className="mt-2 w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm leading-relaxed outline-none ring-[var(--accent)] placeholder:text-[var(--muted)]/70 focus:ring-2"
+            className="mt-2 w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm leading-relaxed outline-none ring-[var(--accent-ink)] placeholder:text-[var(--muted)]/70 focus:ring-2"
           />
           {fieldErrors.message && (
             <p id="message-error" className="mt-1.5 text-xs text-[var(--danger-ink)]">
@@ -394,7 +396,7 @@ export function ServiceRequestForm({
             name="source"
             value={form.source}
             onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
-            className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent-ink)] focus:ring-2"
           >
             <option value="">{t.select}</option>
             {t.sources.map((o) => (
@@ -420,7 +422,15 @@ export function ServiceRequestForm({
 
         <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[var(--muted)]">
-            {t.consent}
+            {t.consent}{" "}
+            <a
+              href={localizePath(locale, "/privacy")}
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-[var(--fg)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
+            >
+              {t.privacyLink}
+            </a>
           </p>
           <button
             type="submit"

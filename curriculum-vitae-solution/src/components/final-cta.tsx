@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import type { CvCopy } from "@/types/cv";
-import { clarityEvent } from "@/lib/analytics/clarity";
+import { clarityEvent, trackEvent } from "@/lib/analytics/clarity";
 import { localizeHref } from "@/lib/i18n";
+import { bookingHref } from "@/lib/booking";
 import { useDictionary, useLocale } from "@/providers/locale-provider";
 
 /**
@@ -13,7 +14,16 @@ import { useDictionary, useLocale } from "@/providers/locale-provider";
  * catálogo. Este nombra el tipo de problema que vale la pena traerme, que es lo
  * que cualifica al que escribe.
  */
-export function FinalCta({ cta, bookingUrl }: { cta?: CvCopy["finalCta"]; bookingUrl?: string }) {
+export function FinalCta({
+  cta,
+  bookingUrl,
+  aboutHref,
+}: {
+  cta?: CvCopy["finalCta"];
+  bookingUrl?: string;
+  /** Enlace a /about: sustituye al bloque "Quién está detrás" de la home. */
+  aboutHref?: string;
+}) {
   const locale = useLocale();
   const t = useDictionary().finalCta;
   if (!cta) return null;
@@ -43,16 +53,27 @@ export function FinalCta({ cta, bookingUrl }: { cta?: CvCopy["finalCta"]; bookin
             </Link>
             {bookingUrl && (
               <a
-                href={bookingUrl}
+                href={bookingHref(bookingUrl, "final_cta")}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => clarityEvent("final_cta_booking_clicked")}
+                onClick={() => {
+                  clarityEvent("final_cta_booking_clicked");
+                  trackEvent("booking_clicked", { booking_surface: "final_cta" });
+                }}
                 className="inline-flex items-center px-2 py-3 text-sm font-semibold text-[var(--fg)] underline decoration-[var(--accent)] underline-offset-4 transition hover:text-[var(--accent-ink)]"
               >
                 {t.booking}
               </a>
             )}
           </div>
+          {aboutHref && (
+            <p className="mt-10 text-sm text-[var(--muted)]">
+              {t.aboutLead}{" "}
+              <Link href={aboutHref} className="font-semibold text-[var(--fg)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline">
+                {t.aboutLink}
+              </Link>
+            </p>
+          )}
         </div>
       </div>
     </section>

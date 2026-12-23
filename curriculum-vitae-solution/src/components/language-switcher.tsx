@@ -34,7 +34,7 @@ export function LanguageSwitcher({ className = "", onSwitch }: { className?: str
               </span>
             )}
             {active ? (
-              <span aria-current="true" className="px-1 py-1 text-[var(--fg)]">
+              <span aria-current="true" className="inline-flex min-h-10 min-w-8 items-center justify-center px-1 text-[var(--fg)]">
                 {l.toUpperCase()}
               </span>
             ) : (
@@ -53,7 +53,7 @@ export function LanguageSwitcher({ className = "", onSwitch }: { className?: str
                     router.push(`${href}${search}`);
                   }
                 }}
-                className="px-1 py-1 text-[var(--muted)] transition hover:text-[var(--accent-ink)]"
+                className="inline-flex min-h-10 min-w-8 items-center justify-center px-1 text-[var(--muted)] transition hover:text-[var(--accent-ink)]"
               >
                 {l.toUpperCase()}
               </Link>

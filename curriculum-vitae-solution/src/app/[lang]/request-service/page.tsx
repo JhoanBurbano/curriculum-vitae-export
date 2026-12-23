@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { ClarityTrackedAnchor } from "@/components/clarity-tracked-anchor";
 import { assertLocale, getDictionary } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { bookingHref } from "@/lib/booking";
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -41,10 +42,12 @@ export default async function RequestServicePage({ params, searchParams }: Props
             <p className="mt-4 text-sm text-[var(--muted)]">
               {t.preferTalk}{" "}
               <ClarityTrackedAnchor
-                href={c.header.bookingUrl}
+                href={bookingHref(c.header.bookingUrl, "request_page")}
                 target="_blank"
                 rel="noopener noreferrer"
-                clarityEventOnClick="request_page_booking_clicked"
+                clarityEventOnClick="booking_clicked"
+                legacyEvent="request_page_booking_clicked"
+                clarityTags={{ booking_surface: "request_page" }}
                 className="font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline"
               >
                 {t.booking}

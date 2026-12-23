@@ -78,6 +78,9 @@ export const cvSchema = z.looseObject({
     .array(z.object({ quote: z.string().min(10), author: z.string(), role: z.string(), url: z.url().optional() }))
     .optional(),
   footerLinks: z.array(z.object({ label: z.string(), url: z.string() })),
+  faq: z
+    .array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), question: z.string().min(5), answer: z.string().min(10) }))
+    .optional(),
 });
 
 export type CvIssue = string;

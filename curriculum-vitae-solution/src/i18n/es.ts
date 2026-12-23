@@ -27,21 +27,24 @@ export const es = {
   footer: {
     cv: "CV",
     cookies: "Cookies",
+    privacy: "Privacidad",
+    booking: "Agenda 30 min",
+    contact: "Contacto",
+    links: "Enlaces",
   },
   consent: {
     ariaLabel: "Preferencias de analítica",
-    text: "Uso Microsoft Clarity para entender cómo se navega el sitio (clics, scroll, grabaciones anónimas). Solo se activa si aceptas. Los campos de los formularios se enmascaran.",
+    text: "Uso Microsoft Clarity (clics, scroll y grabaciones anónimas, con los formularios enmascarados) solo si aceptas.",
     accept: "Aceptar",
     reject: "Rechazar",
-    privacy: "Privacidad de Microsoft",
-    privacyUrl: "https://privacy.microsoft.com/es-es/privacystatement",
+    privacy: "Cómo uso tus datos",
   },
   notFound: {
     metaTitle: "Página no encontrada",
     title: "Esta página no existe",
     body: "Puede que el enlace sea antiguo o que la dirección tenga una errata. Estos son los sitios a los que probablemente ibas.",
     routes: {
-      projects: { label: "Trabajo", note: "Los casos y lo que demuestran" },
+      projects: { label: "Casos", note: "Los casos y lo que demuestran" },
       experience: { label: "Experiencia", note: "Ocho años de trayectoria" },
       cv: { label: "CV", note: "En pantalla y en PDF" },
       request: { label: "Hablemos", note: "Cuéntame tu producto" },
@@ -49,7 +52,7 @@ export const es = {
   },
   breadcrumb: {
     home: "Inicio",
-    work: "Trabajo",
+    work: "Casos",
     blog: "Notas",
   },
   home: {
@@ -64,23 +67,19 @@ export const es = {
       "Siete pasarelas integradas en producción, BNPL, checkout, validación transaccional y riesgo. Cuando hay dinero de por medio el camino feliz es la parte fácil: el producto son los estados de fallo.",
     fintechP2:
       "Eso es lo que traigo a un producto con AI. Un agente que falla en silencio es el mismo problema que un pago en estado ambiguo.",
-    bnplCase: "Caso BNPL",
+    fintechCase: "Caso Cheaf",
     fintechServices: "Fintech & pagos",
     writingEyebrow: "Escritos",
     writingTitle: "Últimas notas",
     viewAllPosts: "Ver todas",
     servicesEyebrow: "Servicios",
-    servicesTitle: "Cómo trabajo con equipos",
+    servicesTitle: "En qué te puedo ayudar",
     servicesAll: "Ver la oferta completa",
     request: "Solicitar",
-    aboutEyebrow: "Sobre mí",
-    aboutTitle: "Quién está detrás",
-    aboutLink: "Sobre mí",
   },
   hero: {
     workWithMe: "Hablemos de tu producto",
     viewWork: "Ver casos",
-    viewCv: "Ver CV",
     yearsAria: "Más de {n} años construyendo producto",
     years: "años",
     projectsAria: "{n} proyectos en este portafolio",
@@ -98,12 +97,14 @@ export const es = {
   stats: {
     eyebrow: "Experiencia en producción",
     gateways: "pasarelas de pago integradas en producción",
-    leadRoles: "roles con liderazgo técnico de equipo",
-    liveProducts: "productos con dominio público en vivo",
-    teams: "equipos y productos donde he construido",
+    credentials: "credenciales emitidas en un campeonato nacional",
+    orders: "pedidos por día en un restaurante en producción (piloto)",
+    years: "años entregando producto en producción",
   },
   finalCta: {
     booking: "o agenda 30 min →",
+    aboutLead: "¿Quieres saber quién está detrás y cómo trabajo?",
+    aboutLink: "Sobre mí →",
   },
   testimonials: {
     eyebrow: "Lo que dicen",
@@ -112,14 +113,15 @@ export const es = {
     viewCase: "Ver el caso",
   },
   projects: {
-    metaTitle: "Proyectos",
+    metaTitle: "Casos",
     metaDescription:
       "Casos de AI aplicada, mobile en producción, SaaS multi-tenant y fintech. Cada uno con problema, decisiones de producto, arquitectura y aprendizajes.",
-    eyebrow: "Casos",
-    title: "Proyectos",
+    eyebrow: "Trabajo",
+    title: "Casos",
     introBefore: "Selección con mirada de ",
     introHighlight: "AI Product Engineer",
-    introAfter: ": problema de negocio, enfoque de producto, leverage de AI y resultado — no solo stack.",
+    introAfter: ": problema de negocio, enfoque de producto, uso de AI y resultado — no solo stack.",
+    featuredTitle: "Casos de éxito",
     visible: "visibles",
     filterAria: "Filtrar proyectos",
     filters: {
@@ -140,8 +142,8 @@ export const es = {
     back: "← Todos los proyectos",
     kindWeb: "Web",
     kindMobile: "Mobile",
-    openProduct: "Abrir producto",
-    appStore: "App / store",
+    openProduct: "Ver el producto",
+    appStore: "Ver en la tienda",
     repo: "Repositorio",
     tryIt: "Pruébalo",
     demoTitle: "La idea central, en 30 segundos",
@@ -170,6 +172,18 @@ export const es = {
     ctaRequest: "Solicitar un proyecto similar",
     ctaBooking: "Agendar 30 min",
     ctaServices: "Ver servicios →",
+    indexTitle: "En este caso",
+    acts: {
+      problem: "Problema",
+      decisions: "Decisiones",
+      architecture: "Arquitectura",
+      results: "Resultados",
+    },
+    asideTitle: "¿Tienes un problema parecido?",
+    asideCta: "Cuéntame tu caso",
+    midCtaTitle: "¿Quieres resultados así en tu producto?",
+    midCtaLink: "Solicitar un proyecto similar →",
+    stickyCta: "Hablemos de tu producto",
   },
   og: {
     portfolio: "Portafolio",
@@ -177,9 +191,9 @@ export const es = {
     caseStudyFooter: "Caso de estudio · jsburbano.dev",
   },
   services: {
-    metaTitle: "Servicios",
+    metaTitle: "Servicios: AI en producción, pagos y apps React Native",
     metaDescription:
-      "AI Product Engineering, Product Engineering / MVP, mobile, fintech y automatización. Cada servicio enlazado a un caso real. Precios orientativos sujetos a cotización.",
+      "MVP, integración de pagos, apps React Native y agentes de AI en producción, cada servicio con el caso que lo respalda. Proyecto cerrado o retainer, alcance por escrito antes de cobrar.",
     eyebrow: "Oferta",
     title: "Servicios",
     intro:
@@ -198,9 +212,12 @@ export const es = {
     from: "Desde",
     relatedCase: "Caso relacionado",
     request: "Solicitar",
-    packsTitle: "Packs con precio de entrada",
+    packsTitle: "Packs de alcance fijo",
     packsBody:
       "Alcance acotado y rango cerrado en la llamada. Cada CTA abre el formulario con el servicio ya seleccionado.",
+    faqEyebrow: "Antes de escribir",
+    faqTitle: "Preguntas frecuentes",
+    stickyCta: "Cuéntame tu proyecto",
     noPack: "Formulario sin pack →",
   },
   pack: {
@@ -216,8 +233,17 @@ export const es = {
     eyebrow: "Sobre mí",
     domainEyebrow: "Dominio",
     domainTitle: "De dónde salen mis productos",
+    title: "Quién soy y cómo trabajo",
+    practicalTitle: "Lo práctico",
+    location: "Dónde",
+    locationValue: "Popayán, Colombia · UTC−5",
+    languages: "Idiomas",
+    languagesValue: "Español nativo · inglés B2 (certificado EF SET) · portugués B1",
+    workWith: "Cómo trabajamos",
+    workWithValue: "Async por escrito y sesiones cortas de alineación. El alcance va por escrito antes de cualquier cobro.",
     nextTitle: "¿Seguimos?",
-    nextBody: "El CV completo, la trayectoria detallada o una conversación sobre tu producto.",
+    nextBody: "Una conversación sobre tu producto, o el CV y la trayectoria detallada si vienes a contratar.",
+    booking: "Agenda 30 min",
     viewCv: "Ver CV",
     experience: "Experiencia",
     talk: "Hablemos",
@@ -323,6 +349,7 @@ export const es = {
     fallbackLink: "envíala por correo con un clic",
     fallbackAfter: ". Se abre con todo el contenido ya redactado.",
     consent: "Al enviar aceptas que te contacte sobre esta solicitud. Uso tus datos solo para responderte.",
+    privacyLink: "Cómo uso tus datos",
     sending: "Enviando…",
     submit: "Enviar solicitud",
     honeypot: "No rellenes este campo",
@@ -332,7 +359,7 @@ export const es = {
     metaDescription:
       "Notas de ingeniería sobre sistemas agentic en producción, mobile con React Native y Expo, iOS y Android — con foco en qué decidir, no solo en qué salió.",
     eyebrow: "Notas",
-    title: "Blog",
+    title: "Notas",
     introBefore:
       "Lo que aprendo construyendo producto: sistemas agentic que llegan a producción, releases de mobile que obligan a mover el roadmap, y decisiones de stack con su costo real. Escrito para quien tiene que ",
     introHighlight: "decidir",
@@ -370,7 +397,7 @@ export const es = {
   subscribe: {
     eyebrow: "Sin ruido",
     title: "Te aviso cuando publique",
-    body: "Notas de ingeniería sobre agentic en producción, mobile y decisiones de stack. Dos al mes como máximo, sin promociones.",
+    body: "Notas de ingeniería sobre agentic en producción, mobile y decisiones de stack. Solo cuando publique algo útil, sin promociones.",
     emailLabel: "Tu email",
     placeholder: "tu@empresa.com",
     submit: "Suscribirme",
@@ -380,7 +407,43 @@ export const es = {
     rateLimited: "Demasiados intentos. Prueba en unos minutos.",
     tooFast: "Un segundo: vuelve a pulsar Suscribirme.",
     generic: "No se pudo suscribir. Intenta de nuevo.",
-    network: "Error de red.",
+    network: "No pudimos conectar. Revisa tu conexión e inténtalo de nuevo.",
+  },
+  privacy: {
+    metaTitle: "Privacidad",
+    metaDescription: "Qué datos recoge jsburbano.dev, para qué los uso y cómo ejercer tus derechos (Ley 1581 de 2012).",
+    eyebrow: "Tus datos",
+    title: "Cómo uso tus datos",
+    updated: "Actualizado el 23 de diciembre de 2026.",
+    sections: [
+      {
+        title: "Quién es responsable",
+        body: [
+          "Jhoan Burbano (jsburbano), desarrollador independiente en Popayán, Colombia. Para cualquier pregunta sobre tus datos escríbeme a {email}.",
+        ],
+      },
+      {
+        title: "Formulario de solicitud y suscripción",
+        body: [
+          "Si me escribes por el formulario recojo lo que tú escribes: nombre, email, empresa, presupuesto y plazo aproximados, tu mensaje, cómo llegaste al sitio y desde qué página lo enviaste. Si te suscribes, solo tu email y desde qué nota llegaste.",
+          "Uso esos datos solo para responderte y, en el caso de la suscripción, para avisarte cuando publique. Llegan a mi correo a través de Resend, el servicio que envía los emails. No los vendo ni los cedo a terceros.",
+        ],
+      },
+      {
+        title: "Analítica",
+        body: [
+          "Vercel Web Analytics cuenta visitas de forma agregada y sin cookies: no te identifica ni te sigue entre sitios.",
+          "Microsoft Clarity registra clics, scroll y grabaciones anónimas de la sesión para entender cómo se navega el sitio. Solo se activa si lo aceptas en el aviso, usa cookies y enmascara los campos de los formularios. Puedes cambiar tu decisión en cualquier momento con el botón «Cookies» del pie de página.",
+          "Tu elección sobre Clarity se guarda en tu propio navegador (localStorage), no en un servidor.",
+        ],
+      },
+      {
+        title: "Tus derechos",
+        body: [
+          "Según la Ley 1581 de 2012 puedes conocer, actualizar, rectificar y pedir que borre tus datos, y revocar tu autorización. Escríbeme a {email} y te respondo en un plazo máximo de 15 días hábiles.",
+        ],
+      },
+    ],
   },
   cv: {
     metaTitle: "CV",
