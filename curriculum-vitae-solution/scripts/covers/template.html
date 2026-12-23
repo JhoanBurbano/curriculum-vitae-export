@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  /*
+   * Lienzo de portadas de casos (1600×1000).
+   *
+   * Reglas que hacen que todas se vean de la misma marca sin decirla:
+   * - mismo negro del sitio (#050505), una sola luz lima y un contraluz frío;
+   * - pantallas reales flotando en marcos mínimos, nunca texto de marketing;
+   * - la escena se sale del lienzo (recortada), como una foto de producto.
+   */
+  :root {
+    --bg: #050505;
+    --accent: #ccff00;
+    --line: rgba(255, 255, 255, 0.09);
+    --mono: "SF Mono", "Geist Mono", ui-monospace, Menlo, monospace;
+    --sans: "Geist", "Inter", -apple-system, "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; background: var(--bg); }
+  #stage { position: relative; width: 1600px; height: 1000px; overflow: hidden; background: var(--bg); }
+
+  .light { position: absolute; inset: 0; pointer-events: none; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at var(--gx) var(--gy), #000 10%, transparent 75%);
+  }
+  .grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.65) 100%); }
+
+  .el { position: absolute; }
+  .shadow { box-shadow: 0 50px 120px -20px rgba(0,0,0,.85), 0 20px 40px -10px rgba(0,0,0,.6); }
+
+  /* Pantalla: borde de 1px y un brillo superior, sin barra de navegador. */
+  .screen {
+    border-radius: 18px; overflow: hidden; background: #0c0c0c;
+    border: 1px solid var(--line);
+  }
+  .screen img, .phone img, .card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .screen::after, .phone .glass::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(160deg, rgba(255,255,255,.07), transparent 35%);
+  }
+
+  /* Teléfono: bisel negro, anillo de luz y la isla. */
+  .phone { border-radius: 52px; padding: 11px; background: #101010; border: 1px solid rgba(255,255,255,.14); }
+  .phone .glass { position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #000; }
+  .phone .island { position: absolute; top: 12px; left: 50%; width: 92px; height: 26px; transform: translateX(-50%); border-radius: 20px; background: #000; z-index: 2; }
+
+
+  /* MacBook: tapa con bisel negro fino y base de aluminio oscuro más ancha. */
+  .laptop .lid { position: absolute; top: 0; border-radius: 22px 22px 6px 6px; padding: 16px 16px 20px;
+    background: #0b0b0c; border: 1px solid rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .laptop .lid .cam { position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #1d1d1f; }
+  .laptop .lid .glass { position: relative; width: 100%; height: 100%; border-radius: 6px; overflow: hidden; background: #000; }
+  .laptop .lid .glass::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 32%); }
+  .laptop .base { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; border-radius: 3px 3px 18px 18px;
+    background: linear-gradient(to bottom, #3a3a3d 0%, #222225 35%, #121214 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 30px 60px -10px rgba(0,0,0,.9); }
+  .laptop .base::before { content: ""; position: absolute; top: 0; left: 50%; width: 170px; height: 7px; margin-left: -85px;
+    border-radius: 0 0 9px 9px; background: linear-gradient(#141416, #1f1f22); }
+
+  /* Sombra de contacto: todo apoya en el mismo suelo (línea base común). */
+  .contact { position: absolute; height: 40px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.95), transparent 70%); filter: blur(8px); }
+
+  .card { border-radius: 22px; overflow: hidden; background: #fff; }
+
+  /* Reflejo lima bajo la escena: el único color de marca fuera de las pantallas. */
+  .floor { position: absolute; left: 10%; right: 10%; bottom: -260px; height: 420px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(204,255,0,.16), transparent 65%); filter: blur(20px); }
+
+  /* Piezas de los casos sin capturas públicas (sistemas, apps confidenciales). */
+  .node { position: absolute; border-radius: 16px; border: 1px solid var(--line); background: rgba(18,18,18,.82);
+    backdrop-filter: blur(6px); color: #e5e5e5; font: 500 19px/1 var(--mono); padding: 18px 22px;
+    display: flex; align-items: center; gap: 12px; letter-spacing: -.01em; }
+  .node .dot { width: 9px; height: 9px; border-radius: 50%; background: #3a3a3a; flex: none; }
+  .node.on { border-color: rgba(204,255,0,.55); box-shadow: 0 0 0 6px rgba(204,255,0,.06), 0 0 60px rgba(204,255,0,.18); color: #fff; }
+  .node.on .dot { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+  .node small { color: #737373; font-size: 15px; }
+  .core { position: absolute; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid rgba(204,255,0,.5); background: radial-gradient(circle at 50% 40%, rgba(204,255,0,.18), rgba(10,10,10,.9) 70%);
+    box-shadow: 0 0 120px rgba(204,255,0,.22), inset 0 0 40px rgba(204,255,0,.12); color: #fff; font: 600 20px/1.2 var(--mono); text-align: center; }
+  .skel { background: #1c1c1c; border-radius: 10px; }
+  .skel.lime { background: var(--accent); }
+  .mono { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+  // window.COVER lo inyecta render.mjs: { glow: [x%, y%], elements: [...] }.
+  function render(cfg) {
+    const stage = document.getElementById("stage");
+    const [gx, gy] = cfg.glow ?? [78, 18];
+    stage.style.setProperty("--gx", gx + "%");
+    stage.style.setProperty("--gy", gy + "%");
+    stage.innerHTML = `
+      <div class="light" style="background:
+        radial-gradient(900px 700px at ${gx}% ${gy}%, rgba(204,255,0,.15), transparent 62%),
+        radial-gradient(1100px 800px at ${100 - gx}% 105%, rgba(120,120,255,.07), transparent 60%)"></div>
+      <div class="grid"></div>`;
+    for (const e of cfg.elements) {
+      const d = document.createElement("div");
+      d.className = "el " + (e.type === "html" ? "" : e.type + (e.type === "laptop" ? "" : " shadow"));
+      Object.assign(d.style, {
+        left: e.x + "px", top: e.y + "px", width: e.w + "px", height: e.h ? e.h + "px" : "auto",
+        transform: `rotate(${e.rot ?? 0}deg)`, zIndex: e.z ?? 1, opacity: e.opacity ?? 1,
+      });
+      if (e.type === "laptop") {
+        // Tapa centrada sobre una base 6 % más ancha a cada lado; la pantalla es 16:10.
+        const inset = Math.round(e.w * 0.06);
+        const lidW = e.w - inset * 2;
+        const lidH = Math.round((lidW - 32) / 1.6) + 36;
+        d.style.height = lidH + 20 + "px";
+        d.innerHTML = `<div class="lid" style="left:${inset}px;width:${lidW}px;height:${lidH}px"><span class="cam"></span>
+          <div class="glass"><img src="${e.src}" style="object-position:${e.pos ?? "top center"}"></div></div><div class="base"></div>`;
+      } else if (e.type === "phone") {
+        // statusBar: capturas de página sin barra de estado; se la damos para que la isla no tape el logo.
+        const bar = e.statusBar ? '<div style="height:48px;background:#000"></div>' : "";
+        d.innerHTML = `<div class="glass">${e.island === false ? "" : '<div class="island"></div>'}${bar}<img src="${e.src}" style="height:${e.statusBar ? "calc(100% - 48px)" : "100%"}"></div>`;
+      } else if (e.type === "html") {
+        d.innerHTML = e.html;
+      } else {
+        d.innerHTML = `<img src="${e.src}" style="object-position:${e.pos ?? "top center"}">`;
+      }
+      stage.appendChild(d);
+      if (e.floor) {
+        const c = document.createElement("div");
+        c.className = "contact";
+        Object.assign(c.style, { left: e.x + e.w * 0.04 + "px", width: e.w * 0.92 + "px", top: e.floor - 22 + "px", zIndex: (e.z ?? 1) - 1 });
+        stage.appendChild(c);
+      }
+    }
+    stage.insertAdjacentHTML("beforeend", `<div class="floor"></div>
+      <svg class="grain" width="1600" height="1000"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+      <div class="vignette"></div>`);
+  }
+  if (window.COVER) render(window.COVER);
+</script>
+</body>
+</html>

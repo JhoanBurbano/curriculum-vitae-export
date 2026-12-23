@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-23 — Portadas de los casos y acabado premium
+
+Rama `feat/case-covers`.
+
+- **Portadas nuevas para los 13 casos con imagen** (`public/projects/<slug>/cover-<hash>.webp`, 1600×1000). Todas siguen las mismas reglas: el negro del sitio, una sola luz lima, pantallas reales en un MacBook y un teléfono apoyados sobre la misma línea de suelo, con sombra de contacto, y ningún texto de marketing. La marca se reconoce sin nombrarla.
+- Los casos sin capturas públicas (multi-agente, Cheaf, checkout BNPL) llevan un esquema del sistema en el mismo lenguaje visual. En Cheaf la app aparece como esqueleto, porque su interfaz es confidencial.
+- **Generador reproducible:** `node scripts/covers/render.mjs [slug…]` compone cada escena en `scripts/covers/template.html` con las pantallas de `scripts/covers/sources/`. Usa Chrome con `playwright-core` (dependencia de desarrollo).
+- **El nombre lleva el hash del contenido** y el script actualiza `cover.src` en los dos archivos de contenido. El optimizador de imágenes cachea por URL: con un nombre fijo seguía sirviendo la portada vieja.
+- **Cards:** la portada va a sangre arriba, sin marco de navegador, y se acerca un poco al pasar el cursor. Lo mismo en la cabecera del caso y en la home.
+- **Acabado del sitio** (todo se apaga con `prefers-reduced-motion`):
+  - la portada viaja de la card a la cabecera del caso al navegar (View Transitions de React, nombre `cover-<slug>`);
+  - fundido corto entre páginas;
+  - luz ambiental lima y violeta que deriva despacio detrás del contenido, bajo el grano;
+  - destello que cruza la portada y el botón "Hablemos" al pasar el cursor;
+  - las cards suben un poco, ganan sombra y una línea lima en el borde superior.
+- **Galería del caso:** la captura de escritorio original pasa a la galería (`screen.webp`) y se muestra ancha. Tatami Pass suma el scanner en verde.
+
 ## 2026-12-22 — Sitio bilingüe, demos interactivas y auditorías
 
 Rama `feat/growth-i18n-demos`. Auditorías y estado en [auditorias/README.md](auditorias/README.md).

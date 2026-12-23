@@ -114,7 +114,7 @@ export function SiteNav() {
             <Link
               href={localizePath(locale, "/request-service")}
               onClick={() => onNavigate("/request-service")}
-              className="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 md:inline-flex"
+              className="group shine hidden overflow-hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 md:inline-flex"
             >
               {t.nav.cta} <span aria-hidden>→</span>
             </Link>
