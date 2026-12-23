@@ -8,6 +8,7 @@ import type { ProjectWithKind } from "@/lib/projects";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { CaseImageFrame } from "@/components/case-image";
+import { formatPeriodEs } from "@/lib/format";
 
 const ease = EASE_OUT_EXPO;
 
@@ -103,7 +104,7 @@ export function ProjectDetailView({
                 {project.highlight}
               </span>
             )}
-            <span className="text-xs text-[var(--muted)]">{project.year}</span>
+            <span className="text-xs text-[var(--muted)]">{formatPeriodEs(project.year)}</span>
           </div>
 
           <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">

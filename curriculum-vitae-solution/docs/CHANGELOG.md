@@ -52,3 +52,15 @@ Rama `feat/portfolio-improvements`.
 - `real-state.jsburbano.dev` (Million) muestra "Something went wrong" en producción.
 - Producción no tiene `RESEND_API_KEY` ni `LEADS_WEBHOOK_URL`: los leads caen al mailto.
 - Versión en inglés (i18n) y rate limit global (Upstash) si llega spam real.
+
+## 2026-12-22 — Consistencia con LinkedIn y CV
+
+- El link de GitHub del sitio y del PDF apuntaba a `github.com/jsburbano` (otra cuenta); ahora a `github.com/JhoanBurbano`.
+- El CV en PDF se genera desde `/cv` y se sirve desde el sitio (`/jhoan-burbano-cv.pdf`), así no se desincroniza
+  del contenido. Las soft skills tienen versión en inglés (`softSkillsEn`) para el CV.
+- Páginas en español: "Present" → "Actualidad", "launch" traducido (`lib/format.ts`), separador de fechas unificado,
+  etapas de carrera en español.
+- Los títulos de los packs coinciden entre el formulario y las tarjetas de `/services`.
+- Million Real Estate: sin link a la demo, que está caída.
+- CTA final de la home con enlace a Calendly; `/cv` indica que el CV está en inglés.
+- El banner de cookies no se imprime.

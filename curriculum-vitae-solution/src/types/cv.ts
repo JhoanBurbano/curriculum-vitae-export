@@ -296,6 +296,8 @@ export interface CvCopy {
   professionalSummary: string;
   /** Soft skills (CV y secciones que lean este campo) */
   softSkills: string[];
+  /** Versión en inglés para /cv y el PDF. */
+  softSkillsEn?: string[];
   /**
    * Capacidades, no marcas (§20). Primero lo que sabes hacer; las herramientas
    * concretas viven en `tools`, debajo. "Agent orchestration" sobrevive a un

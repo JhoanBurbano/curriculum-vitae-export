@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ProjectWithKind } from "@/lib/projects";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { formatPeriodEs } from "@/lib/format";
 
 /**
  * Casos secundarios en lista compacta.
@@ -25,7 +26,7 @@ export function SecondaryProjectList({ projects }: { projects: ProjectWithKind[]
             >
               <span className="font-medium">{p.title}</span>
               {p.category && <span className="text-xs text-[var(--muted)]">{p.category}</span>}
-              <span className="ml-auto text-xs text-[var(--muted)]">{p.year}</span>
+              <span className="ml-auto text-xs text-[var(--muted)]">{formatPeriodEs(p.year)}</span>
               <span aria-hidden className="text-sm opacity-0 transition group-hover:opacity-100">
                 →
               </span>

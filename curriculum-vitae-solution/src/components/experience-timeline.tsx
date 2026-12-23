@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CvExperienceItem } from "@/types/cv";
+import { formatPeriodEs } from "@/lib/format";
 
 /**
  * Timeline de experiencia (§17).
@@ -15,7 +16,7 @@ export function ExperienceTimeline({ experience }: { experience: CvExperienceIte
       {experience.map((job, i) => (
         <li key={`${job.company}-${job.period}`} className="mb-12 last:mb-0">
           <span className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg)]" />
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-ink)]">{job.period}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-ink)]">{formatPeriodEs(job.period)}</p>
           <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold">{job.role}</h3>
           <p className="text-sm font-medium text-[var(--muted)]">{job.company}</p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{job.description}</p>
@@ -73,7 +74,7 @@ export function EarlierExperience({ experience }: { experience: CvExperienceItem
       {experience.map((job) => (
         <li key={`${job.company}-${job.period}`} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6">
           <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-[var(--muted)] sm:w-32">
-            {job.period}
+            {formatPeriodEs(job.period)}
           </span>
           <span className="flex-1">
             <span className="font-[family-name:var(--font-display)] text-base font-bold">{job.role}</span>

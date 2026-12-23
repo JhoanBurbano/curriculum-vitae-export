@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Chip } from "@/components/ui/chip";
 import { Badge } from "@/components/ui/badge";
 import { CaseImageFrame } from "@/components/case-image";
+import { formatPeriodEs } from "@/lib/format";
 
 type FilterId = "all" | "featured" | "web" | "mobile" | "saas";
 
@@ -83,7 +84,7 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
               Destacado
             </Badge>
           )}
-          <span className="ml-auto text-xs text-[var(--muted)]">{project.year}</span>
+          <span className="ml-auto text-xs text-[var(--muted)]">{formatPeriodEs(project.year)}</span>
         </div>
 
         <h3

@@ -28,7 +28,7 @@ export default function CvPage() {
   const payload = {
     header: c.header,
     professionalSummary: c.professionalSummary,
-    softSkills: c.softSkills,
+    softSkills: c.softSkillsEn ?? c.softSkills,
     coreSkills: c.coreSkills,
     tools: c.tools,
     experience: getCvExperienceForPrint(getEmployment(c)),
@@ -48,8 +48,8 @@ export default function CvPage() {
             {c.header.nameLine1} {c.header.nameLine2}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            {c.header.role ?? "AI Product Engineer"} — {c.header.subtitle} Puedes leerlo aquí
-            abajo, imprimirlo o descargar el PDF.
+            {c.header.role ?? "AI Product Engineer"} — {c.header.subtitle} El CV está en inglés,
+            para procesos de selección: puedes leerlo aquí abajo, imprimirlo o descargar el PDF.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
@@ -68,7 +68,7 @@ export default function CvPage() {
         </div>
       </div>
 
-      <div className="pb-28">
+      <div className="pb-28" lang="en">
         <CvPrintView data={payload} />
       </div>
 

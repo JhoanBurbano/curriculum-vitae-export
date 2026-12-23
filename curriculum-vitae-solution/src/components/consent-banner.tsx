@@ -13,7 +13,7 @@ export function ConsentBanner({ onChoose }: { onChoose: (v: Consent) => void }) 
       role="dialog"
       aria-live="polite"
       aria-label="Preferencias de analítica"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-form sm:inset-x-6 sm:bottom-6"
+      className="no-print fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-form sm:inset-x-6 sm:bottom-6"
     >
       <p className="text-sm leading-relaxed text-[var(--fg)]">
         Uso Microsoft Clarity para entender cómo se navega el sitio (clics, scroll, grabaciones anónimas). Solo se

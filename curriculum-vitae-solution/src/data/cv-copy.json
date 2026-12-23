@@ -67,6 +67,14 @@
     "Adaptabilidad y aprendizaje continuo",
     "Criterio y responsabilidad en IA aplicada a producción"
   ],
+  "softSkillsEn": [
+    "Clear communication with product and stakeholders",
+    "Systems thinking and prioritization under uncertainty",
+    "Technical mentoring and constructive code reviews",
+    "Remote, async-first teamwork",
+    "Adaptability and continuous learning",
+    "Judgment and accountability in production AI"
+  ],
   "coreSkills": [
     {
       "category": "AI Engineering",
@@ -212,7 +220,7 @@
     {
       "role": "Senior Mobile Engineer (Team Lead)",
       "company": "Cheaf",
-      "period": "2024 - Present",
+      "period": "2024 — Present",
       "description": "Lidero el desarrollo de las apps móviles que sostienen flujos transaccionales reales: checkout, entrega y validación. Aplico workflows asistidos por AI para acelerar desarrollo, refactor y entrega de features, y trabajo el onboarding y la confiabilidad de los flujos críticos como parte del producto, no como mantenimiento.",
       "kind": "employment",
       "weight": "flagship",
@@ -229,7 +237,7 @@
     {
       "role": "AI Product Engineer — Independent Products & AI R&D",
       "company": "Freelance",
-      "period": "2023 - Present",
+      "period": "2023 — Present",
       "description": "Práctica propia de AI Product Engineering: diseño y orquesto sistemas multi-agente con roles, reglas y flujos de ejecución definidos, y los aplico al ciclo real de desarrollo — especificación, generación de código, refactor, documentación y revisión. De aquí salen también mis productos propios, donde el discovery y la decisión de producto son míos.",
       "kind": "independent",
       "weight": "flagship",
@@ -247,7 +255,7 @@
     {
       "role": "Mobile Engineer (Team Lead)",
       "company": "Teamcore",
-      "period": "2024 - 2025",
+      "period": "2024 — 2025",
       "description": "Desarrollo de apps móviles para sistemas operativos data-driven en retail. Trabajo sobre flujos de ejecución en campo y features sensibles al rendimiento, con AI aplicada a generación de código, refactor y documentación. Foco en escalabilidad y confiabilidad en condiciones reales.",
       "kind": "employment",
       "weight": "flagship",
@@ -282,7 +290,7 @@
     {
       "role": "Frontend Engineer (Fintech)",
       "company": "Aplazo",
-      "period": "2022 - 2023",
+      "period": "2022 — 2023",
       "description": "Fui responsable de flujos de pago y riesgo en un entorno fintech BNPL. Implementé lógica de validación transaccional y refactoricé módulos críticos a medida que evolucionaban los requisitos de pago. Foco en confiabilidad y manejo de edge cases en productos financieros.",
       "kind": "employment",
       "weight": "flagship",
@@ -298,7 +306,7 @@
     {
       "role": "Software Developer",
       "company": "e-volution",
-      "period": "2021 - 2022",
+      "period": "2021 — 2022",
       "description": "Lideré tres proyectos fintech centrados en sistemas de pago y experiencia de usuario. Construí y mantuve sistemas transaccionales, integrando pasarelas de pago y mejorando la UX de flujos financieros.",
       "kind": "employment",
       "weight": "flagship",
@@ -313,7 +321,7 @@
     {
       "role": "Team Lead",
       "company": "SIA",
-      "period": "2022 - 2023",
+      "period": "2022 — 2023",
       "description": "Lideré el equipo de frontend: planeación de sprints, seguimiento y alineación de la ejecución técnica con los requisitos de negocio. Supervisé entrega de features y estrategias de refactor.",
       "kind": "employment",
       "weight": "earlier",
@@ -323,7 +331,7 @@
     {
       "role": "Teaching Assistant (Full Stack)",
       "company": "Henry",
-      "period": "2021 - 2022",
+      "period": "2021 — 2022",
       "description": "Acompañé a estudiantes de un bootcamp full-stack en conceptos, ejercicios y prácticas colaborativas como pair programming, ayudando a mejorar sus procesos de aprendizaje y su comprensión técnica.",
       "kind": "employment",
       "weight": "earlier",
@@ -333,7 +341,7 @@
     {
       "role": "Full Stack Engineer",
       "company": "Iuvity",
-      "period": "2020 - 2021",
+      "period": "2020 — 2021",
       "description": "Desarrollo de soluciones web y móviles con foco en arquitectura escalable y experiencia de usuario. Features full-stack e integraciones en distintos productos.",
       "kind": "employment",
       "weight": "earlier",
@@ -343,7 +351,7 @@
     {
       "role": "Fullstack Engineer (Freelance)",
       "company": "JSBurbano",
-      "period": "2016 - 2020",
+      "period": "2016 — 2020",
       "description": "Construí múltiples productos fintech y sistemas transaccionales en web y mobile. Implementé flujos de pago, lógica de validación de transacciones y dashboards data-driven, entregando de punta a punta desde la definición de producto hasta producción.",
       "kind": "employment",
       "weight": "earlier",
@@ -1091,11 +1099,10 @@
         "productApproach": "Separé concerns de catálogo, media y ownership. Prioricé flujos de descubrimiento y ficha sobre paneles internos ruidosos.",
         "aiLeverage": "Agentes para refactors, contratos API y documentación — review humano en persistencia y auth.",
         "outcomes": [
-          "App live en real-state.jsburbano.dev",
+          "App desplegada en producción (demo pública fuera de línea temporalmente)",
           "Repos cliente + API en GitHub",
           "Base para growth modular (ventas / learning)"
         ],
-        "webUrl": "https://real-state.jsburbano.dev",
         "repoUrl": "https://github.com/JhoanBurbano/real-state-client",
         "tier": 3
       },
@@ -1609,7 +1616,7 @@
     },
     {
       "id": "automation-pack",
-      "title": "Pack: Automatizaciones",
+      "title": "Pack: Automatizaciones & integraciones",
       "description": "Flujos entre herramientas, webhooks y operaciones repetibles.",
       "deliverables": [
         "n8n/Make/Node",
@@ -1625,7 +1632,7 @@
     },
     {
       "id": "cross-platform-design-pack",
-      "title": "Pack: App web + mobile cross-platform",
+      "title": "Pack: App web / mobile cross-platform",
       "description": "Producto digital unificado en web y app móvil.",
       "deliverables": [
         "React Native",
@@ -1657,7 +1664,7 @@
     },
     {
       "id": "landing-leads-pack",
-      "title": "Pack: Web + contacto / leads",
+      "title": "Pack: Web + presencia + contacto",
       "description": "Sitio o landing con captación y entrega de leads.",
       "deliverables": [
         "Next.js",
@@ -1699,17 +1706,17 @@
     },
     {
       "label": "GitHub",
-      "url": "https://github.com/jsburbano"
+      "url": "https://github.com/JhoanBurbano"
     }
   ],
   "cvPdf": {
-    "url": "https://32rtv1xoeq3me6nj.public.blob.vercel-storage.com/jhoan-burbano-cv.pdf"
+    "url": "/jhoan-burbano-cv.pdf"
   },
   "testimonials": [],
   "professionalSummaryEs": "AI Product Engineer con 8+ años construyendo software. Trabajo en la intersección de producto, ingeniería y AI: tomo un problema real, decido qué se construye y qué no, diseño la arquitectura, escribo el código y lo opero en producción. Mi base es fintech — pagos, checkout y flujos transaccionales —, lo que define cómo construyo también fuera de ella: asumiendo que los estados de fallo son parte del producto.",
   "careerProgression": [
     {
-      "title": "Engineering Foundations",
+      "title": "Fundamentos de ingeniería",
       "detail": "Full-stack, web y mobile. Aprender a entregar software que otros usan."
     },
     {
@@ -1717,11 +1724,11 @@
       "detail": "Pagos, checkout y riesgo. Construir donde un fallo silencioso cuesta dinero."
     },
     {
-      "title": "Senior Product Delivery",
+      "title": "Entrega senior de producto",
       "detail": "Web y mobile en producción, con usuarios y transacciones reales."
     },
     {
-      "title": "Technical Leadership",
+      "title": "Liderazgo técnico",
       "detail": "Equipos, arquitectura y delivery. Decidir con otros, no solo por otros."
     },
     {
@@ -1759,7 +1766,7 @@
         },
         {
           "label": "GitHub",
-          "href": "https://github.com/jsburbano",
+          "href": "https://github.com/JhoanBurbano",
           "external": true
         }
       ],

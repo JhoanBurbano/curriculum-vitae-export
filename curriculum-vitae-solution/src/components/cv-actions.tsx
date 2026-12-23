@@ -4,7 +4,7 @@ import { clarityEvent } from "@/lib/analytics/clarity";
 
 /** Añade `nocache` = timestamp para saltarse la caché del PDF. */
 function withNocache(base: string): string {
-  const u = new URL(base);
+  const u = new URL(base, window.location.href);
   u.searchParams.set("nocache", String(Date.now()));
   return u.toString();
 }

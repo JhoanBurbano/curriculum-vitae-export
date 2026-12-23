@@ -7,6 +7,7 @@
 import { ImageResponse } from "next/og";
 import { getCv } from "@/lib/cv";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
+import { formatPeriodEs } from "@/lib/format";
 
 /**
  * Tarjeta social por caso. Antes los casos compartían la tarjeta genérica del
@@ -24,7 +25,7 @@ export default async function ProjectOgImage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const p = getProjectBySlug(getCv(), slug);
   const metric = p?.impact?.[0];
-  const tags = [p?.category, p?.kind === "mobile" ? "Mobile" : "Web", p?.year].filter(Boolean) as string[];
+  const tags = [p?.category, p?.kind === "mobile" ? "Mobile" : "Web", formatPeriodEs(p?.year)].filter(Boolean) as string[];
 
   return new ImageResponse(
     (

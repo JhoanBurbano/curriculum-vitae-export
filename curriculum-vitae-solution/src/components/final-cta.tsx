@@ -11,7 +11,7 @@ import { clarityEvent } from "@/lib/analytics/clarity";
  * catálogo. Este nombra el tipo de problema que vale la pena traerme, que es lo
  * que cualifica al que escribe.
  */
-export function FinalCta({ cta }: { cta?: CvCopy["finalCta"] }) {
+export function FinalCta({ cta, bookingUrl }: { cta?: CvCopy["finalCta"]; bookingUrl?: string }) {
   if (!cta) return null;
 
   return (
@@ -37,6 +37,17 @@ export function FinalCta({ cta }: { cta?: CvCopy["finalCta"] }) {
             >
               {cta.secondary.label}
             </Link>
+            {bookingUrl && (
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => clarityEvent("final_cta_booking_clicked")}
+                className="inline-flex items-center px-2 py-3 text-sm font-semibold text-[var(--fg)] underline decoration-[var(--accent)] underline-offset-4 transition hover:text-[var(--accent-ink)]"
+              >
+                o agenda 30 min →
+              </a>
+            )}
           </div>
         </div>
       </div>

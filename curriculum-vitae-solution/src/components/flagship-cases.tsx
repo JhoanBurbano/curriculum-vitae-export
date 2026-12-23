@@ -2,6 +2,7 @@ import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import type { ProjectWithKind } from "@/lib/projects";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { CaseImageFrame } from "@/components/case-image";
+import { formatPeriodEs } from "@/lib/format";
 
 /**
  * Casos flagship en la home (§8, §24).
@@ -42,7 +43,7 @@ export function FlagshipCases({ projects }: { projects: ProjectWithKind[] }) {
                     {p.highlight}
                   </span>
                 )}
-                <span className="text-xs text-[var(--muted)]">{p.year}</span>
+                <span className="text-xs text-[var(--muted)]">{formatPeriodEs(p.year)}</span>
               </div>
 
               <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-tight transition group-hover:text-[var(--accent-ink)] sm:text-3xl">

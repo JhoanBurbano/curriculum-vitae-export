@@ -188,7 +188,7 @@ export default function HomePage() {
 
       <Testimonials items={c.testimonials} />
 
-      <FinalCta cta={c.finalCta} />
+      <FinalCta cta={c.finalCta} bookingUrl={c.header.bookingUrl} />
     </PageMotion>
   );
 }
