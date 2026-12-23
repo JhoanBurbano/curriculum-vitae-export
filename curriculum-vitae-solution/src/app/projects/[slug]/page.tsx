@@ -4,6 +4,7 @@ import { ProjectDetailView } from "@/components/project-detail-view";
 import { PageMotion } from "@/providers/page-motion";
 import { getCv } from "@/lib/cv";
 import { getAllProjects, getProjectBySlug, getRelatedProjects } from "@/lib/projects";
+import { JsonLdBreadcrumb, JsonLdCase } from "@/components/json-ld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,6 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: p.title,
     description: p.description,
+    alternates: { canonical: `/projects/${p.slug}` },
+    openGraph: {
+      type: "article",
+      title: p.title,
+      description: p.description,
+      url: `/projects/${p.slug}`,
+    },
   };
 }
 
@@ -32,6 +40,20 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   return (
     <PageMotion>
+      <JsonLdCase
+        title={p.title}
+        description={p.description}
+        slug={p.slug}
+        stack={p.stack}
+        year={p.year}
+      />
+      <JsonLdBreadcrumb
+        items={[
+          { name: "Inicio", path: "/" },
+          { name: "Trabajo", path: "/projects" },
+          { name: p.title, path: `/projects/${p.slug}` },
+        ]}
+      />
       <ProjectDetailView project={p} related={related} />
     </PageMotion>
   );

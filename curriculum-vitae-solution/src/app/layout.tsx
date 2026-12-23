@@ -3,10 +3,11 @@ import { Geist, Geist_Mono, Syne } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { ClarityProvider } from "@/providers/clarity-provider";
+import { MotionProvider } from "@/providers/motion-provider";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLdPerson } from "@/components/json-ld";
-import { getCv } from "@/lib/cv";
+import { getCv, getSiteUrl } from "@/lib/cv";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +27,7 @@ const syne = Syne({
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = getCv();
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? c.seo.siteUrl;
+  const base = getSiteUrl();
   return {
     metadataBase: new URL(base),
     title: {
@@ -66,13 +67,20 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
+        {/* Sin JS, las entradas animadas de Framer Motion se quedarían en su
+            estado inicial (opacity 0). Esto las deja visibles. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <JsonLdPerson />
         <ThemeProvider>
-          <ClarityProvider>
-            <SiteNav />
-            <main className="flex flex-1 flex-col">{children}</main>
-            <SiteFooter />
-          </ClarityProvider>
+          <MotionProvider>
+            <ClarityProvider>
+              <SiteNav />
+              <main className="flex flex-1 flex-col">{children}</main>
+              <SiteFooter />
+            </ClarityProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

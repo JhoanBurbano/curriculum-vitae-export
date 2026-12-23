@@ -1,36 +1,64 @@
 {
   "seo": {
-    "title": "Jhoan Burbano — AI Product Engineer & Mobile",
-    "description": "AI Product Engineer con 8+ años en producto real: mobile, frontend, backend, fintech y orquestación multi-agente. Portafolio, servicios y CV exportable.",
+    "title": "Jhoan Burbano — AI Product Engineer",
+    "description": "AI Product Engineer. Llevo productos de AI, fintech y mobile del problema a producción: discovery, arquitectura, código, AI workflows y deployment. 8+ años construyendo sistemas donde el dinero es real.",
     "siteUrl": "https://www.jsburbano.dev",
     "locale": "es_CO",
     "keywords": [
       "AI Product Engineer",
-      "React Native",
-      "Next.js",
-      "Fintech",
-      "Prompt Engineering",
-      "Colombia"
+      "AI Product Engineer Colombia",
+      "AI Product Engineer LATAM",
+      "Product Engineer Colombia",
+      "Agentic Systems Engineer",
+      "Multi-Agent Systems Engineer",
+      "React Native Fintech Engineer",
+      "Fintech Product Engineer",
+      "Payment Integration Engineer",
+      "AI Product Development LATAM",
+      "Founding Engineer LATAM"
     ]
   },
   "heroAside": {
     "variant": "rotate",
-    "rotateLines": ["AI + mobile", "Fintech & pagos", "Multi-agent"],
+    "rotateLines": [
+      "Agentic Systems",
+      "Fintech & pagos",
+      "Mobile en producción"
+    ],
     "rotateIntervalMs": 3000
   },
   "header": {
-    "subtitle": "AI Product Engineer | Prompt Engineer | Multi-Agent Systems | Fintech",
+    "subtitle": "Convierto problemas de producto en sistemas en producción: discovery, UX, arquitectura, código, AI workflows y deployment.",
     "nameLine1": "JHOAN",
     "nameLine2": "BURBANO",
-    "image": "/photo.png",
+    "image": "/photo.jpg",
     "contactLine": "Colombia | www.jsburbano.dev | joans.burbano@gmail.com | linkedin.com/in/jsburbano",
     "contactLinks": [
-      { "label": "www.jsburbano.dev", "url": "https://www.jsburbano.dev" },
-      { "label": "joans.burbano@gmail.com", "url": "mailto:joans.burbano@gmail.com" },
-      { "label": "linkedin.com/in/jsburbano", "url": "https://linkedin.com/in/jsburbano" }
-    ]
+      {
+        "label": "www.jsburbano.dev",
+        "url": "https://www.jsburbano.dev"
+      },
+      {
+        "label": "joans.burbano@gmail.com",
+        "url": "mailto:joans.burbano@gmail.com"
+      },
+      {
+        "label": "linkedin.com/in/jsburbano",
+        "url": "https://linkedin.com/in/jsburbano"
+      }
+    ],
+    "promise": "Construyo producto de AI, fintech y mobile que llega a producción.",
+    "bookingUrl": "https://calendly.com/jsburbano/30min",
+    "role": "AI Product Engineer",
+    "specialties": [
+      "Agentic Systems",
+      "Fintech",
+      "Mobile",
+      "Full-stack"
+    ],
+    "proofLine": "8+ años entregando producto · Agentic Systems · Mobile · Fintech · Pagos"
   },
-  "professionalSummary": "AI Product Engineer with 8+ years of experience building real-world products across mobile, frontend, and backend systems. Specialized in prompt engineering, multi-agent orchestration, and AI-powered product execution. Strong fintech background integrating payment systems and handling transactional flows in production. Focused on turning AI capabilities into scalable, reliable, and production-ready systems.",
+  "professionalSummary": "Jhoan Burbano is an AI Product Engineer with 8+ years of software engineering experience, specializing in production AI systems, fintech, payments and mobile products. He combines product thinking, technical architecture and hands-on execution to take products from problem discovery to production.",
   "softSkills": [
     "Comunicación clara con producto y stakeholders",
     "Pensamiento sistémico y priorización bajo incertidumbre",
@@ -39,36 +67,96 @@
     "Adaptabilidad y aprendizaje continuo",
     "Criterio y responsabilidad en IA aplicada a producción"
   ],
+  "softSkillsEn": [
+    "Clear communication with product and stakeholders",
+    "Systems thinking and prioritization under uncertainty",
+    "Technical mentoring and constructive code reviews",
+    "Remote, async-first teamwork",
+    "Adaptability and continuous learning",
+    "Judgment and accountability in production AI"
+  ],
   "coreSkills": [
     {
-      "category": "AI & Prompt Engineering",
+      "category": "AI Engineering",
       "items": [
-        "Prompt Engineering",
-        "Multi-Agent Systems",
-        "Context Engineering",
-        "LLM Workflows",
-        "AI-assisted Development",
-        "Code Generation",
-        "Refactoring Automation",
-        "AI Product Workflows"
+        "Agent orchestration",
+        "Context engineering",
+        "Structured outputs",
+        "Tool calling",
+        "RAG",
+        "Evaluation",
+        "Guardrails",
+        "Human-in-the-loop",
+        "Observability",
+        "AI-assisted SDLC",
+        "Prompt engineering"
       ]
     },
     {
-      "category": "AI Stack",
+      "category": "Product Engineering",
       "items": [
-        "OpenAI",
-        "Claude",
-        "Gemini",
-        "Cursor",
-        "Windsurf",
-        "Framer AI",
-        "Figma Make",
-        "Midjourney",
-        "Firefly"
+        "Product discovery",
+        "Domain modeling",
+        "MVP design",
+        "UX collaboration",
+        "Architecture",
+        "Experimentation",
+        "Analytics",
+        "Delivery"
+      ]
+    },
+    {
+      "category": "Mobile",
+      "items": [
+        "React Native",
+        "Production architecture",
+        "State management",
+        "Payments",
+        "Deep links",
+        "Release pipelines",
+        "iOS / Android"
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        "Node.js",
+        "NestJS",
+        "Express",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "MongoDB",
+        "APIs",
+        "Auth"
       ]
     },
     {
       "category": "Fintech",
+      "items": [
+        "Payments",
+        "Checkout",
+        "Transaction safety",
+        "Risk",
+        "Retry / idempotency",
+        "Payment gateway integrations"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "category": "AI stack",
+      "items": [
+        "OpenAI",
+        "Claude",
+        "Claude Code",
+        "Gemini",
+        "Cursor",
+        "Windsurf"
+      ]
+    },
+    {
+      "category": "Payment gateways",
       "items": [
         "Stripe",
         "MercadoPago",
@@ -76,185 +164,331 @@
         "PayU",
         "Kushki",
         "Payválida",
-        "Conekta",
-        "Checkout Flows",
-        "Transaction Validation",
-        "Payment Systems"
+        "Conekta"
       ]
     },
     {
-      "category": "Engineering",
+      "category": "Frontend & mobile",
       "items": [
         "React",
         "React Native",
         "Next.js",
-        "Node.js",
-        "TypeScript",
-        "Firebase",
-        "CI/CD",
-        "Clean Architecture"
+        "Expo",
+        "TypeScript"
       ]
-    }
-  ],
-  "tools": [
-    {
-      "category": "AI Agents & Dev",
-      "items": ["Cursor", "Claude Code", "ChatGPT", "Gemini"]
     },
     {
-      "category": "GenAI Creative",
-      "items": ["Midjourney", "Firefly"]
-    },
-    {
-      "category": "Payment Gateways",
-      "items": ["Stripe", "MercadoPago", "Kushki", "Conekta"]
+      "category": "Backend & data",
+      "items": [
+        "Node.js",
+        "NestJS",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "MongoDB",
+        "Firebase"
+      ]
     },
     {
       "category": "Testing",
-      "items": ["Jest", "React Testing Library", "Cypress", "Playwright"]
+      "items": [
+        "Jest",
+        "React Testing Library",
+        "Cypress",
+        "Playwright"
+      ]
     },
     {
-      "category": "CI/CD",
-      "items": ["GitHub Actions", "Bitbucket Pipelines", "CircleCI"]
+      "category": "CI/CD & infra",
+      "items": [
+        "GitHub Actions",
+        "Bitbucket Pipelines",
+        "CircleCI",
+        "Vercel"
+      ]
+    },
+    {
+      "category": "GenAI creative",
+      "items": [
+        "Midjourney",
+        "Firefly",
+        "Figma Make"
+      ]
     }
   ],
-"experience": [
-
-  {
-
-    "role": "AI Product Engineer (Self-Directed)",
-
-    "company": "Freelance",
-
-    "period": "2023 - Present",
-
-    "description": "Designed and orchestrated multi-agent AI systems with defined roles, rules, and execution flows. Applied advanced prompt and context engineering to build AI workflows for code generation, refactoring, documentation, and product development. Focused on turning AI capabilities into real, production-ready systems using tools like OpenAI, Claude, Gemini, Cursor, and Windsurf."
-
-  },
-
-  {
-
-    "role": "Senior Mobile Engineer (Team Lead)",
-
-    "company": "Cheaf",
-
-    "period": "2024 - Present",
-
-    "description": "Led development of mobile applications handling real transactional flows (checkout, delivery, validation). Applied AI-assisted workflows to accelerate development, refactoring, and feature delivery. Improved onboarding performance and reduced friction in critical flows. Increased reliability through better error handling and system design."
-
-  },
-
-  {
-
-    "role": "Mobile Engineer (Team Lead)",
-
-    "company": "Teamcore",
-
-    "period": "2024 - 2025",
-
-    "description": "Developed mobile applications for data-driven operational systems in retail environments. Worked with execution workflows and performance-critical features. Leveraged AI tools for code generation, refactoring, and documentation. Focused on scalability, performance, and reliability in real-world conditions."
-
-  },
-
-  {
-
-    "role": "Product Engineer",
-
-    "company": "LingoQuesto",
-
-    "period": "2025 (MVP launch)",
-
-    "description": "Led product vision, design, and development of digital solutions focused on real user impact. Combined UX thinking with high-level technical execution to build scalable products aligned with market needs."
-
-  },
-
-  {
-
-    "role": "Senior Software Developer (Tech Lead)",
-
-    "company": "Somos Inmobiliarios",
-
-    "period": "2025 (Platform launch)",
-
-    "description": "Led development of a scalable real estate platform combining product thinking, automation, and system design. Built features for sales, learning, and growth. Applied AI-assisted workflows to accelerate delivery, refactor systems, and generate documentation."
-
-  },
-
-  {
-
-    "role": "Frontend Engineer (Fintech)",
-
-    "company": "Aplazo",
-
-    "period": "2022 - 2023",
-
-    "description": "Owned and maintained payment and risk flows in a BNPL fintech environment. Implemented transaction validation logic and financial systems. Refactored critical modules aligned with evolving payment requirements. Focused on reliability and edge-case handling in financial products."
-
-  },
-
-  {
-
-    "role": "Team Lead",
-
-    "company": "SIA",
-
-    "period": "2022 - 2023",
-
-    "description": "Led frontend development team, planning sprints, tracking progress, and aligning technical execution with business requirements. Oversaw feature delivery and refactoring strategies to ensure product success."
-
-  },
-
-  {
-
-    "role": "Software Developer",
-
-    "company": "e-volution",
-
-    "period": "2021 - 2022",
-
-    "description": "Led three fintech projects focused on payment systems and user experience. Built and maintained transactional systems, integrating payment gateways and improving UX in financial flows."
-
-  },
-
-  {
-
-    "role": "Teaching Assistant (Full Stack)",
-
-    "company": "Henry",
-
-    "period": "2021 - 2022",
-
-    "description": "Supported students in a full-stack bootcamp, guiding them through core concepts, exercises, and collaborative development practices like pair programming. Helped improve learning processes and technical understanding."
-
-  },
-
-  {
-
-    "role": "Full Stack Engineer",
-
-    "company": "Iuvity",
-
-    "period": "2020 - 2021",
-
-    "description": "Developed web and mobile solutions with focus on scalable architecture and user experience. Worked on fullstack features and integrations across different products."
-
-  },
-
-  {
-
-    "role": "Fullstack Engineer (Freelance)",
-
-    "company": "JSBurbano",
-
-    "period": "2016 - 2020",
-
-    "description": "Built multiple fintech-oriented products and transactional systems across web and mobile platforms. Implemented payment flows, transaction validation logic, and data-driven dashboards. Delivered end-to-end solutions from product definition to production."
-
-  }
-
-],
+  "experience": [
+    {
+      "role": "Senior Mobile Engineer (Team Lead)",
+      "company": "Cheaf",
+      "period": "2024 — Present",
+      "description": "Lidero el desarrollo de las apps móviles que sostienen flujos transaccionales reales: checkout, entrega y validación. Aplico workflows asistidos por AI para acelerar desarrollo, refactor y entrega de features, y trabajo el onboarding y la confiabilidad de los flujos críticos como parte del producto, no como mantenimiento.",
+      "kind": "employment",
+      "weight": "flagship",
+      "highlights": [
+        "Flujos transaccionales reales de punta a punta: checkout, entrega y validación post-pago.",
+        "Reducción de fricción en onboarding midiendo tiempo por paso, no por intuición.",
+        "Confiabilidad en estados de fallo: reintentos, doble tap y órdenes duplicadas.",
+        "Liderazgo técnico: límites por feature, revisiones orientadas a riesgo y debugging en producción."
+      ],
+      "caseStudySlug": "cheaf-marketplace-mobile",
+      "aiLeverage": "AI-assisted delivery en refactor, documentación y generación de features; revisión humana en pagos y persistencia.",
+      "descriptionEn": "Led development of mobile applications handling real transactional flows (checkout, delivery, validation). Applied AI-assisted workflows to accelerate development, refactoring, and feature delivery. Improved onboarding performance and reduced friction in critical flows. Increased reliability through better error handling and system design."
+    },
+    {
+      "role": "AI Product Engineer — Independent Products & AI R&D",
+      "company": "Freelance",
+      "period": "2023 — Present",
+      "description": "Práctica propia de AI Product Engineering: diseño y orquesto sistemas multi-agente con roles, reglas y flujos de ejecución definidos, y los aplico al ciclo real de desarrollo — especificación, generación de código, refactor, documentación y revisión. De aquí salen también mis productos propios, donde el discovery y la decisión de producto son míos.",
+      "kind": "independent",
+      "weight": "flagship",
+      "highlights": [
+        "Sistema multi-agente de desarrollo de producto con orquestador, agentes por rol y human gate antes de producción.",
+        "Context engineering y structured outputs para que la salida de un agente sea consumible por el siguiente, no solo legible.",
+        "Academy Manager, Fintru y Boolgool: productos propios donde el problema lo elegí yo.",
+        "Marca y landing para academias como línea repetible: Caucana, Academy Manager y TEAM BLACK."
+      ],
+      "caseStudySlug": "multi-agent-product-system",
+      "aiLeverage": "Es el objeto de trabajo, no una ayuda: agentes, tools, contexto, evaluación y gates humanos.",
+      "descriptionEn": "Independent AI Product Engineering practice: I design and orchestrate multi-agent systems with defined roles, rules and execution flows, applied to the real product development cycle — specification, code generation, refactoring, documentation and review. My own products originate here, where the discovery and the product decisions are mine.",
+      "roleEn": "AI Product Engineer — Independent Products & AI R&D"
+    },
+    {
+      "role": "Mobile Engineer (Team Lead)",
+      "company": "Teamcore",
+      "period": "2024 — 2025",
+      "description": "Desarrollo de apps móviles para sistemas operativos data-driven en retail. Trabajo sobre flujos de ejecución en campo y features sensibles al rendimiento, con AI aplicada a generación de código, refactor y documentación. Foco en escalabilidad y confiabilidad en condiciones reales.",
+      "kind": "employment",
+      "weight": "flagship",
+      "highlights": [
+        "Apps de campo para retail: rendimiento con datos incompletos y conectividad irregular.",
+        "De hoja de cálculo a producto: estados finitos y guardado progresivo.",
+        "AI-assisted delivery en refactors, con revisión humana en persistencia y permisos."
+      ],
+      "caseStudySlug": "operaciones-data-driven",
+      "aiLeverage": "Generación de código, refactor y documentación asistidos; decisiones de arquitectura, humanas.",
+      "descriptionEn": "Developed mobile applications for data-driven operational systems in retail environments. Worked with execution workflows and performance-critical features. Leveraged AI tools for code generation, refactoring, and documentation. Focused on scalability, performance, and reliability in real-world conditions."
+    },
+    {
+      "role": "Senior Software Developer (Tech Lead)",
+      "company": "Somos Inmobiliarios",
+      "period": "2025 (Platform launch)",
+      "description": "Lideré el desarrollo de una plataforma inmobiliaria escalable combinando pensamiento de producto, automatización y diseño de sistemas. Construí features de ventas, aprendizaje y crecimiento, con workflows asistidos por AI para acelerar entrega, refactor y documentación.",
+      "kind": "employment",
+      "weight": "standard",
+      "descriptionEn": "Led development of a scalable real estate platform combining product thinking, automation, and system design. Built features for sales, learning, and growth. Applied AI-assisted workflows to accelerate delivery, refactor systems, and generate documentation."
+    },
+    {
+      "role": "Product Engineer",
+      "company": "LingoQuesto",
+      "period": "2025 (MVP launch)",
+      "description": "Lideré visión de producto, diseño y desarrollo de una solución educativa enfocada en impacto real de aprendizaje. Combiné criterio de UX con ejecución técnica para construir un MVP alineado con una necesidad de mercado.",
+      "kind": "employment",
+      "weight": "standard",
+      "caseStudySlug": "lingoquesto-case",
+      "descriptionEn": "Led product vision, design, and development of digital solutions focused on real user impact. Combined UX thinking with high-level technical execution to build scalable products aligned with market needs."
+    },
+    {
+      "role": "Frontend Engineer (Fintech)",
+      "company": "Aplazo",
+      "period": "2022 — 2023",
+      "description": "Fui responsable de flujos de pago y riesgo en un entorno fintech BNPL. Implementé lógica de validación transaccional y refactoricé módulos críticos a medida que evolucionaban los requisitos de pago. Foco en confiabilidad y manejo de edge cases en productos financieros.",
+      "kind": "employment",
+      "weight": "flagship",
+      "highlights": [
+        "Propiedad de flujos de pago y riesgo en un BNPL en producción.",
+        "Lógica de validación transaccional y refactor de módulos críticos.",
+        "Manejo de edge cases financieros: el camino feliz es la parte fácil."
+      ],
+      "caseStudySlug": "checkout-riesgo-aplazo",
+      "aiLeverage": "N/A durante este período. La AI llegó después, sobre esta base.",
+      "descriptionEn": "Owned and maintained payment and risk flows in a BNPL fintech environment. Implemented transaction validation logic and financial systems. Refactored critical modules aligned with evolving payment requirements. Focused on reliability and edge-case handling in financial products."
+    },
+    {
+      "role": "Software Developer",
+      "company": "e-volution",
+      "period": "2021 — 2022",
+      "description": "Lideré tres proyectos fintech centrados en sistemas de pago y experiencia de usuario. Construí y mantuve sistemas transaccionales, integrando pasarelas de pago y mejorando la UX de flujos financieros.",
+      "kind": "employment",
+      "weight": "flagship",
+      "highlights": [
+        "Liderazgo de tres proyectos fintech centrados en sistemas de pago.",
+        "Integración de pasarelas y construcción de sistemas transaccionales.",
+        "Mejora de UX en flujos financieros, donde un error de copy cuesta una transacción."
+      ],
+      "aiLeverage": "N/A durante este período. La AI llegó después, sobre esta base.",
+      "descriptionEn": "Led three fintech projects focused on payment systems and user experience. Built and maintained transactional systems, integrating payment gateways and improving UX in financial flows."
+    },
+    {
+      "role": "Team Lead",
+      "company": "SIA",
+      "period": "2022 — 2023",
+      "description": "Lideré el equipo de frontend: planeación de sprints, seguimiento y alineación de la ejecución técnica con los requisitos de negocio. Supervisé entrega de features y estrategias de refactor.",
+      "kind": "employment",
+      "weight": "earlier",
+      "aiLeverage": "N/A durante este período. La AI llegó después, sobre esta base.",
+      "descriptionEn": "Led frontend development team, planning sprints, tracking progress, and aligning technical execution with business requirements. Oversaw feature delivery and refactoring strategies to ensure product success."
+    },
+    {
+      "role": "Teaching Assistant (Full Stack)",
+      "company": "Henry",
+      "period": "2021 — 2022",
+      "description": "Acompañé a estudiantes de un bootcamp full-stack en conceptos, ejercicios y prácticas colaborativas como pair programming, ayudando a mejorar sus procesos de aprendizaje y su comprensión técnica.",
+      "kind": "employment",
+      "weight": "earlier",
+      "aiLeverage": "N/A durante este período. La AI llegó después, sobre esta base.",
+      "descriptionEn": "Supported students in a full-stack bootcamp, guiding them through core concepts, exercises, and collaborative development practices like pair programming. Helped improve learning processes and technical understanding."
+    },
+    {
+      "role": "Full Stack Engineer",
+      "company": "Iuvity",
+      "period": "2020 — 2021",
+      "description": "Desarrollo de soluciones web y móviles con foco en arquitectura escalable y experiencia de usuario. Features full-stack e integraciones en distintos productos.",
+      "kind": "employment",
+      "weight": "earlier",
+      "aiLeverage": "N/A durante este período. La AI llegó después, sobre esta base.",
+      "descriptionEn": "Developed web and mobile solutions with focus on scalable architecture and user experience. Worked on fullstack features and integrations across different products."
+    },
+    {
+      "role": "Fullstack Engineer (Freelance)",
+      "company": "JSBurbano",
+      "period": "2016 — 2020",
+      "description": "Construí múltiples productos fintech y sistemas transaccionales en web y mobile. Implementé flujos de pago, lógica de validación de transacciones y dashboards data-driven, entregando de punta a punta desde la definición de producto hasta producción.",
+      "kind": "employment",
+      "weight": "earlier",
+      "aiLeverage": "N/A durante este período. La AI llegó después, sobre esta base.",
+      "descriptionEn": "Built multiple fintech-oriented products and transactional systems across web and mobile platforms. Implemented payment flows, transaction validation logic, and data-driven dashboards. Delivered end-to-end solutions from product definition to production."
+    }
+  ],
   "projects": {
     "web": [
+      {
+        "slug": "multi-agent-product-system",
+        "title": "Sistema multi-agente de desarrollo de producto",
+        "description": "Un orquestador y agentes por rol —producto, diseño, ingeniería, QA— con gate humano antes de producción. El sistema con el que construyo, aplicado a mi propio trabajo.",
+        "overview": "Construyo sistemas multi-agente para flujos de producto e ingeniería. Este es el que uso a diario: un orquestador recibe una intención de producto, la rutea a agentes con roles definidos, y nada llega a producción sin aprobación humana explícita.",
+        "detailParagraphs": [
+          "La mayoría de las demos de agentes funcionan porque el camino feliz es el único que se prueba. Lo que cambia al llevarlos a trabajo real no es el modelo: es todo lo que rodea a la llamada — cómo se pasa el contexto entre pasos, qué pasa cuando una herramienta falla, quién decide que algo está terminado.",
+          "Por eso el sistema no está diseñado alrededor de prompts sino de contratos: cada agente recibe una entrada tipada y devuelve una salida estructurada que el siguiente puede consumir sin interpretación. Un agente que devuelve prosa obliga al siguiente a adivinar, y ahí es donde los errores se acumulan en silencio.",
+          "La decisión de producto más importante fue dónde poner al humano. No en cada paso —eso convierte el sistema en un formulario caro—, sino en la frontera donde el coste de un error deja de ser reversible: antes de tocar producción."
+        ],
+        "context": "Práctica propia de I+D, no un encargo de cliente. Nace de una molestia concreta: usar asistentes de código uno a uno funciona para tareas sueltas, pero no sostiene un ciclo completo de producto — especificar, diseñar, construir, verificar.",
+        "problem": "Un asistente de código resuelve el paso que le pides. No decide qué se construye, no mantiene coherencia entre la especificación y lo implementado, y no sabe cuándo detenerse. El resultado es velocidad local sin avance real: mucho código generado, poca convergencia hacia un producto.",
+        "users": [
+          "Yo mismo, como ingeniero que ejecuta el ciclo completo de sus propios productos.",
+          "El sistema aplicado a Academy Manager, Fintru y a este propio sitio."
+        ],
+        "constraints": [
+          "Presupuesto real de tokens: cada paso cuesta, así que el routing tiene que evitar trabajo innecesario, no maximizar agentes.",
+          "Sin equipo que revise: el sistema debe fallar de forma visible, no degradar en silencio.",
+          "Los productos tocan dinero (Fintru) y datos de menores (Academy Manager): hay límites que ningún agente cruza sin aprobación."
+        ],
+        "role": "AI Product Engineer · diseño, implementación y operación",
+        "productApproach": "El sistema se diseñó por fronteras de responsabilidad, no por capacidades del modelo. Cada agente existe porque hay una decisión distinta que tomar, no porque se pueda dividir el trabajo. Si dos agentes toman la misma decisión, sobra uno.",
+        "productDecisions": [
+          "Un orquestador, no una cadena fija: el routing depende de la intención, y una petición pequeña no paga el coste de recorrer todos los roles.",
+          "Salidas estructuradas obligatorias entre agentes. La prosa se permite solo en la frontera con el humano.",
+          "Un único gate humano, antes de producción. Aprobar cada paso mata el leverage; no aprobar ninguno mata la confianza.",
+          "Los reintentos son acotados y explícitos. Un agente que reintenta indefinidamente convierte un fallo barato en una factura cara.",
+          "Sin memoria persistente entre ejecuciones no relacionadas: el contexto se construye por tarea. La memoria global suena potente y en la práctica contamina."
+        ],
+        "architecture": "El orquestador es el único componente con estado de la ejecución: conoce la intención, decide el routing, arma el contexto de cada agente y consolida las salidas. Los agentes son sin estado — reciben su contexto completo en cada llamada, lo que los hace reintentables y testeables por separado. Las tools (lectura de repositorio, escritura de ficheros, ejecución de tests, consultas) se declaran por rol: un agente de producto no tiene permiso de escritura.",
+        "architectureDiagram": {
+          "title": "Orquestación",
+          "caption": "Los tres agentes del nivel medio se invocan según la intención, no siempre los tres. El gate humano no es opcional ni configurable.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Usuario",
+                  "note": "intención de producto"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Orchestrator",
+                  "note": "routing · contexto · consolidación"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Product Agent",
+                  "note": "qué se construye y qué no"
+                },
+                {
+                  "label": "Design Agent",
+                  "note": "UX y estructura"
+                },
+                {
+                  "label": "Engineer Agent",
+                  "note": "implementación"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "QA Agent",
+                  "note": "verificación contra la especificación"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Human Gate",
+                  "note": "aprobación explícita"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Producción"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Es el objeto del caso, no una ayuda lateral: orquestación, routing por intención, context engineering, tool calling con permisos por rol, structured outputs, reintentos acotados, human-in-the-loop y trazas por ejecución para poder reconstruir por qué el sistema decidió lo que decidió.",
+        "challenges": [
+          "Context engineering: pasar el estado suficiente sin arrastrar toda la historia. El contexto que sobra no es neutro — degrada la salida y multiplica el coste.",
+          "Fallos de herramienta frente a fallos de razonamiento: se parecen en el log y se arreglan de forma opuesta. Separarlos exigió tipar los errores en la frontera de cada tool.",
+          "Evaluación más allá de «funcionó»: verificar que lo implementado corresponde a lo especificado, no solo que compila.",
+          "Observabilidad: sin trazas por paso, un sistema multi-agente es una caja negra que a veces acierta.",
+          "Coste y latencia: cada agente añadido tiene que justificar su precio en calidad de salida, no en elegancia de arquitectura."
+        ],
+        "outcomes": [
+          "Ciclo completo especificación → implementación → verificación operado por el sistema, con aprobación humana antes de producción.",
+          "Academy Manager, Fintru y este sitio construidos con él.",
+          "Trazas por ejecución que permiten reconstruir el razonamiento de una decisión.",
+          "Permisos por rol: los agentes sin responsabilidad de escritura no pueden escribir."
+        ],
+        "lessons": [
+          "El cuello de botella de un sistema agentic no es el modelo: es el diseño del contexto y de las fronteras.",
+          "Human-in-the-loop es una decisión de producto —dónde pones el gate—, no un patrón de AI que se activa.",
+          "Un agente que no puede fallar de forma visible no está listo para trabajo real.",
+          "Más agentes no es más capacidad. Cada uno debe existir por una decisión distinta."
+        ],
+        "stack": [
+          "TypeScript",
+          "Structured outputs",
+          "Tool calling",
+          "Claude",
+          "OpenAI",
+          "Evaluación",
+          "Observabilidad"
+        ],
+        "year": "2023 — Present",
+        "highlight": "Agentic",
+        "category": "AI",
+        "featured": true,
+        "spotlight": true,
+        "tier": 1
+      },
       {
         "slug": "academy-manager",
         "title": "Academy Manager",
@@ -264,22 +498,117 @@
           "El producto incluye web de academia, admin de plataforma (planes, precios por disciplina) y documentación Docusaurus para onboarding de operadores — no solo código, handover de negocio.",
           "Como AI Product Engineer, prioricé flujos cobrables y estados de estudiante/pago antes que features cosméticas: lo que genera mora o fricción de cobro se modeló como reglas, no como excepciones en UI."
         ],
-        "stack": ["Next.js", "Express", "Prisma", "Multi-tenant", "Docusaurus"],
+        "stack": [
+          "Next.js",
+          "Express",
+          "Prisma",
+          "PostgreSQL",
+          "Multi-tenant",
+          "Docusaurus"
+        ],
         "year": "2026",
         "highlight": "SaaS ready",
         "category": "SaaS",
         "featured": true,
         "role": "AI Product Engineer · Founder build",
-        "problem": "Academias crecen en alumnos y torneos, pero operan con cobros manuales, mora invisible y roles difusos. El riesgo no es “falta de app”: es pérdida de cashflow y caos operativo.",
+        "problem": "Las academias crecen en alumnos y torneos pero operan con hojas de cálculo y WhatsApp como sistema de verdad. El riesgo no es «les falta una app»: es pérdida de cashflow por mora que nadie ve y caos operativo cuando el dueño no está.",
         "productApproach": "Diseñé el dominio alrededor de academia → estudiante → plan/pago → mora/beca. Separé admin de plataforma (multi-tenant) de la web operativa diaria. Documenté reglas de negocio para que el producto sea operable sin mí.",
-        "aiLeverage": "Usé orquestación AI para acelerar API ↔ web, seeds, docs de reglas y validación cruzada sin diluir ownership humano en cobros y permisos.",
+        "aiLeverage": "Orquestación AI para acelerar el puente API ↔ web, seeds, documentación de reglas y validación cruzada. El ownership humano se mantiene íntegro en cobros y permisos: es donde un error no es un bug, es dinero o privacidad de un menor.",
         "outcomes": [
           "Monorepo con API + web + admin + docs",
           "Reglas de mora, becas y precios por disciplina modeladas",
           "Landing en academy-manager.jsburbano.dev + cliente real en platform.caucanadetaekwondo.com"
         ],
         "webUrl": "https://academy-manager.jsburbano.dev",
-        "repoUrl": "https://github.com/JhoanBurbano/my-academy"
+        "repoUrl": "https://github.com/JhoanBurbano/my-academy",
+        "spotlight": true,
+        "overview": "SaaS multi-tenant para academias deportivas: estudiantes, planes, pagos, mora y becas. Nació de operar una academia real, no de un análisis de mercado.",
+        "context": "Surge de Caucana. Al entregar el sitio de una academia real aparecieron los problemas que ningún sitio resuelve: cobros manuales, mora invisible y roles difusos. Lo que empezó como un encargo de cliente reveló un patrón repetible.",
+        "users": [
+          "Dueño de academia — cobra, decide precios y otorga becas.",
+          "Administrador — inscribe, registra pagos y persigue mora.",
+          "Instructor — consulta su grupo y asistencia.",
+          "Familia / estudiante — ve su plan y su estado de pago."
+        ],
+        "constraints": [
+          "Multi-tenant desde el primer día: ninguna academia puede ver datos de otra, ni por error de query.",
+          "Datos de menores: permisos y visibilidad no son una feature opcional.",
+          "El producto tiene que ser operable sin mí — de ahí la documentación como entregable."
+        ],
+        "productDecisions": [
+          "Modelar mora y becas como reglas del dominio, no como excepciones en la UI. Lo que vive en la UI se olvida al siguiente rediseño.",
+          "Priorizar los flujos cobrables antes que cualquier feature cosmética: el producto existe para que la academia cobre.",
+          "Separar el admin de plataforma (planes, precios por disciplina) de la operación diaria de la academia.",
+          "Documentación de reglas de negocio como parte del entregable, no como anexo."
+        ],
+        "architecture": "Monorepo con API, web de academia, admin de plataforma y documentación. Multi-tenancy por academia aplicada en el acceso a datos, de modo que el aislamiento no dependa de que cada consulta recuerde filtrar: toda operación queda ligada a una academia por construcción.",
+        "domainDiagram": {
+          "title": "Modelo de dominio",
+          "caption": "Toda operación queda ligada a una academia: el aislamiento es estructural.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Academia",
+                  "note": "tenant"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Estudiantes"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Planes"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Pagos"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Becas · Mora · Estado",
+                  "note": "reglas explícitas"
+                }
+              ]
+            }
+          ]
+        },
+        "challenges": [
+          "Aislamiento multi-tenant que no dependa de la disciplina de quien escribe la query.",
+          "Reglas de mora y beca que interactúan: un becado con mora parcial no es un caso raro, es el martes.",
+          "Precios por disciplina sin duplicar el modelo de planes."
+        ],
+        "lessons": [
+          "Un servicio bien hecho es discovery pagado: Caucana me dio el problema que Academy Manager resuelve.",
+          "Lo que se modela como regla sobrevive; lo que se resuelve en la UI se pierde en el siguiente rediseño."
+        ],
+        "tier": 1,
+        "cover": {
+          "src": "/projects/academy-manager/cover.webp",
+          "alt": "Landing de Mi Academia: “El sistema operativo de tu academia”, con métricas de uso",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/academy-manager/mobile.webp",
+            "alt": "Landing de Mi Academia: “El sistema operativo de tu academia”, con métricas de uso — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "fintru",
@@ -290,22 +619,221 @@
           "La landing empuja early access, creencia de producto y pricing de founding members — diseño de go-to-market, no solo UI.",
           "El mensaje evita tip lists: control diario, runway en meses y alertas antes de desviarse."
         ],
-        "stack": ["Next.js", "TypeScript", "Product marketing", "Waitlist"],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Product marketing",
+          "Waitlist"
+        ],
         "year": "2026",
         "highlight": "Fintech product",
         "category": "Fintech",
         "featured": true,
         "role": "AI Product Engineer · Product owner",
-        "problem": "Bancos y apps de pago empujan gasto; el usuario pierde control diario. Spreadsheets y tips genéricos no se ejecutan bajo fatiga.",
+        "problem": "Existe un gap entre saber y hacer. La gente conoce los consejos de ahorro pero no tiene un sistema diario que traduzca su situación financiera en una decisión concreta. Las hojas de cálculo y las listas de tips no se ejecutan bajo fatiga.",
         "productApproach": "Reduje el producto a dos números accionables (gasto seguro del día y meses de libertad). Validé narrativa y funnel de waitlist antes de overbuild de banking integrations.",
-        "aiLeverage": "AI para copy de conversión, estructuras de landing y velocidad de iteración UI sin perder voz de marca ni claims financieros responsables.",
+        "aiLeverage": "AI para iteración de copy de conversión y estructura de landing, con revisión humana estricta en cualquier afirmación financiera.",
         "outcomes": [
           "Dominio live fintru.co con funnel de waitlist",
           "Narrativa clara diferenciada de “otra app de presupuesto”",
           "Base lista para pricing founder y launch May 2026"
         ],
         "webUrl": "https://www.fintru.co",
-        "repoUrl": "https://github.com/JhoanBurbano/fintru"
+        "repoUrl": "https://github.com/JhoanBurbano/fintru",
+        "spotlight": true,
+        "overview": "Producto fintech reducido a dos números accionables: cuánto puedo gastar hoy sin romper el plan, y cuántos meses de libertad tengo. La historia del caso es qué se eliminó.",
+        "context": "Producto propio en fase de waitlist. La complejidad financiera estaba disponible desde el principio: más de veinte métricas posibles, todas defendibles.",
+        "users": [
+          "Personas con ingresos y gastos variables que quieren control diario, no un informe mensual."
+        ],
+        "constraints": [
+          "Claims financieros responsables: no se promete rentabilidad ni se da consejo de inversión.",
+          "Validar la narrativa antes de construir integraciones bancarias, que son caras y lentas de revertir."
+        ],
+        "productDecisions": [
+          "De 20+ métricas posibles a dos números. Todo lo demás se eliminó, no se escondió en un menú.",
+          "Validar el mensaje con un funnel de waitlist antes de integrar con bancos.",
+          "Evitar el formato de lista de consejos: el producto da una cifra diaria, no educación financiera."
+        ],
+        "domainDiagram": {
+          "title": "Decisión de producto",
+          "caption": "Product Engineering también es decidir qué no se construye.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Complejidad financiera",
+                  "note": "20+ métricas posibles"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Decisión de producto",
+                  "note": "qué NO construir"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Gasto seguro hoy"
+                },
+                {
+                  "label": "Meses de libertad"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "MVP de waitlist",
+                  "note": "validar antes de integrar"
+                }
+              ]
+            }
+          ]
+        },
+        "challenges": [
+          "Reducir sin infantilizar: dos números tienen que ser suficientes para decidir, no un resumen que obligue a buscar el detalle.",
+          "Diferenciar el mensaje de «otra app de presupuesto» sin prometer lo que el producto no hace."
+        ],
+        "lessons": [
+          "Product Engineering también es decidir qué NO construir — y defenderlo cuando las 20 métricas eran todas razonables.",
+          "Validar la narrativa cuesta semanas; construir integraciones bancarias equivocadas cuesta meses."
+        ],
+        "tier": 1,
+        "cover": {
+          "src": "/projects/fintru/cover.webp",
+          "alt": "Landing de Fintru con el mensaje principal y la lista de espera",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/fintru/mobile.webp",
+            "alt": "Landing de Fintru con el mensaje principal y la lista de espera — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "boolgool",
+        "title": "Boolgool — infraestructura de torneos ITF",
+        "description": "Software vertical para torneos de Taekwon-Do ITF: competencia, tatamis, combates, jueces y resultados. Un dominio que practico, no que estudié.",
+        "overview": "Un torneo ITF es un problema de programación y de arbitraje simultáneos: decenas de combates repartidos en varios tatamis, con jueces que rotan y resultados que tienen que llegar a entrenadores y atletas sin ambigüedad.",
+        "detailParagraphs": [
+          "La mayor parte del software de torneos asume un modelo genérico de bracket y deja fuera lo que hace difícil un torneo real: que los tatamis corren en paralelo a ritmos distintos, que un juez no puede arbitrar a su propio alumno, y que un resultado mal comunicado genera una reclamación en el sitio.",
+          "La ventaja de construir aquí no es técnica: es que conozco el dominio desde dentro. Sé qué pregunta hace un director de torneo a las nueve de la mañana y qué necesita ver un entrenador entre dos combates de su atleta."
+        ],
+        "context": "Producto propio, nacido del mismo hilo que Caucana y Academy Manager: operar y competir en Taekwon-Do ITF y encontrarse con los mismos problemas operativos resueltos con papel y grupos de WhatsApp.",
+        "problem": "Un torneo se coordina hoy con planillas impresas y mensajería. El coste no es la incomodidad: es que nadie tiene el estado real del evento en un momento dado — ni el director, ni los jueces, ni los entrenadores, ni las familias.",
+        "users": [
+          "Director de torneo — programa, supervisa y resuelve conflictos.",
+          "Director de jueces — asigna arbitraje y controla incompatibilidades.",
+          "Jueces — puntúan combates en su tatami.",
+          "Entrenadores — siguen a sus atletas y reciben resultados.",
+          "Atletas — consultan su llave, su tatami y su horario.",
+          "Público — sigue el evento sin interferir en la operación."
+        ],
+        "constraints": [
+          "Conectividad de polideportivo: la app no puede asumir red estable.",
+          "Seis roles con permisos distintos sobre el mismo evento.",
+          "Reglamento ITF: las reglas de puntuación no son negociables ni configurables a gusto.",
+          "El tiempo real importa de verdad — un resultado que llega tarde ya no sirve."
+        ],
+        "role": "Product Engineer · producto propio",
+        "productApproach": "Modelé el torneo como una jerarquía explícita en lugar de como un bracket genérico, porque las decisiones operativas ocurren en los niveles intermedios: es en el tatami y en la asignación de jueces donde un torneo se atasca, no en la llave.",
+        "productDecisions": [
+          "El tatami es una entidad de primera clase, no un atributo del combate: es la unidad que se programa y la que se atasca.",
+          "Los roles se modelan por permiso sobre el evento, no por pantalla. Un juez y un entrenador ven el mismo combate con derechos distintos.",
+          "La puntuación sigue el reglamento ITF: no se hace configurable lo que el reglamento ya define."
+        ],
+        "domainDiagram": {
+          "title": "Modelo de dominio",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Competencia"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Tatamis",
+                  "note": "corren en paralelo"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Combates"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Jueces",
+                  "note": "asignación e incompatibilidades"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Puntuación",
+                  "note": "reglamento ITF"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Resultados"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Entrenador / Atleta",
+                  "note": "feedback"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "AI-assisted delivery en modelado del dominio, generación de estructura y documentación. Las reglas de arbitraje y puntuación se validan a mano contra el reglamento: es exactamente el tipo de regla que no se delega.",
+        "challenges": [
+          "Programación con paralelismo real: varios tatamis avanzando a ritmos distintos sobre un mismo calendario.",
+          "Incompatibilidades de arbitraje — un juez no puede puntuar a su propio alumno — como regla del sistema, no como convención social.",
+          "Estado compartido y en vivo entre seis roles con permisos distintos."
+        ],
+        "outcomes": [
+          "Modelo de dominio completo de un torneo ITF: competencia, tatamis, combates, jueces, puntuación y resultados.",
+          "Seis roles con permisos diferenciados sobre el mismo evento.",
+          "Software vertical en un dominio donde no necesito que nadie me traduzca los requisitos."
+        ],
+        "lessons": [
+          "En software vertical, el conocimiento del dominio vale más que la elección de stack.",
+          "Modelar la entidad que se atasca —el tatami— antes que la que se ve —la llave— cambia todo el producto."
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Modelado de dominio",
+          "Tiempo real"
+        ],
+        "year": "2025 — Present",
+        "highlight": "Vertical",
+        "category": "Product",
+        "tier": 2
       },
       {
         "slug": "caucana-taekwondo",
@@ -316,7 +844,12 @@
           "Estructura por trayectoria, planes de entrenamiento, logros y CTA claros — UX orientada a padres y adultos que deciden pagar mensualidad.",
           "Entrega freelance end-to-end: contenido, UI y deploy con dominio propio."
         ],
-        "stack": ["Vite", "TypeScript", "SEO local", "Conversion"],
+        "stack": [
+          "Vite",
+          "TypeScript",
+          "SEO local",
+          "Conversion"
+        ],
         "year": "2025 — 2026",
         "highlight": "Client delivery",
         "category": "Client",
@@ -331,7 +864,216 @@
           "Base para crecer a operaciones (pagos/alumnos) vía Academy Manager en platform.caucanadetaekwondo.com"
         ],
         "webUrl": "https://www.caucanadetaekwondo.com",
-        "repoUrl": "https://github.com/JhoanBurbano/caucana-taekwondo-website"
+        "repoUrl": "https://github.com/JhoanBurbano/caucana-taekwondo-website",
+        "overview": "Sitio para una academia real con trayectoria competitiva. Es también el origen documentado de Academy Manager: el encargo que reveló el patrón.",
+        "domainDiagram": {
+          "title": "De servicio a producto",
+          "caption": "Servicio → discovery → patrón repetible → producto.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Cliente real"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Caucana Taekwon-Do",
+                  "note": "sitio y captación"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Problemas operativos descubiertos",
+                  "note": "cobros, mora, roles"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Patrón repetible identificado"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Academy Manager",
+                  "note": "producto"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "SaaS potencial"
+                }
+              ]
+            }
+          ]
+        },
+        "lessons": [
+          "Un encargo de cliente bien escuchado es discovery pagado: el sitio resolvió la presencia, pero el problema real estaba en la operación.",
+          "De aquí salieron dos cosas distintas: un producto (Academy Manager) y una línea de servicio repetible (marca y landing para academias), que ya va por su tercer cliente con TEAM BLACK."
+        ],
+        "tier": 2,
+        "spotlight": true,
+        "cover": {
+          "src": "/projects/caucana-taekwondo/cover.webp",
+          "alt": "Home de la Academia Caucana de Taekwon-Do con estudiantes, logros y reserva de clase",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/caucana-taekwondo/mobile.webp",
+            "alt": "Home de la Academia Caucana de Taekwon-Do con estudiantes, logros y reserva de clase — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      {
+        "slug": "team-black",
+        "title": "TEAM BLACK — marca y landing de club de boxeo",
+        "description": "Identidad y sitio de captación para un club de boxeo que abría desde cero en Popayán: sin alumnos, sin reputación local y sin nada que enseñar todavía.",
+        "overview": "Marca y landing completos para TEAM BLACK · The Boxing Club. El encargo no era «una página»: era construir la credibilidad que un club recién fundado aún no tiene, y convertir esa credibilidad en clases de prueba agendadas.",
+        "detailParagraphs": [
+          "Una academia que abre no puede vender resultados porque todavía no tiene alumnos que los demuestren. Lo único que puede vender es criterio: cómo entrena, a cuánta gente atiende por sesión y quién corrige. Toda la marca se construyó sobre eso.",
+          "La voz es deliberadamente incómoda —«aquí no se viene a hacer bulto», «el boxeo no se mira, se entrena»— porque el cliente al que le sirve este club se autoselecciona con ese tono, y el que se va con esa frase tampoco se habría quedado.",
+          "Es el tercer encargo de la misma vertical, después de Caucana y de Academy Manager. A estas alturas no empiezo de cero: el esqueleto de decisiones —qué pregunta un padre antes de pagar, dónde se cae la conversión, qué tiene que estar por encima del pliegue— ya está resuelto y lo que cambia es el dominio y la marca."
+        ],
+        "context": "Club fundado en 2026 en Popayán, Cauca. Sin presencia digital previa, compitiendo por atención local contra gimnasios establecidos y contra cuentas de Instagram sin embudo.",
+        "problem": "Un club nuevo no tiene prueba social, así que la landing genérica de gimnasio no le sirve: esa plantilla asume una reputación que aquí no existe. Y el canal real de conversión en Popayán no es un formulario, es WhatsApp — un sitio que termine en «envíanos un correo» pierde al interesado en el mismo momento en que decide.",
+        "users": [
+          "Adulto que llega de cero y teme ser el nuevo del salón.",
+          "Boxeador con experiencia que busca sparring y preparación para torneo amateur.",
+          "Quien busca acondicionamiento y no contacto (Boxing Fit).",
+          "Padres que evalúan disciplina y seguridad para un hijo de 7 a 15 años."
+        ],
+        "constraints": [
+          "Cero prueba social: no hay testimonios, resultados ni alumnos que mostrar todavía.",
+          "El presupuesto y el calendario son los de un club que abre, no los de una cadena.",
+          "La conversión ocurre en WhatsApp, no en un CRM.",
+          "Competencia local por búsquedas de «boxeo Popayán» contra negocios ya asentados."
+        ],
+        "role": "Product engineer · marca y producto — Freelance",
+        "productApproach": "Si no hay resultados que mostrar, la credibilidad tiene que salir de la especificidad. Por eso cada dato del sitio es verificable y concreto: doce alumnos máximo por grupo, rondas de tres minutos con sesenta segundos de descanso, seguimiento cada cuatro semanas, seis días abiertos. Una promesa medible convence más que un adjetivo.",
+        "productDecisions": [
+          "La primera clase gratis es la oferta central de la página, no una nota al pie: quita la única fricción real cuando no hay reputación que respalde el pago.",
+          "Cinco programas como puertas de entrada distintas —iniciación, competencia, boxing fit, kids, 1 a 1— porque el miedo del principiante y la ambición del competidor no se resuelven con el mismo mensaje.",
+          "WhatsApp como CTA en toda la página en lugar de un formulario: es el canal donde la decisión se cierra de verdad en este mercado.",
+          "Precios visibles y «sin matrícula, sin letra pequeña». Ocultar el precio filtra al interesado que ya venía convencido.",
+          "Los coaches se presentan por rol y criterio, no por palmarés: el club es nuevo y el palmarés aún no es el argumento."
+        ],
+        "architecture": "Sitio estático de una sola página con navegación por anclas y reveals al hacer scroll, desplegado en Vercel. Los horarios se organizan en tres franjas conmutables —mañana, tarde y sábado— en vez de una tabla semanal completa, porque en móvil una parrilla de seis columnas obliga a hacer zoom justo en el dato que más se consulta. Datos estructurados de SportsActivityLocation con dirección, teléfonos y horario de apertura para búsqueda local.",
+        "domainDiagram": {
+          "title": "Embudo de la página",
+          "caption": "Sin prueba social, la credibilidad la carga la especificidad del dato.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Búsqueda local",
+                  "note": "«boxeo Popayán»"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Promesa concreta",
+                  "note": "técnica · grupos de 12 · rondas"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Cinco programas",
+                  "note": "una puerta por tipo de alumno"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Horarios y precios",
+                  "note": "sin letra pequeña"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Primera clase gratis",
+                  "note": "la única fricción que importa"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "WhatsApp",
+                  "note": "donde se cierra de verdad"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "AI-assisted en exploración de dirección de arte, variantes de copy y estructura de secciones. La voz de marca y los datos operativos del club —horarios, topes de grupo, precios— se validaron a mano con el cliente: son justo lo que no se delega.",
+        "challenges": [
+          "Construir autoridad sin prueba social: la especificidad sustituye al testimonio.",
+          "Cinco programas con mensajes distintos sin que la página se convierta en un catálogo ilegible.",
+          "Horarios densos en móvil, que es desde donde se consultan.",
+          "SEO local real —dirección, teléfonos, horarios, radio de la ciudad— frente a competidores ya posicionados."
+        ],
+        "outcomes": [
+          "Marca completa: nombre, lockup, sistema tipográfico de display y paleta negro/oro.",
+          "Landing en producción con club, cinco programas, horarios, equipo, planes, instalaciones, FAQ y contacto.",
+          "Catorce puntos de salida a WhatsApp repartidos por el recorrido, no solo al final.",
+          "SportsActivityLocation con dirección, dos teléfonos y horarios para búsqueda local en Popayán.",
+          "Tercer encargo de la vertical de academias, después de Caucana y Academy Manager."
+        ],
+        "lessons": [
+          "Cuando no hay resultados que enseñar, el dato concreto es la prueba social: «doce por grupo» convence y «atención personalizada» no.",
+          "El canal de conversión es parte del diseño. Un formulario elegante donde el mercado usa WhatsApp es una decisión de producto equivocada, no una preferencia estética.",
+          "Repetir vertical compone: el tercer cliente del mismo dominio se entrega más rápido y con mejores decisiones que el primero."
+        ],
+        "stack": [
+          "Diseño de marca",
+          "Landing",
+          "SEO local",
+          "JSON-LD",
+          "WhatsApp funnel",
+          "Vercel"
+        ],
+        "webUrl": "https://team-black-mocha.vercel.app",
+        "year": "2026",
+        "highlight": "Marca + landing",
+        "category": "Client",
+        "featured": true,
+        "spotlight": true,
+        "tier": 2,
+        "cover": {
+          "src": "/projects/team-black/cover.webp",
+          "alt": "Landing de TEAM BLACK: “El boxeo no se mira, se entrena”",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/team-black/mobile.webp",
+            "alt": "Landing de TEAM BLACK: “El boxeo no se mira, se entrena” — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "million-real-estate",
@@ -342,7 +1084,12 @@
           "Backend con Clean/Hexagonal (.NET o APIs asociadas) y cliente TypeScript de alto volumen de lógica de UI.",
           "Conecta con la experiencia de growth inmobiliario: módulos de ventas y aprendizaje pueden crecer sobre la misma base."
         ],
-        "stack": ["Next.js", "TypeScript", "API", "Real estate"],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "API",
+          "Real estate"
+        ],
         "year": "2025",
         "highlight": "Product + platform",
         "category": "Product",
@@ -352,12 +1099,12 @@
         "productApproach": "Separé concerns de catálogo, media y ownership. Prioricé flujos de descubrimiento y ficha sobre paneles internos ruidosos.",
         "aiLeverage": "Agentes para refactors, contratos API y documentación — review humano en persistencia y auth.",
         "outcomes": [
-          "App live en real-state.jsburbano.dev",
+          "App desplegada en producción (demo pública fuera de línea temporalmente)",
           "Repos cliente + API en GitHub",
           "Base para growth modular (ventas / learning)"
         ],
-        "webUrl": "https://real-state.jsburbano.dev",
-        "repoUrl": "https://github.com/JhoanBurbano/real-state-client"
+        "repoUrl": "https://github.com/JhoanBurbano/real-state-client",
+        "tier": 3
       },
       {
         "slug": "sportiva",
@@ -368,7 +1115,11 @@
           "Narrativa B2C con prueba social y pasos claros: perfil → explorar → unirse → registrar resultados.",
           "Caso de product marketing alineado a app mobile en roadmap."
         ],
-        "stack": ["Next.js", "TypeScript", "Product landing"],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Product landing"
+        ],
         "year": "2025",
         "highlight": "Product marketing",
         "category": "Product",
@@ -381,8 +1132,23 @@
           "Story de producto lista para growth loops",
           "Repo público de referencia"
         ],
-        "webUrl": "https://sportiva-git-main-jhoanburbanos-projects.vercel.app",
-        "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing"
+        "webUrl": "https://sportiva-landing.vercel.app",
+        "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
+        "tier": 3,
+        "cover": {
+          "src": "/projects/sportiva/cover.webp",
+          "alt": "Landing de Sportiva con el mockup de la app",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/sportiva/mobile.webp",
+            "alt": "Landing de Sportiva con el mockup de la app — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "movelo",
@@ -393,7 +1159,11 @@
           "Landing de captación dual (negocio / inversión) con métricas y demo CTA.",
           "Enfoque product engineer: mensaje de unit economics local antes de over-engineering de routing."
         ],
-        "stack": ["Next.js", "TypeScript", "Marketplace narrative"],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Marketplace narrative"
+        ],
         "year": "2025",
         "highlight": "Logistics product",
         "category": "Product",
@@ -407,7 +1177,22 @@
           "Repo listo para iterar pricing/features"
         ],
         "webUrl": "https://movelo-landing.vercel.app",
-        "repoUrl": "https://github.com/JhoanBurbano/movelo-landing"
+        "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
+        "tier": 3,
+        "cover": {
+          "src": "/projects/movelo/cover.webp",
+          "alt": "Landing de Movelo: entregas más rápidas para comercios",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/movelo/mobile.webp",
+            "alt": "Landing de Movelo: entregas más rápidas para comercios — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "lingoquesto-case",
@@ -418,7 +1203,12 @@
           "El case documenta decisiones de alcance: qué se construye primero para validar aprendizaje, no solo features.",
           "Puente entre experiencia “MVP launch” del CV y evidencia navegable."
         ],
-        "stack": ["Vue", "TypeScript", "EdTech", "Case study"],
+        "stack": [
+          "Vue",
+          "TypeScript",
+          "EdTech",
+          "Case study"
+        ],
         "year": "2025",
         "highlight": "MVP launch",
         "category": "Case",
@@ -432,7 +1222,22 @@
           "Stack Vue/TS de producto real"
         ],
         "webUrl": "https://lingoquesto-case.vercel.app",
-        "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case"
+        "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
+        "tier": 3,
+        "cover": {
+          "src": "/projects/lingoquesto-case/cover.webp",
+          "alt": "Pantalla de acceso de LingoQuesto",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/lingoquesto-case/mobile.webp",
+            "alt": "Pantalla de acceso de LingoQuesto — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "checkout-riesgo-aplazo",
@@ -443,21 +1248,32 @@
           "Refactors por vertical slices, regresión focalizada y alineación con riesgo/ops.",
           "Production-first: trazabilidad de decisiones y UX que reduce abandono sin ocultar costos."
         ],
-        "stack": ["React", "Fintech", "Testing", "Refactors"],
+        "stack": [
+          "React",
+          "Fintech",
+          "Testing",
+          "Refactors"
+        ],
         "year": "2022 — 2023",
         "highlight": "Fintech",
         "category": "Fintech",
         "role": "Frontend Engineer · Fintech",
         "problem": "Flujos de pago y riesgo frágiles destruyen confianza y revenue en BNPL.",
         "productApproach": "Traté cada cambio como riesgo de negocio: estados intermedios claros, validación y reconciliación con proveedores.",
-        "aiLeverage": "N/A en el periodo; el estándar fue engineering discipline y testing en producción.",
+        "aiLeverage": "N/A durante este período. El estándar fue disciplina de ingeniería y testing en producción — la base sobre la que después se apoya todo lo demás.",
         "outcomes": [
           "Módulos críticos mantenidos en producción",
           "Menos fricción en edge cases financieros",
           "Colaboración directa con riesgo y operaciones"
         ],
         "webUrl": "https://aplazo.mx",
-        "appUrl": "https://apps.apple.com/mx/app/aplazo/id1556818302"
+        "appUrl": "https://apps.apple.com/mx/app/aplazo/id1556818302",
+        "spotlight": true,
+        "overview": "Flujos de pago y riesgo en un BNPL en producción. Aquí aprendí que en un producto financiero el estado de fallo es el producto.",
+        "lessons": [
+          "Lo que fintech enseña y se transfiere a cualquier producto con AI: los caminos de fallo se diseñan, no se parchean."
+        ],
+        "tier": 2
       },
       {
         "slug": "portfolio-cv-next",
@@ -468,7 +1284,12 @@
           "CV en pantalla + PDF oficial; analytics de eventos clave con Microsoft Clarity.",
           "Microinteracciones y tema claro/oscuro sin sacrificar performance."
         ],
-        "stack": ["Next.js", "Framer Motion", "Tailwind", "Clarity"],
+        "stack": [
+          "Next.js",
+          "Framer Motion",
+          "Tailwind",
+          "Clarity"
+        ],
         "year": "2026",
         "highlight": "Este sitio",
         "category": "Brand",
@@ -482,35 +1303,128 @@
           "Casos con profundidad product + tech"
         ],
         "webUrl": "https://www.jsburbano.dev",
-        "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export"
+        "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
+        "tier": 2,
+        "cover": {
+          "src": "/projects/portfolio-cv-next/cover.webp",
+          "alt": "Home de jsburbano.dev en tema oscuro",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/portfolio-cv-next/mobile.webp",
+            "alt": "Home de jsburbano.dev en tema oscuro — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       }
     ],
     "mobile": [
       {
-        "slug": "app-transaccional-delivery",
-        "title": "App transaccional (food / delivery)",
-        "description": "Mobile con checkout, entrega y validación reales; onboarding medible y errores tolerantes.",
+        "slug": "cheaf-marketplace-mobile",
+        "title": "Cheaf — marketplace mobile en producción",
+        "description": "Escalar una app de marketplace con dinero real: checkout, entrega, validación y los estados de fallo que deciden si el usuario vuelve.",
         "detailParagraphs": [
           "Pedidos reales exigen estados de red, reintentos y feedback inmediato. Reduje fricción midiendo tiempos por paso.",
           "Validación post-pago y seguimiento sin duplicar órdenes ante doble tap.",
           "Liderazgo: boundaries por feature y reviews orientadas a riesgo."
         ],
-        "stack": ["React Native", "Pagos", "Observabilidad"],
+        "stack": [
+          "React Native",
+          "TypeScript",
+          "Pagos",
+          "Idempotencia",
+          "Observabilidad"
+        ],
         "year": "2024 — Present",
         "highlight": "Team Lead",
         "category": "Mobile",
         "featured": true,
-        "role": "Senior Mobile Engineer · Team Lead",
-        "problem": "Fricción en onboarding y fallos en flujos de pago/entrega destruyen retención en food apps.",
+        "role": "Senior Mobile Engineer · Team Lead — Cheaf",
+        "problem": "En un marketplace con pago y entrega, la fricción de onboarding y los fallos en el camino crítico no se pagan en quejas: se pagan en retención. Un doble tap que duplica una orden o un pago que queda en un estado ambiguo destruyen la confianza más rápido de lo que cualquier feature la construye.",
         "productApproach": "Optimicé el camino crítico (descubrir → pedir → pagar → recibir) midiendo drop-offs y endureciendo edge cases.",
-        "aiLeverage": "AI-assisted refactor y docs de flujos críticos con gate humano en pagos.",
+        "aiLeverage": "AI-assisted refactor y documentación de flujos críticos, con gate humano obligatorio en todo lo que toca pagos o persistencia.",
         "outcomes": [
           "Mejor performance de onboarding",
           "Mayor confiabilidad en flujos transaccionales",
           "Patrones de equipo reutilizables"
         ],
         "webUrl": "https://www.cheaf.com",
-        "appUrl": "https://apps.apple.com/co/app/cheaf-salva-comida-y-ahorra/id1527621516"
+        "appUrl": "https://apps.apple.com/co/app/cheaf-salva-comida-y-ahorra/id1527621516",
+        "spotlight": true,
+        "overview": "App de marketplace de rescate de comida con transacciones reales. Lidero el equipo mobile: arquitectura, features críticos y la parte del producto que solo se ve cuando algo sale mal.",
+        "context": "Producto en producción con usuarios y comercios reales. El detalle interno es confidencial; lo que sigue son las capacidades y decisiones, no datos de negocio.",
+        "users": [
+          "Usuarios que compran y recogen pedidos con ventana horaria.",
+          "Comercios que publican y validan entregas."
+        ],
+        "constraints": [
+          "Dinero real: no hay estado intermedio aceptable que el usuario no pueda entender.",
+          "Red móvil variable en el momento exacto del pago.",
+          "Equipo mobile con entregas continuas sobre una base en producción."
+        ],
+        "productDecisions": [
+          "Medir el onboarding paso a paso antes de rediseñarlo: la fricción rara vez está donde se supone.",
+          "Tratar los estados de fallo como parte del producto y no como excepciones de ingeniería.",
+          "Límites explícitos por feature para que el equipo pueda entregar en paralelo sin pisarse."
+        ],
+        "architecture": "Arquitectura mobile por features con fronteras explícitas, estado local acotado al flujo y una capa de transacción que asume reintentos: toda acción con consecuencia económica es idempotente desde el cliente, porque la red no garantiza que una petición se haya enviado una sola vez.",
+        "domainDiagram": {
+          "title": "Camino crítico",
+          "caption": "Cada transición tiene un estado de fallo explícito y recuperable.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Descubrir"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Pedir"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Pagar",
+                  "note": "idempotencia · reintentos"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Validar",
+                  "note": "post-pago"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Recibir"
+                }
+              ]
+            }
+          ]
+        },
+        "challenges": [
+          "Doble tap y reintentos de red sobre acciones con consecuencia económica: idempotencia desde el cliente.",
+          "Validación post-pago sin duplicar órdenes ni dejar al usuario sin confirmación.",
+          "Debugging en producción sobre dispositivos y condiciones de red que no se reproducen en local.",
+          "Rendimiento de onboarding medido por paso, no por sensación."
+        ],
+        "lessons": [
+          "En mobile transaccional, el trabajo real está en los estados que el usuario no debería ver nunca.",
+          "Liderar es sostener límites: sin fronteras por feature, la velocidad del equipo se convierte en conflictos de merge."
+        ],
+        "tier": 1
       },
       {
         "slug": "operaciones-data-driven",
@@ -521,7 +1435,11 @@
           "De spreadsheet a producto: estados finitos y guardado progresivo.",
           "AI-assisted delivery en refactors; review humana en persistencia/permisos."
         ],
-        "stack": ["React Native", "TypeScript", "Offline-first patterns"],
+        "stack": [
+          "React Native",
+          "TypeScript",
+          "Offline-first patterns"
+        ],
         "year": "2024 — 2025",
         "highlight": "Team Lead",
         "category": "Mobile",
@@ -533,28 +1451,13 @@
           "Flujos operativos más confiables",
           "Mejor rendimiento en listas grandes",
           "Traducción clara de requisitos ambiguos a estados"
-        ]
+        ],
+        "spotlight": false,
+        "tier": 2
       }
     ]
   },
   "servicePacks": [
-    {
-      "badge": "Línea web",
-      "title": "Web + presencia + contacto",
-      "description": "No solo landing: sitio o sección de producto, página de captación, blog ligero o multi-sección según necesidad — siempre con performance, SEO base y formulario de leads o contacto conectado a tu operación.",
-      "includes": [
-        "Arquitectura de información y UI coherente con tu marca",
-        "Next.js responsive, Core Web Vitals y metadatos SEO",
-        "Formulario de contacto/leads con validación y mitigación anti-spam básica",
-        "Integración liviana (email, webhook, Sheet/CRM según alcance acordado)",
-        "Deploy + handover + 1 ronda de ajustes UI/copy"
-      ],
-      "startingPrice": "USD 600",
-      "priceNote": "USD o equivalente COP (TRM del día) · IVA según aplique.",
-      "disclaimer": "Precio inicial orientativo. El presupuesto cerrado depende de número de páginas/secciones, CMS, multi-idioma, animación, integraciones (CRM, analytics, pagos), compliance y plazos. Sin cobro hasta aprobación escrita de alcance y propuesta.",
-      "requestServiceId": "landing-leads-pack",
-      "ctaLabel": "Cotizar pack web"
-    },
     {
       "badge": "Producto digital",
       "title": "App web / mobile cross-platform",
@@ -566,8 +1469,8 @@
         "Autenticación, navegación y al menos un flujo transaccional o core acordado",
         "Builds, entorno de staging y checklist de salida a producción"
       ],
-      "startingPrice": "USD 2.500",
-      "priceNote": "Alcance MVP acotado; extensiones por fases.",
+      "startingPrice": "USD 9k – 20k",
+      "priceNote": "Rango cerrado en la llamada de 30 min. USD o COP a TRM del día · IVA según aplique.",
       "disclaimer": "El precio inicial aplica a un MVP acotado (número de pantallas y flujos fijados en propuesta). Cambios de alcance, integraciones complejas, offline-first, tiendas o pagos in-app cotizan aparte. Requiere firma de alcance antes de desarrollo facturable.",
       "requestServiceId": "cross-platform-design-pack",
       "ctaLabel": "Cotizar app cross-platform"
@@ -583,62 +1486,198 @@
         "Documentación corta de mantenimiento y re-ejecución",
         "Sesión de handover y ventana de soporte acotada post-go-live"
       ],
-      "startingPrice": "USD 950",
-      "priceNote": "Por flujo o paquete de hasta N pasos acordados.",
+      "startingPrice": "USD 4k – 9k",
+      "priceNote": "Rango cerrado en la llamada de 30 min. USD o COP a TRM del día · IVA según aplique.",
       "disclaimer": "Precio guía por paquete de complejidad media-baja. Volúmenes altos, SLAs estrictos, compliance sectorial o multi-tenant requieren cotización dedicada. Límites de volumen y reintentos se fijan por escrito.",
       "requestServiceId": "automation-pack",
       "ctaLabel": "Cotizar automatización"
+    },
+    {
+      "badge": "Línea web",
+      "title": "Web + presencia + contacto",
+      "description": "No solo landing: sitio o sección de producto, página de captación, blog ligero o multi-sección según necesidad — siempre con performance, SEO base y formulario de leads o contacto conectado a tu operación.",
+      "includes": [
+        "Arquitectura de información y UI coherente con tu marca",
+        "Next.js responsive, Core Web Vitals y metadatos SEO",
+        "Formulario de contacto/leads con validación y mitigación anti-spam básica",
+        "Integración liviana (email, webhook, Sheet/CRM según alcance acordado)",
+        "Deploy + handover + 1 ronda de ajustes UI/copy"
+      ],
+      "startingPrice": "USD 2k – 4k",
+      "priceNote": "Rango cerrado en la llamada de 30 min. USD o COP a TRM del día · IVA según aplique.",
+      "disclaimer": "Precio inicial orientativo. El presupuesto cerrado depende de número de páginas/secciones, CMS, multi-idioma, animación, integraciones (CRM, analytics, pagos), compliance y plazos. Sin cobro hasta aprobación escrita de alcance y propuesta.",
+      "requestServiceId": "landing-leads-pack",
+      "ctaLabel": "Cotizar pack web"
     }
   ],
   "services": [
     {
-      "id": "landing-leads-pack",
-      "title": "Pack: Web + contacto / leads",
-      "description": "Sitio o landing con captación y entrega de leads.",
-      "deliverables": ["Next.js", "SEO base", "Formulario + integración", "Deploy"],
-      "priceHint": "USD 600 · cotización"
+      "id": "ai-product-engineering",
+      "title": "AI Product Engineering",
+      "description": "Llevar una capacidad de AI de la demo a producción: agentes, workflows y evaluación dentro de un producto real, con control humano donde importa.",
+      "problem": "Tienes un prototipo con AI que funciona en la demo y se cae en cuanto lo usa alguien más. O tienes claro que la AI debería aportar valor en tu producto, pero no dónde ni con qué garantías.",
+      "whatIDo": "Defino qué decide el sistema y qué decide una persona, diseño la orquestación y el contexto, y construyo los caminos de fallo antes que el camino feliz. Sale con evaluación y trazas, no con una demo.",
+      "deliverables": [
+        "Arquitectura de agentes y orquestación",
+        "Tool calling con permisos por rol",
+        "Structured outputs y contratos entre pasos",
+        "Human-in-the-loop en la frontera correcta",
+        "Evaluación y observabilidad"
+      ],
+      "timeline": "4 – 10 semanas según alcance",
+      "priceHint": "Proyecto cerrado o retainer · cotización",
+      "caseStudySlug": "multi-agent-product-system",
+      "order": 1
     },
     {
-      "id": "cross-platform-design-pack",
-      "title": "Pack: App web + mobile cross-platform",
-      "description": "Producto digital unificado en web y app móvil.",
-      "deliverables": ["React Native", "Web alineada", "UI system", "MVP acotado"],
-      "priceHint": "USD 2.500 · cotización"
-    },
-    {
-      "id": "automation-pack",
-      "title": "Pack: Automatizaciones",
-      "description": "Flujos entre herramientas, webhooks y operaciones repetibles.",
-      "deliverables": ["n8n/Make/Node", "Webhooks", "Docs", "Handover"],
-      "priceHint": "USD 950 · cotización"
+      "id": "product-engineering-mvp",
+      "title": "Product Engineering / MVP",
+      "description": "De un problema a un producto en producción: discovery, decisiones de alcance, arquitectura y ejecución, sin pasar por tres proveedores distintos.",
+      "problem": "Tienes un problema claro y una lista de features que crece cada semana. Falta quien decida qué entra en la primera versión y se haga responsable de que funcione.",
+      "whatIDo": "Modelo el dominio, decido con vosotros qué NO se construye, y entrego un MVP que se puede operar y medir. La reducción es el trabajo, no un atajo.",
+      "deliverables": [
+        "Discovery y modelado de dominio",
+        "Alcance del MVP y lo que queda fuera, por escrito",
+        "Arquitectura e implementación",
+        "Analítica de los eventos que importan",
+        "Deploy y handover documentado"
+      ],
+      "timeline": "6 – 12 semanas",
+      "priceHint": "Por alcance · cotización",
+      "caseStudySlug": "fintru",
+      "order": 2
     },
     {
       "id": "mobile-product",
-      "title": "Producto mobile (React Native)",
+      "title": "Productos mobile (React Native)",
       "description": "Diseño e implementación de apps con flujos transaccionales, modularización y calidad de producción.",
-      "deliverables": ["Arquitectura", "Features críticos", "Code review", "CI"],
-      "priceHint": "Proyecto / retainer"
+      "deliverables": [
+        "Arquitectura",
+        "Features críticos",
+        "Code review",
+        "CI"
+      ],
+      "priceHint": "Proyecto / retainer",
+      "order": 3,
+      "problem": "Tu app mueve dinero o datos críticos y falla donde no lo ves: pagos en estado ambiguo, órdenes duplicadas, onboarding que pierde gente.",
+      "whatIDo": "Arquitectura por features, idempotencia en toda acción con consecuencia económica y medición paso a paso del camino crítico.",
+      "timeline": "Proyecto o retainer continuo",
+      "caseStudySlug": "cheaf-marketplace-mobile"
+    },
+    {
+      "id": "fintech-integration",
+      "title": "Fintech & pagos",
+      "description": "Stripe, MercadoPago, Kushki, Conekta y validación de transacciones en flujos reales.",
+      "deliverables": [
+        "Checkout",
+        "Webhooks",
+        "Edge cases"
+      ],
+      "priceHint": "USD 8k – 25k por integración",
+      "order": 4,
+      "problem": "Necesitas integrar cobros —o arreglar los que tienes— sin que el checkout se convierta en una fuente de incidencias y reclamaciones.",
+      "whatIDo": "Integro pasarelas, diseño los estados de fallo y la reconciliación, y dejo los edge cases financieros cubiertos. Siete pasarelas en producción.",
+      "timeline": "3 – 8 semanas por integración",
+      "caseStudySlug": "checkout-riesgo-aplazo"
+    },
+    {
+      "id": "academy-brand-landing",
+      "title": "Marca y landing para academias",
+      "description": "Identidad y sitio de captación para academias deportivas y clubes: la línea que ya entregué a Caucana Taekwon-Do y a TEAM BLACK.",
+      "problem": "Tu academia compite en digital con una cuenta de Instagram y un número de WhatsApp. Llegan mensajes sueltos, no inscripciones, y no tienes forma de explicar por qué entrenar contigo y no en el gimnasio de al lado.",
+      "whatIDo": "Construyo la marca y el sitio como un solo sistema de captación: identidad, voz, programas, horarios, precios sin letra pequeña y la conversión donde tu mercado de verdad la cierra, normalmente WhatsApp. Conozco el dominio de primera mano y no necesito que me traduzcas cómo opera una academia.",
+      "deliverables": [
+        "Identidad: nombre aplicado, lockup, tipografía y paleta",
+        "Landing de captación con programas, horarios y planes",
+        "Embudo a WhatsApp o al canal que ya uses",
+        "SEO local con datos estructurados y ficha de negocio",
+        "Deploy, dominio y handover"
+      ],
+      "timeline": "2 – 5 semanas",
+      "priceHint": "USD 1.5k – 4k · cotización",
+      "caseStudySlug": "team-black",
+      "order": 5
+    },
+    {
+      "id": "ai-workflows",
+      "title": "AI automation & workflows de equipo",
+      "description": "Orquestación práctica de agentes, prompts y automatización de desarrollo sin sacrificar control humano.",
+      "deliverables": [
+        "Playbooks",
+        "Plantillas",
+        "Integración con tu stack"
+      ],
+      "priceHint": "Workshop + implementación",
+      "order": 6,
+      "problem": "Tu equipo usa asistentes de AI de forma dispersa: cada persona con su método, sin criterio común sobre qué se delega y qué no.",
+      "whatIDo": "Monto los workflows, los playbooks y los límites — qué se automatiza y qué se queda con revisión humana — integrados en vuestro stack.",
+      "timeline": "2 – 6 semanas",
+      "caseStudySlug": "multi-agent-product-system"
+    },
+    {
+      "id": "automation-pack",
+      "title": "Pack: Automatizaciones & integraciones",
+      "description": "Flujos entre herramientas, webhooks y operaciones repetibles.",
+      "deliverables": [
+        "n8n/Make/Node",
+        "Webhooks",
+        "Docs",
+        "Handover"
+      ],
+      "priceHint": "USD 4k – 9k · cotización",
+      "order": 7,
+      "problem": "Hay operaciones repetibles que consumen horas de tu equipo cada semana y viven pegadas entre herramientas que no se hablan.",
+      "whatIDo": "Conecto las herramientas, defino los webhooks y dejo documentado el handover.",
+      "timeline": "2 – 5 semanas"
+    },
+    {
+      "id": "cross-platform-design-pack",
+      "title": "Pack: App web / mobile cross-platform",
+      "description": "Producto digital unificado en web y app móvil.",
+      "deliverables": [
+        "React Native",
+        "Web alineada",
+        "UI system",
+        "MVP acotado"
+      ],
+      "priceHint": "USD 9k – 20k · cotización",
+      "order": 8,
+      "problem": "Necesitas el mismo producto en web y móvil sin duplicar equipo ni criterio.",
+      "whatIDo": "UI system compartido, MVP acotado y una sola arquitectura de producto.",
+      "timeline": "8 – 14 semanas"
     },
     {
       "id": "web-platform",
       "title": "Plataformas web (Next.js)",
       "description": "SPAs y SSR con SEO, performance y sistemas de diseño coherentes.",
-      "deliverables": ["Next.js App Router", "Integraciones API", "Deploy"],
-      "priceHint": "Por alcance"
+      "deliverables": [
+        "Next.js App Router",
+        "Integraciones API",
+        "Deploy"
+      ],
+      "priceHint": "Por alcance",
+      "order": 9,
+      "problem": "Tu plataforma web necesita SEO, rendimiento y un sistema de diseño coherente.",
+      "whatIDo": "Next.js App Router, integraciones y deploy, con Core Web Vitals como criterio de entrega.",
+      "timeline": "4 – 10 semanas",
+      "caseStudySlug": "million-real-estate"
     },
     {
-      "id": "ai-workflows",
-      "title": "AI workflows & asistencia a equipos",
-      "description": "Orquestación práctica de agentes, prompts y automatización de desarrollo sin sacrificar control humano.",
-      "deliverables": ["Playbooks", "Plantillas", "Integración con tu stack"],
-      "priceHint": "Workshop + implementación"
-    },
-    {
-      "id": "fintech-integration",
-      "title": "Integraciones fintech",
-      "description": "Stripe, MercadoPago, Kushki, Conekta y validación de transacciones en flujos reales.",
-      "deliverables": ["Checkout", "Webhooks", "Edge cases"],
-      "priceHint": "Por integración"
+      "id": "landing-leads-pack",
+      "title": "Pack: Web + presencia + contacto",
+      "description": "Sitio o landing con captación y entrega de leads.",
+      "deliverables": [
+        "Next.js",
+        "SEO base",
+        "Formulario + integración",
+        "Deploy"
+      ],
+      "priceHint": "USD 2k – 4k · cotización",
+      "order": 10,
+      "problem": "Necesitas presencia seria y un canal de leads que llegue a tu operación.",
+      "whatIDo": "Arquitectura de información, SEO base y formulario conectado a donde trabajas.",
+      "timeline": "2 – 4 semanas",
+      "caseStudySlug": "caucana-taekwondo"
     }
   ],
   "education": [
@@ -647,15 +1686,157 @@
     "Public Accounting (in progress) — UNAD"
   ],
   "languages": [
-    { "name": "Spanish", "level": "Native" },
-    { "name": "English", "level": "Intermediate (working towards C1)" }
+    {
+      "name": "Spanish",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Intermediate (working towards C1)"
+    }
   ],
   "footerLinks": [
-    { "label": "Portfolio", "url": "https://www.jsburbano.dev" },
-    { "label": "LinkedIn", "url": "https://linkedin.com/in/jsburbano" },
-    { "label": "GitHub", "url": "https://github.com/jsburbano" }
+    {
+      "label": "Portfolio",
+      "url": "https://www.jsburbano.dev"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/jsburbano"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JhoanBurbano"
+    }
   ],
   "cvPdf": {
-    "url": "https://32rtv1xoeq3me6nj.public.blob.vercel-storage.com/jhoan-burbano-cv.pdf"
+    "url": "/jhoan-burbano-cv.pdf"
+  },
+  "testimonials": [],
+  "professionalSummaryEs": "AI Product Engineer con 8+ años construyendo software. Trabajo en la intersección de producto, ingeniería y AI: tomo un problema real, decido qué se construye y qué no, diseño la arquitectura, escribo el código y lo opero en producción. Mi base es fintech — pagos, checkout y flujos transaccionales —, lo que define cómo construyo también fuera de ella: asumiendo que los estados de fallo son parte del producto.",
+  "careerProgression": [
+    {
+      "title": "Fundamentos de ingeniería",
+      "detail": "Full-stack, web y mobile. Aprender a entregar software que otros usan."
+    },
+    {
+      "title": "Fintech",
+      "detail": "Pagos, checkout y riesgo. Construir donde un fallo silencioso cuesta dinero."
+    },
+    {
+      "title": "Entrega senior de producto",
+      "detail": "Web y mobile en producción, con usuarios y transacciones reales."
+    },
+    {
+      "title": "Liderazgo técnico",
+      "detail": "Equipos, arquitectura y delivery. Decidir con otros, no solo por otros."
+    },
+    {
+      "title": "Product Engineering",
+      "detail": "Discovery, UX, arquitectura y ejecución: del problema al producto."
+    },
+    {
+      "title": "AI Product Engineering",
+      "detail": "Agentes, AI workflows y automatización aplicados a producto en producción."
+    }
+  ],
+  "audienceRoutes": [
+    {
+      "id": "hire",
+      "eyebrow": "Para equipos",
+      "title": "Contrátame",
+      "description": "Buscas un senior/lead que entienda producto, no solo tickets. Empieza por la trayectoria y los casos; el CV completo está a un clic.",
+      "links": [
+        {
+          "label": "Experiencia",
+          "href": "/experience"
+        },
+        {
+          "label": "Ver CV",
+          "href": "/cv"
+        },
+        {
+          "label": "Casos destacados",
+          "href": "/projects"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://linkedin.com/in/jsburbano",
+          "external": true
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/JhoanBurbano",
+          "external": true
+        }
+      ],
+      "ctaLabel": "Ver CV completo",
+      "ctaHref": "/cv"
+    },
+    {
+      "id": "build",
+      "eyebrow": "Para founders y empresas",
+      "title": "Construyamos algo",
+      "description": "Tienes un producto que construir o un sistema que arreglar. Empieza por lo que hago y por casos comparables, y cerramos alcance en una llamada.",
+      "links": [
+        {
+          "label": "Servicios",
+          "href": "/services"
+        },
+        {
+          "label": "Case studies",
+          "href": "/projects"
+        },
+        {
+          "label": "Solicitar servicio",
+          "href": "/request-service"
+        }
+      ],
+      "ctaLabel": "Agendar 30 min",
+      "ctaHref": "https://calendly.com/jsburbano/30min",
+      "ctaExternal": true
+    }
+  ],
+  "about": {
+    "intro": "No escribo una biografía: estas son las seis cosas que un equipo o un founder necesita saber antes de trabajar conmigo.",
+    "pillars": [
+      {
+        "title": "Builder",
+        "body": "8+ años construyendo software que otras personas usan a diario, en web, mobile y backend. La mayor parte de ese tiempo en producto en producción, no en prototipos."
+      },
+      {
+        "title": "Product",
+        "body": "Discovery, decisiones y ejecución. Buena parte de mi trabajo es decidir qué no se construye: en Fintru eso significó pasar de 20+ métricas posibles a dos números accionables."
+      },
+      {
+        "title": "AI",
+        "body": "La AI como multiplicador de producto e ingeniería, no como categoría aparte. Orquestación de agentes, tool calling, context engineering y human-in-the-loop aplicados al ciclo real de desarrollo."
+      },
+      {
+        "title": "High-stakes systems",
+        "body": "Fintech, pagos y flujos transaccionales: BNPL, checkout, validación y riesgo. Siete pasarelas integradas en producción. Cuando hay dinero de por medio, el estado de fallo es parte del producto."
+      },
+      {
+        "title": "Domain-driven products",
+        "body": "Los productos que mejor me salen nacen de problemas que conozco de primera mano, no de un brief. Academy Manager y Boolgool salieron de operar y competir en un dominio, no de estudiarlo."
+      },
+      {
+        "title": "Leadership",
+        "body": "Equipos, arquitectura y delivery. Cuatro roles con liderazgo técnico explícito: planear, revisar con criterio de riesgo y sostener límites entre features."
+      }
+    ],
+    "domainNote": "Practico y compito en Taekwon-Do ITF. No es una nota de color: el conocimiento directo del dominio es lo que permitió ver los problemas operativos reales de una academia y de un torneo, y convertirlos en producto — Caucana primero, Academy Manager y Boolgool después. Y se volvió repetible: TEAM BLACK, un club de boxeo que abría desde cero en Popayán, es el tercer encargo de la misma vertical. Es la ruta servicio → discovery → patrón repetible → producto, en un dominio donde no necesito que nadie me traduzca los requisitos."
+  },
+  "finalCta": {
+    "title": "¿Estás construyendo algo difícil?",
+    "body": "Trabajo en la intersección de producto, ingeniería y AI — sobre todo cuando el producto involucra transacciones, sistemas móviles o complejidad operativa.",
+    "primary": {
+      "label": "Hablemos de tu producto",
+      "href": "/request-service"
+    },
+    "secondary": {
+      "label": "Ver experiencia",
+      "href": "/experience"
+    }
   }
 }

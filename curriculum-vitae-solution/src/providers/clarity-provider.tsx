@@ -1,24 +1,69 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { claritySetTag, initClarityIfNeeded } from "@/lib/analytics/clarity";
+import {
+  CONSENT_REOPEN_EVENT,
+  claritySetTag,
+  initClarityIfNeeded,
+  readConsent,
+  writeConsent,
+  type Consent,
+} from "@/lib/analytics/clarity";
+import { ConsentBanner } from "@/components/consent-banner";
 
 const projectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
+const CONSENT_CHANGED_EVENT = "jsb:consent-changed";
 
-/** Carga Clarity en cliente y etiqueta la ruta actual para filtros en el panel. */
+/** El consentimiento vive en localStorage; cambia en esta pestaña o en otra. */
+function subscribe(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CONSENT_CHANGED_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CONSENT_CHANGED_EVENT, onChange);
+  };
+}
+
+/**
+ * Carga Clarity solo con consentimiento y etiqueta la ruta actual.
+ *
+ * Sin `NEXT_PUBLIC_CLARITY_PROJECT_ID` no hay nada que consentir: no se muestra
+ * banner. `undefined` = render de servidor, sin acceso a localStorage: no se
+ * pinta el banner para no hacerlo parpadear al hidratar.
+ */
 export function ClarityProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const stored = useSyncExternalStore(subscribe, readConsent, () => undefined);
+  const [reopened, setReopened] = useState(false);
+  const consent = reopened ? null : stored;
 
   useEffect(() => {
-    initClarityIfNeeded(projectId);
+    const reopen = () => setReopened(true);
+    window.addEventListener(CONSENT_REOPEN_EVENT, reopen);
+    return () => window.removeEventListener(CONSENT_REOPEN_EVENT, reopen);
   }, []);
 
   useEffect(() => {
-    if (!pathname) return;
+    if (consent === "granted") initClarityIfNeeded(projectId);
+  }, [consent]);
+
+  useEffect(() => {
+    if (!pathname || consent !== "granted") return;
     claritySetTag("route", pathname);
     claritySetTag("screen", pathname === "/" ? "home" : pathname.replace(/^\//, "").replace(/\//g, "_") || "home");
-  }, [pathname]);
+  }, [pathname, consent]);
 
-  return <>{children}</>;
+  function choose(value: Consent) {
+    writeConsent(value);
+    setReopened(false);
+    window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
+  }
+
+  return (
+    <>
+      {children}
+      {projectId && consent === null && <ConsentBanner onChoose={choose} />}
+    </>
+  );
 }

@@ -1,14 +1,28 @@
-/* CV: mismos tokens y layout que portfolio-export (App.css), acotado a .cv-print-scope */
+/* CV imprimible, acotado a .cv-print-scope.
+ *
+ * Capa de impresión del design system JSB. El CV es otro medio — fondo oscuro
+ * fijo, una sola página, denso — pero es la misma marca, así que el acento y las
+ * tipografías salen de los tokens del sistema y no de valores propios.
+ *
+ * Antes esta capa era una marca paralela: lima #e0f11f en vez del lima de marca,
+ * Big Shoulders Display en vez de Syne e Inter en vez de Geist. Venía de una
+ * iteración anterior al sistema actual.
+ */
 
 :root {
-  --cv-bg: #121212;
-  --cv-accent: #e0f11f;
+  /* Superficie oscura del sistema. El CV no invierte con el tema: siempre oscuro. */
+  --cv-bg: #0f0f0f;
+  /* Lima de marca en su variante para fondos oscuros. */
+  --cv-accent: #ccff00;
+  /* Neutros derivados: alfas sobre la superficie oscura, equivalentes a --fg y
+   * --muted del sistema pero en rgba, porque aquí se superponen a cards. */
   --cv-text: rgba(240, 240, 240, 0.9);
   --cv-text-muted: rgba(240, 240, 240, 0.6);
   --cv-card-bg: rgba(240, 240, 240, 0.1);
   --cv-card-border: rgba(240, 240, 240, 0.2);
   --cv-line: rgba(240, 240, 240, 0.3);
-  --font-hero: "Big Shoulders Display", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Display de marca (Syne), ya cargada por next/font en el layout raíz. */
+  --font-hero: var(--font-display), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 .cv-print-scope,
@@ -20,7 +34,7 @@
 
 .cv-print-scope {
   margin: 0;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 12px;
   line-height: 1.5;
   color: var(--cv-text);
@@ -47,14 +61,22 @@
 }
 
 .cv-print-scope .cv-header-name-block {
+  /* Tamaño del nombre como variable: la foto se deriva de él. La relación entre
+   * los dos ES el gesto de la cabecera —el retrato perforando el apellido— y con
+   * dos tamaños independientes se rompía en cuanto uno de los dos cambiaba. */
+  --cv-name-size: clamp(2.2rem, 9.5vw, 5rem);
   position: relative;
   display: inline-block;
   margin-bottom: 12px;
 }
 
+/* El nombre es el elemento de display del CV, pero su tamaño está atado al ancho
+ * del documento (780px), no al del viewport. A 7.4rem "BURBANO" medía 1048px
+ * dentro de una caja de 724 y se salía de la página por la derecha — en pantalla
+ * y en el PDF. 5rem es el máximo que cabe; el mínimo del clamp cubre el móvil. */
 .cv-print-scope .cv-header-name {
   margin: 0;
-  font-size: clamp(4.8rem, 12vw, 7.4rem);
+  font-size: var(--cv-name-size);
   font-family: var(--font-hero);
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -74,8 +96,11 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 108px;
-  height: 140px;
+  /* Pill vertical proporcional al nombre: 108/118.4 y 140/118.4 del diseño
+   * original. Con tamaños fijos, bajar el nombre para que cupiera en la página
+   * dejaba la foto tapando las letras en vez de perforarlas. */
+  width: calc(var(--cv-name-size) * 0.91);
+  height: calc(var(--cv-name-size) * 1.18);
   border-radius: 9999px;
   overflow: hidden;
   z-index: 1;
@@ -231,23 +256,28 @@
 
 .cv-print-scope .cv-footer-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 10px 18px;
   margin-bottom: 20px;
 }
 
 .cv-print-scope .cv-footer-link-wrap {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 10px 18px;
+  max-width: 100%;
+  word-break: break-word;
 }
 
 .cv-print-scope .cv-footer-link {
   font-family: var(--font-hero);
   color: var(--cv-accent);
   font-weight: 700;
-  font-size: 60px;
+  font-size: clamp(15px, 3.6vw, 28px);
   letter-spacing: 0.06em;
   text-decoration: none;
   text-transform: uppercase;
@@ -322,4 +352,10 @@
   .cv-print-scope a[href] {
     text-decoration: underline;
   }
+}
+
+/* Especialidades en la línea de rol del encabezado (§3): subordinadas a la
+ * identidad principal, no al mismo peso. */
+.cv-print-scope .cv-header-specialties {
+  opacity: 0.72;
 }

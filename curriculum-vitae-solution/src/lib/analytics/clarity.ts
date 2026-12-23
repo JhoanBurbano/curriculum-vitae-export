@@ -2,14 +2,52 @@ import Clarity from "@microsoft/clarity";
 
 let initializedProjectId: string | null = null;
 
-/** Inicializa Clarity una vez por pestaña si hay `projectId`. */
+/* --- Consentimiento ------------------------------------------------------- */
+
+export type Consent = "granted" | "denied";
+const CONSENT_KEY = "jsb-analytics-consent";
+/** Evento para reabrir el banner desde el footer. */
+export const CONSENT_REOPEN_EVENT = "jsb:consent-reopen";
+
+export function readConsent(): Consent | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const v = window.localStorage.getItem(CONSENT_KEY);
+    return v === "granted" || v === "denied" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeConsent(value: Consent): void {
+  try {
+    window.localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    /* modo privado: la elección dura lo que la pestaña */
+  }
+  if (value === "denied" && initializedProjectId) {
+    // Clarity ya cargado: se le retira el consentimiento y deja de usar cookies.
+    try {
+      Clarity.consentV2({ analytics_Storage: "denied", ad_Storage: "denied" });
+    } catch {
+      /* noop */
+    }
+  }
+}
+
+/**
+ * Inicializa Clarity una vez por pestaña si hay `projectId`.
+ *
+ * Solo se llama tras consentimiento explícito (ver `ClarityProvider`): Clarity
+ * graba sesiones y usa cookies, y GDPR / Ley 1581 piden permiso antes.
+ */
 export function initClarityIfNeeded(projectId: string | undefined): void {
   if (typeof window === "undefined" || !projectId?.trim()) return;
   const id = projectId.trim();
   if (initializedProjectId === id) return;
   Clarity.init(id);
   try {
-    Clarity.consentV2({ analytics_Storage: "granted", ad_Storage: "granted" });
+    Clarity.consentV2({ analytics_Storage: "granted", ad_Storage: "denied" });
   } catch {
     try {
       Clarity.consent(true);

@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* El tema lo controla la clase .dark que pone next-themes, no la preferencia del
+ * sistema. Sin esta declaración, las utilidades `dark:` de Tailwind 4 responden a
+ * prefers-color-scheme y se desincronizan del toggle del sitio. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --bg: #fafafa;
   --fg: #0a0a0a;
@@ -9,8 +14,13 @@
   --accent: #bfff00;
   --accent-2: #6366f1;
   --accent-fg: #0a0a0a;
-  --cv-paper: #ffffff;
-  --cv-ink: #0a0a0a;
+  /* El lima solo funciona como relleno: #bfff00 sobre --bg da 1.15:1 (ilegible).
+   * --accent-ink es el mismo tono (hue 75°) oscurecido hasta 4.75:1 para usarlo como TEXTO.
+   * En .dark no hace falta: allí el lima como texto ya da 17.3:1, así que apunta al mismo valor. */
+  --accent-ink: #5c7a00;
+  --warning-ink: #a16207;
+  --warning-border: rgba(245, 158, 11, 0.2);
+  --warning-bg: rgba(245, 158, 11, 0.05);
 }
 
 .dark {
@@ -22,14 +32,30 @@
   --accent: #ccff00;
   --accent-2: #818cf8;
   --accent-fg: #0a0a0a;
-  --cv-paper: #ffffff;
-  --cv-ink: #0a0a0a;
+  --accent-ink: #ccff00;
+  --warning-ink: rgba(253, 230, 138, 0.85);
+  --warning-border: rgba(245, 158, 11, 0.2);
+  --warning-bg: rgba(245, 158, 11, 0.05);
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-display);
+
+  /* Escala del design system JSB expuesta como utilidades de Tailwind.
+   * Solo va aquí lo que Tailwind NO trae ya con el mismo valor: la escala de
+   * espaciado, los radios y los tamaños de xs a 7xl coinciden con los tokens del
+   * DS, así que px-6 o rounded-2xl ya SON el token y no hay nada que mapear.
+   * Lo que faltaba eran los gestos propios de la marca — el eyebrow de 10px, los
+   * tres trackings abiertos y las dos sombras del sistema — que antes se escribían
+   * como valores arbitrarios y por eso derivaban (había 8 trackings distintos). */
+  --text-eyebrow: 0.625rem;
+  --tracking-eyebrow: 0.35em;
+  --tracking-label: 0.22em;
+  --tracking-field: 0.2em;
+  --shadow-pack: 0 0 0 1px rgba(204, 255, 0, 0.05), 0 16px 40px rgba(0, 0, 0, 0.28);
+  --shadow-form: 0 20px 50px rgba(0, 0, 0, 0.18);
 }
 
 html {
@@ -40,6 +66,11 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  /* Hace de `body` un contexto de apilamiento para que el grano de `::before`
+   * pueda vivir en z-index negativo: dentro de este contexto el fondo del propio
+   * body se pinta primero, luego el grano, y encima todo el contenido. Así el
+   * overlay queda detrás sin tener que empujar a los hijos hacia arriba. */
+  isolation: isolate;
 }
 
 body::before {
@@ -47,14 +78,9 @@ body::before {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
 }
 
 @media print {

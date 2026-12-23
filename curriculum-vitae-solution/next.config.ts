@@ -1,14 +1,59 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+/**
+ * Content-Security-Policy sin nonces.
+ *
+ * Con nonce cada página pasaría a renderizarse por petición, y el sitio es
+ * estático a propósito. `'unsafe-inline'` en scripts lo exige el runtime de
+ * Next (scripts de hidratación y el JSON-LD). Lo que sí se cierra: orígenes de
+ * terceros, frames, `object`, `base-uri` y destinos de formularios.
+ *
+ * Clarity es el único tercero: carga su script desde clarity.ms y envía los
+ * eventos a *.clarity.ms y c.bing.com.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com",
+  "font-src 'self'",
+  `connect-src 'self' https://*.clarity.ms https://c.bing.com${isDev ? " ws:" : ""}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' mailto:",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+];
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
     return [
       {
         source: "/projects/plataforma-growth-inmobiliario",
         destination: "/projects/million-real-estate",
+        permanent: true,
+      },
+      // El caso de Cheaf dejó de titularse de forma anónima (§14). La URL antigua
+      // sigue indexada y enlazada desde fuera: se redirige en vez de romperse.
+      {
+        source: "/projects/app-transaccional-delivery",
+        destination: "/projects/cheaf-marketplace-mobile",
         permanent: true,
       },
     ];

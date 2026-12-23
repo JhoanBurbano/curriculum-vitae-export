@@ -1,21 +1,51 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { clarityEvent, claritySetTag, clarityUpgrade } from "@/lib/analytics/clarity";
 import type { CvService } from "@/types/cv";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Message } from "@/components/ui/message";
+import { Honeypot } from "@/components/ui/honeypot";
 
-const initial = { name: "", email: "", company: "", message: "" };
+const initial = { name: "", email: "", company: "", budget: "", timeline: "", message: "" };
+
+/** Rangos de presupuesto. Calificar aquí evita una ronda de correos por cada lead. */
+const BUDGETS = ["Menos de USD 3k", "USD 3k – 8k", "USD 8k – 20k", "Más de USD 20k", "Todavía no lo sé"];
+const TIMELINES = ["Lo antes posible", "Este mes", "Próximo trimestre", "Solo explorando"];
 
 const messagePlaceholder = `Ej.: Objetivo del proyecto, fecha deseada, presupuesto orientativo, enlaces (Figma, web actual), integraciones necesarias (CRM, pagos, analytics)…`;
 
-export function ServiceRequestForm({ services }: { services: CvService[] }) {
+/** Compone un mailto con la solicitud ya redactada: la red de seguridad del funnel. */
+function buildMailto(d: {
+  name: string; email: string; company: string; budget: string; timeline: string; message: string; serviceLabel: string; contactEmail: string;
+}): string {
+  const body = [
+    `Servicio: ${d.serviceLabel}`,
+    `Nombre: ${d.name}`,
+    `Email: ${d.email}`,
+    d.company ? `Empresa: ${d.company}` : "",
+    d.budget ? `Presupuesto: ${d.budget}` : "",
+    d.timeline ? `Plazo: ${d.timeline}` : "",
+    "",
+    d.message,
+  ].filter(Boolean).join("\n");
+  return `mailto:${d.contactEmail}?subject=${encodeURIComponent(`Solicitud: ${d.serviceLabel}`)}&body=${encodeURIComponent(body)}`;
+}
+
+export function ServiceRequestForm({ services, contactEmail }: { services: CvService[]; contactEmail: string }) {
   const searchParams = useSearchParams();
   const defaultService = searchParams.get("service") ?? "";
   const [serviceId, setServiceId] = useState(defaultService && services.some((s) => s.id === defaultService) ? defaultService : services[0]?.id ?? "");
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [errMsg, setErrMsg] = useState("");
+  const [fallbackHref, setFallbackHref] = useState("");
+  const [trap, setTrap] = useState("");
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const selected = useMemo(() => services.find((s) => s.id === serviceId), [services, serviceId]);
 
@@ -32,13 +62,23 @@ export function ServiceRequestForm({ services }: { services: CvService[] }) {
           name: form.name.trim(),
           email: form.email.trim(),
           company: form.company.trim(),
+          budget: form.budget,
+          timeline: form.timeline,
           message: form.message.trim(),
+          website: trap,
+          startedAt: startedAt.current,
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as { error?: string; code?: string };
       if (!res.ok) {
         setStatus("err");
-        setErrMsg(data.error ?? "No se pudo enviar. Intenta de nuevo.");
+        setErrMsg(
+          data.code === "unconfigured"
+            ? "El envío automático no está disponible ahora mismo."
+            : data.error ?? "No se pudo enviar. Intenta de nuevo.",
+        );
+        // Nunca dejar caer la solicitud: se ofrece el mismo contenido por correo.
+        setFallbackHref(buildMailto({ ...form, serviceLabel: selected?.title ?? serviceId, contactEmail }));
         clarityEvent("service_request_error");
         claritySetTag("service_request_last_error", String(res.status));
         clarityUpgrade("service_request_http_error");
@@ -47,10 +87,13 @@ export function ServiceRequestForm({ services }: { services: CvService[] }) {
       setStatus("ok");
       setForm(initial);
       clarityEvent("service_request_success");
+      // Nombre canónico del plan (§41): el embudo se mide con este.
+      clarityEvent("contact_submitted");
       claritySetTag("last_service_id", serviceId);
     } catch {
       setStatus("err");
       setErrMsg("Error de red.");
+      setFallbackHref(buildMailto({ ...form, serviceLabel: selected?.title ?? serviceId, contactEmail }));
       clarityEvent("service_request_error");
       clarityUpgrade("service_request_network_error");
     }
@@ -59,16 +102,18 @@ export function ServiceRequestForm({ services }: { services: CvService[] }) {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.18)] sm:p-9 lg:p-10"
+      className="relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-form sm:p-9 lg:p-10"
     >
       <div className="border-b border-[var(--border)] pb-6">
         <h2 className="font-[family-name:var(--font-display)] text-xl font-bold sm:text-2xl">Tu solicitud</h2>
         <p className="mt-2 text-sm text-[var(--muted)]">Campos mínimos para responderte con una propuesta o preguntas concretas.</p>
       </div>
 
+      <Honeypot value={trap} onChange={setTrap} />
+
       <div className="mt-8 space-y-6">
         <fieldset>
-          <legend className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">Tipo de trabajo</legend>
+          <Eyebrow as="legend" tracking="field">Tipo de trabajo</Eyebrow>
           <label htmlFor="service" className="sr-only">
             Servicio o pack
           </label>
@@ -137,6 +182,43 @@ export function ServiceRequestForm({ services }: { services: CvService[] }) {
           />
         </div>
 
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label htmlFor="budget" className="text-sm font-semibold text-[var(--fg)]">
+              Presupuesto aproximado
+            </label>
+            <select
+              id="budget"
+              name="budget"
+              value={form.budget}
+              onChange={(e) => setForm((f) => ({ ...f, budget: e.target.value }))}
+              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+            >
+              <option value="">Prefiero no decirlo</option>
+              {BUDGETS.map((b) => (
+                <option key={b} value={b}>{b}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="timeline" className="text-sm font-semibold text-[var(--fg)]">
+              ¿Para cuándo?
+            </label>
+            <select
+              id="timeline"
+              name="timeline"
+              value={form.timeline}
+              onChange={(e) => setForm((f) => ({ ...f, timeline: e.target.value }))}
+              className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] focus:ring-2"
+            >
+              <option value="">Sin fecha definida</option>
+              {TIMELINES.map((t) => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         <div>
           <label htmlFor="message" className="text-sm font-semibold text-[var(--fg)]">
             Mensaje
@@ -155,10 +237,21 @@ export function ServiceRequestForm({ services }: { services: CvService[] }) {
         </div>
 
         {status === "ok" && (
-          <p className="rounded-xl border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-4 py-3 text-sm font-medium text-[var(--fg)]">Listo. Revisa tu bandeja en las próximas horas; si no llega nada, revisa spam.</p>
+          <Message>Listo. Revisa tu bandeja en las próximas horas; si no llega nada, revisa spam.</Message>
         )}
         {status === "err" && (
-          <p className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">{errMsg}</p>
+          <Message tone="error">
+            {errMsg}{" "}
+            {fallbackHref && (
+              <>
+                Tu solicitud no se perdió:{" "}
+                <a href={fallbackHref} className="font-semibold underline underline-offset-4" onClick={() => clarityEvent("service_request_mailto_fallback")}>
+                  envíala por correo con un clic
+                </a>
+                . Se abre con todo el contenido ya redactado.
+              </>
+            )}
+          </Message>
         )}
 
         <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between">

@@ -4,6 +4,12 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ProjectWithKind } from "@/lib/projects";
+import { DUR_BASE, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Chip } from "@/components/ui/chip";
+import { Badge } from "@/components/ui/badge";
+import { CaseImageFrame } from "@/components/case-image";
+import { formatPeriodEs } from "@/lib/format";
 
 type FilterId = "all" | "featured" | "web" | "mobile" | "saas";
 
@@ -15,7 +21,13 @@ const filters: { id: FilterId; label: string }[] = [
   { id: "mobile", label: "Mobile" },
 ];
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = EASE_OUT_EXPO;
+
+/** Spotlight que sigue al cursor sobre la card. El 600px es el radio del efecto —
+ *  geometría propia de este gradiente, no espaciado, y el design system no define
+ *  un token para radios de gradiente. Vive en una constante nombrada, no suelto en
+ *  un style inline, que es justo lo que pide la regla de adherencia. */
+const SPOTLIGHT_GRADIENT = "radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--accent) 18%, transparent), transparent 45%)";
 
 function matchesFilter(p: ProjectWithKind, filter: FilterId): boolean {
   if (filter === "all") return true;
@@ -33,17 +45,14 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
       initial={{ opacity: 0, y: 28 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.35), ease }}
+      transition={{ duration: DUR_BASE, delay: Math.min(index * STAGGER, 0.35), ease }}
       className={`group relative flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] ${
         project.featured && index === 0 ? "sm:col-span-2" : ""
       }`}
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100"
-        style={{
-          background:
-            "radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--accent) 18%, transparent), transparent 45%)",
-        }}
+        style={{ background: SPOTLIGHT_GRADIENT }}
         aria-hidden
       />
       <Link
@@ -57,29 +66,36 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
           el.style.setProperty("--my", `${e.clientY - r.top}px`);
         }}
       >
+        {project.cover && (
+          <CaseImageFrame
+            image={project.cover}
+            sizes={project.featured && index === 0 ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
+            className="mb-6 transition duration-500 group-hover:border-[var(--accent)]/40"
+          />
+        )}
         <div className="flex flex-wrap items-center gap-2">
           {(project.category || project.kind) && (
-            <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+            <Badge>
               {project.category ?? project.kind}
-            </span>
+            </Badge>
           )}
           {project.featured && (
-            <span className="rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-fg)]">
-              Featured
-            </span>
+            <Badge variant="solid">
+              Destacado
+            </Badge>
           )}
-          <span className="ml-auto text-xs text-[var(--muted)]">{project.year}</span>
+          <span className="ml-auto text-xs text-[var(--muted)]">{formatPeriodEs(project.year)}</span>
         </div>
 
         <h3
-          className={`mt-4 font-[family-name:var(--font-display)] font-bold tracking-tight text-[var(--fg)] transition group-hover:text-[var(--accent)] ${
+          className={`mt-4 font-[family-name:var(--font-display)] font-bold tracking-tight text-[var(--fg)] transition group-hover:text-[var(--accent-ink)] ${
             project.featured && index === 0 ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
           }`}
         >
           {project.title}
         </h3>
 
-        {project.role && <p className="mt-2 text-xs font-medium text-[var(--accent)]">{project.role}</p>}
+        {project.role && <p className="mt-2 text-xs font-medium text-[var(--accent-ink)]">{project.role}</p>}
         <p className={`mt-3 text-[var(--muted)] leading-relaxed ${project.featured && index === 0 ? "max-w-2xl text-base" : "text-sm"}`}>
           {project.description}
         </p>
@@ -93,9 +109,9 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
 
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.stack.slice(0, project.featured && index === 0 ? 6 : 4).map((s) => (
-            <li key={s} className="rounded-md border border-[var(--border)] bg-[var(--bg)]/80 px-2 py-0.5 text-[11px] text-[var(--fg)]">
+            <Chip key={s} className="bg-[var(--bg)]/80">
               {s}
-            </li>
+            </Chip>
           ))}
         </ul>
 
@@ -122,7 +138,7 @@ export function ProjectsShowcase({ projects }: { projects: ProjectWithKind[] }) 
     <div className="space-y-10">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[var(--accent)]">Casos</p>
+          <Eyebrow>Casos</Eyebrow>
           <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
             Proyectos
           </h1>

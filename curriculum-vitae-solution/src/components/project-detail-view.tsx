@@ -3,9 +3,14 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ClarityTrackedAnchor } from "@/components/clarity-tracked-anchor";
+import { CaseDiagramView } from "@/components/case-diagram";
 import type { ProjectWithKind } from "@/lib/projects";
+import { EASE_OUT_EXPO } from "@/lib/motion";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { CaseImageFrame } from "@/components/case-image";
+import { formatPeriodEs } from "@/lib/format";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = EASE_OUT_EXPO;
 
 const fadeUp = {
   initial: { opacity: 0, y: 18 },
@@ -30,13 +35,38 @@ function SectionBlock({
       transition={{ duration: 0.45, delay, ease }}
       className="scroll-mt-24"
     >
-      <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--accent)]">{eyebrow}</p>
+      <Eyebrow size="sm" weight="bold">{eyebrow}</Eyebrow>
       <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
       <div className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">{children}</div>
     </motion.section>
   );
 }
 
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((it) => (
+        <li key={it} className="flex gap-3">
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden />
+          <span>{it}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Case study (§23).
+ *
+ * Las secciones se numeran en el orden de la plantilla, pero ninguna es
+ * obligatoria: el renderer omite la que no tiene datos, así que un caso menor
+ * sigue siendo válido con descripción y contexto, y un flagship despliega las
+ * quince.
+ *
+ * Regla narrativa del plan: **no empezar por el stack**. El stack va al final,
+ * después de que la historia ya se entienda. "Built with Next.js, PostgreSQL y
+ * Tailwind" no dice nada sobre el problema que se resolvió.
+ */
 export function ProjectDetailView({
   project,
   related,
@@ -44,36 +74,43 @@ export function ProjectDetailView({
   project: ProjectWithKind;
   related: ProjectWithKind[];
 }) {
-  const web = project.webUrl ?? project.url;
+  const web = project.webUrl;
   const kindLabel = project.kind === "web" ? "Web" : "Mobile";
 
+  // La numeración se calcula: si un caso no tiene "Constraints", el siguiente
+  // bloque no salta del 05 al 07.
+  let n = 0;
+  const step = () => String(++n).padStart(2, "0");
+
+  // `overflow-hidden`: los blobs decorativos van a -left-20 / -right-16 y sin
+  // recorte empujaban 64px de scroll horizontal en móvil (§39).
   return (
-    <article className="relative">
+    <article className="relative overflow-hidden">
       <div className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-[var(--accent)]/10 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -right-16 top-40 h-64 w-64 rounded-full bg-[var(--accent-2)]/15 blur-3xl" aria-hidden />
 
       <div className="relative mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
         <motion.div initial={fadeUp.initial} animate={fadeUp.animate} transition={{ duration: 0.4, ease }}>
-          <Link href="/projects" className="text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--accent)]">
+          <Link href="/projects" className="text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--accent-ink)]">
             ← Todos los proyectos
           </Link>
 
           <div className="mt-8 flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-eyebrow font-semibold uppercase tracking-field text-[var(--muted)]">
               {project.category ?? kindLabel}
             </span>
             {project.highlight && (
-              <span className="rounded-full bg-[var(--accent)]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+              <span className="rounded-full bg-[var(--accent)]/15 px-2.5 py-0.5 text-eyebrow font-bold uppercase tracking-label text-[var(--accent-ink)]">
                 {project.highlight}
               </span>
             )}
-            <span className="text-xs text-[var(--muted)]">{project.year}</span>
+            <span className="text-xs text-[var(--muted)]">{formatPeriodEs(project.year)}</span>
           </div>
 
           <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
             {project.title}
           </h1>
-          {project.role && <p className="mt-3 text-sm font-medium text-[var(--accent)] sm:text-base">{project.role}</p>}
+          {project.role && <p className="mt-3 text-sm font-medium text-[var(--accent-ink)] sm:text-base">{project.role}</p>}
           <p className="mt-5 text-lg leading-relaxed text-[var(--muted)] sm:text-xl">{project.description}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -113,45 +150,129 @@ export function ProjectDetailView({
           </div>
         </motion.div>
 
+        {project.cover && (
+          <CaseImageFrame image={project.cover} sizes="(min-width: 768px) 720px, 100vw" priority className="mt-12" />
+        )}
+
         <div className="mt-16 space-y-14 border-t border-[var(--border)] pt-14">
+          {project.overview && (
+            <SectionBlock eyebrow={step()} title="Overview" delay={0.06}>
+              <p>{project.overview}</p>
+            </SectionBlock>
+          )}
+
           {project.problem && (
-            <SectionBlock eyebrow="01" title="El problema" delay={0.08}>
+            <SectionBlock eyebrow={step()} title="El problema" delay={0.08}>
               <p>{project.problem}</p>
             </SectionBlock>
           )}
+
+          {project.context && (
+            <SectionBlock eyebrow={step()} title="Contexto" delay={0.1}>
+              <p>{project.context}</p>
+            </SectionBlock>
+          )}
+
+          {project.users && project.users.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Usuarios" delay={0.12}>
+              <Bullets items={project.users} />
+            </SectionBlock>
+          )}
+
+          {project.constraints && project.constraints.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Restricciones" delay={0.13}>
+              <Bullets items={project.constraints} />
+            </SectionBlock>
+          )}
+
           {project.productApproach && (
-            <SectionBlock eyebrow="02" title="Enfoque de producto" delay={0.12}>
+            <SectionBlock eyebrow={step()} title="Enfoque de producto" delay={0.14}>
               <p>{project.productApproach}</p>
             </SectionBlock>
           )}
+
+          {project.productDecisions && project.productDecisions.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Decisiones de producto" delay={0.15}>
+              <Bullets items={project.productDecisions} />
+            </SectionBlock>
+          )}
+
+          {(project.architecture || project.architectureDiagram || project.domainDiagram) && (
+            <SectionBlock eyebrow={step()} title="Arquitectura y dominio" delay={0.16}>
+              {project.architecture && <p className="mb-8">{project.architecture}</p>}
+              {project.architectureDiagram && <CaseDiagramView diagram={project.architectureDiagram} />}
+              {project.domainDiagram && (
+                <div className={project.architectureDiagram ? "mt-10" : ""}>
+                  <CaseDiagramView diagram={project.domainDiagram} />
+                </div>
+              )}
+            </SectionBlock>
+          )}
+
           {project.aiLeverage && (
-            <SectionBlock eyebrow="03" title="AI leverage" delay={0.16}>
+            <SectionBlock eyebrow={step()} title="AI leverage" delay={0.17}>
               <p>{project.aiLeverage}</p>
             </SectionBlock>
           )}
-          {project.outcomes && project.outcomes.length > 0 && (
-            <SectionBlock eyebrow="04" title="Resultados" delay={0.2}>
-              <ul className="space-y-3">
-                {project.outcomes.map((o) => (
-                  <li key={o} className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden />
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
+
+          {project.challenges && project.challenges.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Retos de ingeniería" delay={0.18}>
+              <Bullets items={project.challenges} />
             </SectionBlock>
           )}
 
-          <SectionBlock eyebrow="05" title="Contexto adicional" delay={0.24}>
-            <div className="space-y-4">
-              {project.detailParagraphs.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
-          </SectionBlock>
+          {project.outcomes && project.outcomes.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Resultados" delay={0.2}>
+              {/* Las cifras van primero: es lo único de esta página que un comprador
+                  lee de verdad. Se renderiza solo si el caso tiene números reales —
+                  ver el campo `impact` en cv-copy.json. */}
+              {project.impact && project.impact.length > 0 && (
+                <dl className="mb-6 grid gap-4 sm:grid-cols-3">
+                  {project.impact.map((m) => (
+                    <div key={m.label} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                      <dt className="sr-only">{m.label}</dt>
+                      <dd className="font-[family-name:var(--font-display)] text-3xl font-extrabold leading-none text-[var(--accent-ink)]">
+                        {m.value}
+                      </dd>
+                      <p className="mt-2 text-xs leading-snug text-[var(--muted)]">{m.label}</p>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              <Bullets items={project.outcomes} />
+            </SectionBlock>
+          )}
 
+          {project.lessons && project.lessons.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Aprendizajes" delay={0.22}>
+              <Bullets items={project.lessons} />
+            </SectionBlock>
+          )}
+
+          {project.detailParagraphs.length > 0 && (
+            <SectionBlock eyebrow={step()} title="Contexto adicional" delay={0.24}>
+              <div className="space-y-4">
+                {project.detailParagraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </SectionBlock>
+          )}
+
+          {project.gallery && project.gallery.length > 0 && (
+            <section>
+              <Eyebrow size="sm" weight="bold">Capturas</Eyebrow>
+              <div className="mt-6 flex flex-wrap justify-center gap-6 sm:justify-start">
+                {project.gallery.map((img) => (
+                  <CaseImageFrame key={img.src} image={img} sizes="220px" className="w-[220px]" />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* El stack cierra, no abre. */}
           <motion.div initial={fadeUp.initial} animate={fadeUp.animate} transition={{ duration: 0.45, delay: 0.28, ease }}>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--accent)]">Stack</p>
+            <Eyebrow size="sm" weight="bold">Stack</Eyebrow>
             <ul className="mt-4 flex flex-wrap gap-2">
               {project.stack.map((s) => (
                 <li key={s} className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium">
@@ -169,7 +290,7 @@ export function ProjectDetailView({
             transition={{ duration: 0.45, delay: 0.32, ease }}
             className="mt-20 border-t border-[var(--border)] pt-12"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--muted)]">También mira</p>
+            <Eyebrow tone="muted">También mira</Eyebrow>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {related.map((r) => (
                 <li key={r.slug}>
@@ -177,8 +298,8 @@ export function ProjectDetailView({
                     href={`/projects/${r.slug}`}
                     className="group block rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition hover:border-[var(--accent)]/50"
                   >
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">{r.category ?? r.kind}</p>
-                    <p className="mt-2 font-[family-name:var(--font-display)] text-lg font-bold group-hover:text-[var(--accent)]">{r.title}</p>
+                    <Eyebrow size="sm" tracking="label">{r.category ?? r.kind}</Eyebrow>
+                    <p className="mt-2 font-[family-name:var(--font-display)] text-lg font-bold group-hover:text-[var(--accent-ink)]">{r.title}</p>
                     <p className="mt-2 line-clamp-2 text-sm text-[var(--muted)]">{r.description}</p>
                   </Link>
                 </li>
