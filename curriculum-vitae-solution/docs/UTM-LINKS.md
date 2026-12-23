@@ -65,6 +65,35 @@ Eventos personalizados que dispara el sitio (Clarity → *Filtros → Eventos pe
 
 Hitos de cada demo: Mesa Lista `order_sent`, `order_sent_offline`, `went_offline`, `back_online`, `kds_*`; Tatami Pass `scan_valid`, `scan_passback`, `scan_revoked`, `scan_forged`, `exit`; Fintru `input_changed`, `spend_logged`.
 
+#### Eventos añadidos en la ronda de auditorías (2026-12-23)
+
+**Convención nueva.** El nombre del evento es fijo y en `snake_case`; lo que varía (qué caso, qué servicio, qué superficie) va en **etiquetas** de Clarity con `trackEvent(nombre, etiquetas)` (`src/lib/analytics/clarity.ts`). Así un solo evento sirve para filtrar y para embudos, en vez de un evento por botón. Los nombres antiguos siguen disparándose como `legacyEvent`, para no romper filtros ya guardados.
+
+| Evento | Etiquetas | Dónde |
+|---|---|---|
+| `booking_clicked` | `booking_surface`: `final_cta`, `route_build`, `services_hero`, `case`, `case_sticky`, `sticky`, `post`, `about`, `request_page`, `success`, `footer` | Todo clic a Calendly. La misma superficie viaja en la URL como `utm_content` (`src/lib/booking.ts`), así que las reservas de Calendly se pueden cruzar por botón |
+| `case_viewed` | `case_slug`, `case_tier` | Al abrir un caso |
+| `case_impact_viewed` · `case_outcomes_viewed` | `case_slug` | La franja de cifras y la sección de resultados entran en pantalla |
+| `case_external_opened` | `link_type` (`product`, `store`, `repo`…), `case_slug` | Enlaces externos del caso (antes `project_detail_*`, que siguen como legacy) |
+| `case_related_clicked` | `case_slug`, `related_slug` | Casos relacionados al pie |
+| `case_cta_request_clicked` | `case_slug`, `cta_position`: `aside`, `mid`, `end` | Caja lateral, CTA a mitad tras resultados y CTA final |
+| `sticky_cta_clicked` | `cta_surface`: `case`, `services` | Barra fija inferior en móvil |
+| `service_cta_clicked` | `service_id`, `cta_surface`: `home`, `services` | "Solicitar" de cada servicio |
+| `pack_cta_clicked` | `service_id` | Packs de alcance fijo (antes `pack_cta_<id>`, sigue como legacy) |
+| `faq_opened` | `faq_id` | Preguntas frecuentes de /services |
+| `projects_filter_changed` | `filter_id` | Filtros de /projects |
+| `project_opened` | `case_slug`, `project_surface` | Cards de /projects |
+| `home_fintech_case_clicked` · `home_fintech_services_clicked` | — | Bloque fintech de la home |
+| `about_cta_clicked` | `cta_target`: `request`, `booking`, `cv` | CTA final de /about |
+| `footer_email_clicked` · `footer_booking_clicked` | — | Contacto del footer (`footer_booking_clicked` además dispara `booking_clicked` con `booking_surface=footer`) |
+| `consent_granted` | — | Primer evento tras aceptar el aviso de analítica |
+| `post_viewed` · `post_read_75` | `post_slug` | Al abrir un post y cuando el 75 % del cuerpo pasó por pantalla |
+| `post_cta_request_clicked` | `post_slug`, `service_id` (si el post tiene CTA propio) | CTA del final del post |
+| `subscribe_started` | `subscribe_source` | Primer foco en el email de la suscripción |
+| `demo_checkout_*` | — | Demo de checkout (Cheaf y Aplazo): `viewed`, `started`, `double_tap`, `timeout_injected`, `webhook_duplicated`, `reset`, `cta_clicked` |
+| `demo_agent_trace_*` | — | Demo del sistema multi-agente: `viewed`, `started`, `scenario_magic_link`, `scenario_double_charge`, `scenario_copy`, `output_expanded`, `retry_shown`, `gate_approved`, `gate_rejected`, `cta_clicked` |
+| `demo_academy_*` | — | Demo de Academy Manager: `viewed`, `started`, `day_changed`, `scholarship_applied`, `reminder_sent`, `cta_clicked` |
+
 #### Embudos a configurar en Clarity
 
 Clarity solo permite usar en un embudo los eventos que ya recibió al menos una vez, así que se crean después de que cada evento dispare en producción.
@@ -73,7 +102,9 @@ Clarity solo permite usar en un embudo los eventos que ya recibió al menos una 
 2. **Caso → lead:** URL `/projects/*` → `case_cta_request_clicked` → `service_request_started` → `service_request_success`.
 3. **Demo → lead:** `demo_*_started` → `demo_*_cta_clicked` → `service_request_success` (segmentar por `demo_used`).
 4. **Servicios → lead:** URL `/services` → `service_cta_clicked` → `service_request_started` → `service_request_success`.
-5. **Reserva:** cualquier `*booking_clicked` (Calendly no devuelve la conversión: crúzalo con sus reservas por UTM).
+5. **Reserva:** `booking_clicked`, segmentado por `booking_surface` (Calendly no devuelve la conversión: crúzalo con sus reservas por `utm_content`).
+6. **Caso leído → lead:** `case_viewed` → `case_outcomes_viewed` → `case_cta_request_clicked` → `service_request_success`.
+7. **Post → lead:** `post_viewed` → `post_read_75` → `post_cta_request_clicked` o `subscribe_started`.
 
 Cómo leerlo: si muchos llegan a 3 y pocos a 4, la página no convence. Si llegan a 4 y no a 5, el formulario es largo o confuso. Si hay 5 sin 6a, falla la entrega.
 

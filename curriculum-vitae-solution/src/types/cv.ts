@@ -341,6 +341,8 @@ export interface CvCopy {
   servicePacks: ServicePack[];
   /** Prueba social. Mientras esté vacío, la sección no se renderiza. */
   testimonials?: CvTestimonial[];
+  /** Preguntas frecuentes de /services (y schema FAQPage). */
+  faq?: Array<{ id: string; question: string; answer: string }>;
   footerLinks: Array<{ label: string; url: string }>;
   education: string[];
   languages: Array<{ name: string; level: string }>;

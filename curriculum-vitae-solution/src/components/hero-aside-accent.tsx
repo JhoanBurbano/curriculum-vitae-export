@@ -1,8 +1,9 @@
 "use client";
 
 /* eslint-disable no-restricted-syntax --
- * Excepción de adherencia justificada: este chip pinta su propio shell casi negro
- * (gradiente #0f2418 → #060a07 → #020302) que NO cambia con el tema. Los hex lima
+ * Excepción de adherencia justificada: en tema oscuro este chip pinta su propio
+ * shell casi negro (gradiente #0f2418 → #060a07 → #020302). En claro usa
+ * --surface y --accent-ink, para no ser un parche oscuro (auditoría 2026-12, §26). Los hex lima
  * (#c8f090, #ecfccb) y el uso de --accent como texto son correctos aquí: van sobre
  * ese fondo fijo, no sobre --bg, y dan >16:1 en ambos temas. Tokenizarlos exigiría
  * tokens que solo aplican a este componente. Ver el design system JSB, guidelines/hero.
@@ -29,9 +30,9 @@ function parseExperienceYears(summary: string): number {
  */
 const shellClass =
   "absolute -bottom-4 -right-4 z-10 hidden min-h-[7rem] w-[7.35rem] max-w-[9.5rem] flex-col items-center justify-center gap-1 rounded-2xl px-2.5 py-2 text-center sm:flex " +
-  "border border-[var(--accent)] " +
-  "bg-[radial-gradient(ellipse_95%_80%_at_50%_-35%,rgba(74,222,128,0.2),transparent_52%),linear-gradient(168deg,#0f2418_0%,#060a07_52%,#020302_100%)] " +
-  "shadow-[inset_0_1px_0_rgba(255,255,255,0.07),inset_0_-18px_28px_rgba(0,0,0,0.42),0_0_0_1px_rgba(204,255,0,0.1),0_14px_40px_rgba(0,0,0,0.55),0_0_36px_-8px_rgba(204,255,0,0.18)]";
+  "border border-[var(--accent-ink)]/40 bg-[var(--surface)] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.22)] dark:border-[var(--accent)] " +
+  "dark:bg-[radial-gradient(ellipse_95%_80%_at_50%_-35%,rgba(74,222,128,0.2),transparent_52%),linear-gradient(168deg,#0f2418_0%,#060a07_52%,#020302_100%)] " +
+  "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.07),inset_0_-18px_28px_rgba(0,0,0,0.42),0_0_0_1px_rgba(204,255,0,0.1),0_14px_40px_rgba(0,0,0,0.55),0_0_36px_-8px_rgba(204,255,0,0.18)]";
 
 function YearsBlock({ professionalSummary }: { professionalSummary: string }) {
   const target = parseExperienceYears(professionalSummary);
@@ -67,10 +68,10 @@ function YearsBlock({ professionalSummary }: { professionalSummary: string }) {
       className={shellClass}
     >
       <div aria-hidden className="flex flex-col items-center justify-center">
-        <span className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-none tracking-tight text-[var(--accent)] tabular-nums [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
+        <span className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-none tracking-tight text-[var(--accent-ink)] tabular-nums dark:[text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
           {display}+
         </span>
-        <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#c8f090]/90">{t.years}</span>
+        <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[var(--muted)] dark:text-[#c8f090]/90">{t.years}</span>
       </div>
     </motion.aside>
   );
@@ -86,10 +87,10 @@ function StatBlock({ primary, secondary }: { primary: string; secondary: string 
       className={shellClass}
     >
       <div aria-hidden className="flex max-w-full flex-col items-center justify-center gap-0.5">
-        <span className="max-w-full truncate font-[family-name:var(--font-display)] text-lg font-extrabold leading-none tracking-tight text-[var(--accent)] [text-shadow:0_2px_14px_rgba(0,0,0,0.5)]">
+        <span className="max-w-full truncate font-[family-name:var(--font-display)] text-lg font-extrabold leading-none tracking-tight text-[var(--accent-ink)] dark:[text-shadow:0_2px_14px_rgba(0,0,0,0.5)]">
           {primary}
         </span>
-        <span className="max-w-full text-[9px] font-semibold uppercase leading-tight tracking-[0.18em] text-[#c8f090]/90">{secondary}</span>
+        <span className="max-w-full text-[9px] font-semibold uppercase leading-tight tracking-[0.18em] text-[var(--muted)] dark:text-[#c8f090]/90">{secondary}</span>
       </div>
     </motion.aside>
   );
@@ -125,7 +126,7 @@ function RotateBlock({ lines, intervalMs }: { lines: string[]; intervalMs: numbe
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
             transition={{ duration: 0.22 }}
-            className="line-clamp-2 max-h-[3.4rem] px-0.5 text-[11px] font-semibold leading-[1.25] tracking-tight text-[#ecfccb] [text-shadow:0_1px_14px_rgba(0,0,0,0.75)]"
+            className="line-clamp-2 max-h-[3.4rem] px-0.5 text-[11px] font-semibold leading-[1.25] tracking-tight text-[var(--fg)] dark:text-[#ecfccb] dark:[text-shadow:0_1px_14px_rgba(0,0,0,0.75)]"
           >
             {line}
           </motion.p>
@@ -136,7 +137,7 @@ function RotateBlock({ lines, intervalMs }: { lines: string[]; intervalMs: numbe
           {safe.map((_, i) => (
             <span
               key={i}
-              className={`h-1 w-1 rounded-full ${i === idx % safe.length ? "bg-[var(--accent)] shadow-[0_0_10px_rgba(204,255,0,0.55)]" : "bg-white/18"}`}
+              className={`h-1 w-1 rounded-full ${i === idx % safe.length ? "bg-[var(--accent)] shadow-[0_0_10px_rgba(204,255,0,0.55)]" : "bg-[var(--border)] dark:bg-white/18"}`}
             />
           ))}
         </div>
@@ -176,8 +177,8 @@ function ProjectsBlock({ count }: { count: number }) {
       aria-label={fmt(t.projectsAria, { n: count })}
       className={shellClass}
     >
-      <span className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-none text-[var(--accent)] tabular-nums [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">{display}</span>
-      <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#c8f090]/90">{t.cases}</span>
+      <span className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-none text-[var(--accent-ink)] tabular-nums dark:[text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">{display}</span>
+      <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[var(--muted)] dark:text-[#c8f090]/90">{t.cases}</span>
     </motion.aside>
   );
 }

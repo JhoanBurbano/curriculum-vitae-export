@@ -68,6 +68,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         related={related}
         serviceId={c.services?.find((sv) => sv.caseStudySlug === p.slug)?.id}
         bookingUrl={c.header.bookingUrl}
+        lang={lang}
       />
     </PageMotion>
   );

@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "Jhoan Burbano — AI Product Engineer",
+    "title": "Jhoan Burbano — Freelance AI Product Engineer: AI, payments and mobile",
     "description": "jsburbano · Jhoan Burbano, AI Product Engineer. I take your product from problem to production: AI, payments and mobile. Discovery, architecture, code, AI workflows and deployment, with 8+ years building systems where the money is real.",
     "siteUrl": "https://www.jsburbano.dev",
     "locale": "en_US",
@@ -28,7 +28,7 @@
     "rotateIntervalMs": 3000
   },
   "header": {
-    "subtitle": "I turn product problems into systems in production: discovery, UX, architecture, code, AI workflows and deployment.",
+    "subtitle": "For startups and companies in the US, LATAM and Europe that need a product in production, not a prototype. I work in your time zone (UTC−5), in English or Spanish.",
     "nameLine1": "JHOAN",
     "nameLine2": "BURBANO",
     "image": "/photo.jpg",
@@ -731,7 +731,7 @@
       {
         "slug": "academy-manager",
         "title": "Academy Manager",
-        "description": "Market-ready multi-academy SaaS: students, payments, late payments, scholarships, platform admin and product docs.",
+        "description": "Multi-academy SaaS with a real client in production: students, payments, late payments, scholarships, platform admin and product docs.",
         "detailParagraphs": [
           "Academy Manager was built so sports academies stop using spreadsheets and WhatsApp as their system of record: one tenant per academy, clear roles and explicit late-payment and scholarship rules.",
           "The product includes the academy web app, a platform admin (plans, pricing per discipline) and Docusaurus documentation for operator onboarding — not just code, a business handover.",
@@ -1364,12 +1364,12 @@
         "highlight": "Product marketing",
         "category": "Product",
         "role": "AI Product Engineer",
-        "problem": "Organizing amateur games still lives in WhatsApp and Excel: cancellations, no history and no community discovery.",
+        "problem": "Organizing amateur games still lives in WhatsApp and Excel: cancellations, no history and no way to find people to play with.",
         "productApproach": "A landing page that sells the job-to-be-done (play more, organize less) before features. App Store / Play CTAs as the primary conversion.",
-        "aiLeverage": "Fast iteration on sections, structural testimonials and visual hierarchy, with a review of traction claims.",
+        "aiLeverage": "Fast iteration on sections and visual hierarchy, reviewing every traction claim before it went live.",
         "outcomes": [
           "Landing page deployed on Vercel",
-          "Product story ready for growth loops",
+          "A clear product story: problem, solution and download",
           "Public reference repo"
         ],
         "webUrl": "https://sportiva-landing.vercel.app",
@@ -1452,8 +1452,8 @@
       },
       {
         "slug": "lingoquesto-case",
-        "title": "LingoQuesto — case study",
-        "description": "A language-learning product case: vision, UX and technical execution of an MVP aimed at real impact.",
+        "title": "LingoQuesto — language-learning MVP",
+        "description": "A language-learning product case: vision, UX and technical execution of an MVP aimed at real learning.",
         "detailParagraphs": [
           "As Product Engineer at LingoQuesto, I brought together product vision, design and build for an MVP focused on learning impact.",
           "The case documents scope decisions: what gets built first to validate learning, not just features.",
@@ -1473,7 +1473,7 @@
         "productApproach": "MVP scope anchored to a measurable learning experience; UI in service of progression, not an endless catalog.",
         "aiLeverage": "AI workflows to speed up prototyping and case documentation without skipping pedagogical validation.",
         "outcomes": [
-          "Case deployed on Vercel",
+          "Case published on Vercel",
           "MVP scope defined by practice loops, not by catalog",
           "Real product Vue/TS stack"
         ],
@@ -1526,9 +1526,9 @@
         "productApproach": "I treated every change as a business risk: clear intermediate states, validation and reconciliation with providers.",
         "aiLeverage": "N/A during this period. The standard was engineering discipline and testing in production — the foundation everything else is built on later.",
         "outcomes": [
-          "Critical modules maintained in production",
-          "Less friction in financial edge cases",
-          "Direct collaboration with risk and operations"
+          "Every checkout and risk change treated as business risk, with focused regression",
+          "Intermediate payment states visible to the user, without hiding costs",
+          "Direct work with risk and operations on every flow change"
         ],
         "webUrl": "https://aplazo.mx",
         "appUrl": "https://apps.apple.com/mx/app/aplazo/id1556818302",
@@ -1719,9 +1719,9 @@
         "title": "Data-driven operations",
         "description": "Field apps for retail: performance, incomplete data and reliable execution.",
         "detailParagraphs": [
-          "In the field the app competes with sunlight and battery: virtualization, small payloads, non-blocking UI.",
+          "In the field the app competes with sunlight and battery: virtualized lists, lightweight responses and a UI that never blocks.",
           "From spreadsheet to product: finite states and progressive saving.",
-          "AI-assisted delivery on refactors; human review on persistence/permissions."
+          "Refactors sped up with AI; human review on persistence and permissions."
         ],
         "stack": [
           "React Native",
@@ -1736,9 +1736,9 @@
         "productApproach": "I designed screens that tolerate incomplete data and prioritize the operator's job, not the dashboard ideal.",
         "aiLeverage": "I sped up refactors and documentation with agents; a human on persistence changes.",
         "outcomes": [
-          "More reliable operational flows",
-          "Better performance on large lists",
-          "Clear translation of ambiguous requirements into states"
+          "Screens that tolerate incomplete data and save progress step by step",
+          "Large virtualized lists for field work on mid-range devices",
+          "Ambiguous requirements turned into finite states the team can test"
         ],
         "spotlight": false,
         "tier": 2
@@ -1840,10 +1840,10 @@
       "title": "Mobile products (React Native)",
       "description": "Design and build of apps with transactional flows, modular architecture and production-grade quality.",
       "deliverables": [
-        "Architecture",
-        "Critical features",
-        "Code review",
-        "CI"
+        "Feature-based architecture your team can extend",
+        "Critical flows with idempotency and failure states",
+        "Code review with a risk lens",
+        "CI with reproducible builds and releases"
       ],
       "priceHint": "Project / retainer",
       "order": 3,
@@ -1857,9 +1857,10 @@
       "title": "Fintech & payments",
       "description": "Stripe, MercadoPago, Kushki, Conekta and transaction validation in real flows.",
       "deliverables": [
-        "Checkout",
-        "Webhooks",
-        "Edge cases"
+        "Checkout with explicit failure states",
+        "Webhooks with retries and idempotency",
+        "Reconciliation with the gateway",
+        "Financial edge cases covered by tests"
       ],
       "priceHint": "USD 8k – 25k per integration",
       "order": 4,
@@ -1888,12 +1889,12 @@
     },
     {
       "id": "ai-workflows",
-      "title": "AI automation & team workflows",
-      "description": "Practical orchestration of agents, prompts and development automation without giving up human control.",
+      "title": "AI automation for development teams",
+      "description": "For your development team: practical orchestration of agents, prompts and development automation without giving up human control. If what you want to automate is business operations, see the automation pack.",
       "deliverables": [
-        "Playbooks",
-        "Templates",
-        "Integration with your stack"
+        "Playbooks for what gets delegated and what gets reviewed",
+        "Prompt and review templates",
+        "Integration with your stack and CI"
       ],
       "priceHint": "Workshop + implementation",
       "order": 6,
@@ -1905,12 +1906,12 @@
     {
       "id": "automation-pack",
       "title": "Pack: Automations & integrations",
-      "description": "Flows between tools, webhooks and repeatable operations.",
+      "description": "For business operations: flows between tools, webhooks and repeatable tasks. (Automating software development is a separate service.)",
       "deliverables": [
-        "n8n/Make/Node",
-        "Webhooks",
-        "Docs",
-        "Handover"
+        "Flows in n8n, Make or Node",
+        "Webhooks with retries",
+        "Maintenance docs",
+        "Handover and scoped support"
       ],
       "priceHint": "USD 4k – 9k · quote",
       "order": 7,
@@ -1923,9 +1924,9 @@
       "title": "Pack: Cross-platform web / mobile app",
       "description": "One digital product across web and mobile app.",
       "deliverables": [
-        "React Native",
-        "Aligned web app",
-        "UI system",
+        "React Native app",
+        "Web app on the same domain",
+        "Shared UI system",
         "Tightly scoped MVP"
       ],
       "priceHint": "USD 9k – 20k · quote",
@@ -1939,9 +1940,9 @@
       "title": "Web platforms (Next.js)",
       "description": "SPAs and SSR with SEO, performance and consistent design systems.",
       "deliverables": [
-        "Next.js App Router",
-        "API integrations",
-        "Deployment"
+        "Next.js App Router with SSR where it helps",
+        "Integrations with your APIs",
+        "Deployment with measured Core Web Vitals"
       ],
       "priceHint": "Scope-based",
       "order": 9,
@@ -1955,9 +1956,9 @@
       "title": "Pack: Website + presence + contact",
       "description": "Website or landing page that captures and delivers leads.",
       "deliverables": [
-        "Next.js",
+        "Next.js website",
         "Baseline SEO",
-        "Form + integration",
+        "Form connected to your operation",
         "Deployment"
       ],
       "priceHint": "USD 2k – 4k · quote",
@@ -2130,5 +2131,37 @@
       "label": "View experience",
       "href": "/experience"
     }
-  }
+  },
+  "faq": [
+    {
+      "id": "outside-colombia",
+      "question": "Do you work with companies outside Colombia?",
+      "answer": "Yes. I work in UTC−5 (the same time as New York in winter), in English (B2 certified) or Spanish, and I quote in USD or COP."
+    },
+    {
+      "id": "pricing",
+      "question": "How do you charge?",
+      "answer": "Fixed-scope project or a scoped retainer. Scope and pricing are agreed in writing before any payment."
+    },
+    {
+      "id": "after-launch",
+      "question": "What happens after launch?",
+      "answer": "A documented handover and a scoped support window. If you need more, we continue on a retainer."
+    },
+    {
+      "id": "ai-coding",
+      "question": "Do you use AI to write code?",
+      "answer": "Yes, to speed up code, refactors and documentation. Payments, persistence and permissions always get human review."
+    },
+    {
+      "id": "response-time",
+      "question": "How quickly do you reply?",
+      "answer": "Within 1–2 business days, with specific questions or a proposal."
+    },
+    {
+      "id": "not-sure",
+      "question": "What if I don't know which service I need?",
+      "answer": "Choose “I'm not sure” in the form or book 30 minutes. On that call we decide what makes sense to build first and the range."
+    }
+  ]
 }

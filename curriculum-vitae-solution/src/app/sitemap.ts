@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   type Page = Omit<MetadataRoute.Sitemap[number], "url" | "alternates"> & { path: string };
 
-  const staticPaths = ["/", "/projects", "/experience", "/about", "/blog", "/services", "/request-service", "/cv"];
+  const staticPaths = ["/", "/projects", "/experience", "/about", "/blog", "/services", "/request-service", "/cv", "/privacy"];
   const pages: Page[] = [
     ...staticPaths.map((p) => ({
       path: p,

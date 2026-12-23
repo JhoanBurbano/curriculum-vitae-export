@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { clarityEvent } from "@/lib/analytics/clarity";
+import { clarityEvent, trackEvent } from "@/lib/analytics/clarity";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Message } from "@/components/ui/message";
 import { Honeypot } from "@/components/ui/honeypot";
@@ -22,6 +22,7 @@ export function SubscribeForm({ source }: { source?: string }) {
   const [errMsg, setErrMsg] = useState("");
   const [trap, setTrap] = useState("");
   const startedAt = useRef(0);
+  const focused = useRef(false);
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
@@ -83,8 +84,13 @@ export function SubscribeForm({ source }: { source?: string }) {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          onFocus={() => {
+            if (focused.current) return;
+            focused.current = true;
+            trackEvent("subscribe_started", { subscribe_source: source ?? "blog" });
+          }}
           placeholder={t.placeholder}
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent)] placeholder:text-[var(--muted)]/70 focus:ring-2"
+          className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm outline-none ring-[var(--accent-ink)] placeholder:text-[var(--muted)]/70 focus:ring-2"
         />
         <button
           type="submit"

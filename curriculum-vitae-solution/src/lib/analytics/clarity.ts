@@ -75,6 +75,16 @@ export function clarityEvent(eventName: string): void {
   }
 }
 
+/**
+ * Evento con etiquetas. Nombre fijo en snake_case y la variable en etiquetas
+ * (auditoría 2026-12, §D): Clarity no agrupa por prefijo, así que
+ * `pack_cta_<id>` fragmentaba el embudo y `pack_cta_clicked` + `service_id` no.
+ */
+export function trackEvent(eventName: string, tags?: Record<string, string>): void {
+  if (tags) for (const [k, v] of Object.entries(tags)) claritySetTag(k, v);
+  clarityEvent(eventName);
+}
+
 export function claritySetTag(key: string, value: string | string[]): void {
   if (typeof window === "undefined" || !initializedProjectId) return;
   try {

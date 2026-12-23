@@ -44,10 +44,12 @@ function CvHeader({ data }: { data: CvCopy["header"] }) {
         {data.specialties?.length ? <span className="cv-header-specialties"> · {data.specialties.join(" · ")}</span> : null}
       </p>
       <div className="cv-header-name-block">
-        <h1 className="cv-header-name">
+        {/* <p>, no <h1>: /cv ya tiene su h1 en la cabecera de pantalla y una
+            página con dos h1 confunde a lectores de pantalla y buscadores. */}
+        <p className="cv-header-name">
           <span className="cv-header-name-line1">{data.nameLine1}</span>
           <span className="cv-header-name-line2">{data.nameLine2}</span>
-        </h1>
+        </p>
         <div className="cv-header-photo">
           {/* eslint-disable-next-line @next/next/no-img-element -- Vista de impresión:
               next/image inyecta su propio wrapper y sizes responsivos, que en @media print

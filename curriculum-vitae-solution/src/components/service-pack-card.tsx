@@ -4,9 +4,18 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { fmt, getDictionary, localizePath, type Locale } from "@/lib/i18n";
 
 /** Tarjeta compacta de pack (grid en /services) */
-export function ServicePackCard({ pack, lang }: { pack: ServicePack; lang: Locale }) {
+export function ServicePackCard({
+  pack,
+  lang,
+  hidePriceNote = false,
+}: {
+  pack: ServicePack;
+  lang: Locale;
+  /** La nota de precio ya se muestra una vez a nivel de sección. */
+  hidePriceNote?: boolean;
+}) {
   const t = getDictionary(lang).pack;
-  const href = localizePath(lang, `/request-service?service=${encodeURIComponent(pack.requestServiceId)}`);
+  const href = localizePath(lang, `/request-service?service=${encodeURIComponent(pack.requestServiceId)}&ref=services_pack`);
   const cta = pack.ctaLabel ?? t.defaultCta;
   const previewIncludes = pack.includes.slice(0, 4);
   const more = pack.includes.length > 4 ? pack.includes.length - 4 : 0;
@@ -35,16 +44,18 @@ export function ServicePackCard({ pack, lang }: { pack: ServicePack; lang: Local
         <div className="mt-auto space-y-2 border-t border-[var(--border)] pt-4">
           <Eyebrow size="sm" tone="muted" tracking="label">{t.from}</Eyebrow>
           <p className="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--accent-ink)]">{pack.startingPrice}</p>
-          {pack.priceNote && <p className="text-eyebrow leading-snug text-[var(--muted)]">{pack.priceNote}</p>}
+          {pack.priceNote && !hidePriceNote && <p className="text-xs leading-snug text-[var(--muted)]">{pack.priceNote}</p>}
         </div>
         <div className="rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] p-3">
           <Eyebrow size="sm" tone="warning" tracking="label">{t.quote}</Eyebrow>
-          <p className="mt-1 line-clamp-4 text-eyebrow leading-relaxed text-[var(--muted)]">{pack.disclaimer}</p>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">{pack.disclaimer}</p>
         </div>
         <ClarityTrackedLink
           href={href}
-          clarityEventOnClick={`pack_cta_${pack.requestServiceId.replace(/[^a-zA-Z0-9_-]/g, "_")}`}
-          className="inline-flex w-full items-center justify-center rounded-full bg-[var(--accent)] py-3 text-center text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
+          clarityEventOnClick="pack_cta_clicked"
+          clarityTags={{ service_id: pack.requestServiceId }}
+          legacyEvent={`pack_cta_${pack.requestServiceId.replace(/[^a-zA-Z0-9_-]/g, "_")}`}
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[var(--accent)] py-3 text-center text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
         >
           {cta}
         </ClarityTrackedLink>

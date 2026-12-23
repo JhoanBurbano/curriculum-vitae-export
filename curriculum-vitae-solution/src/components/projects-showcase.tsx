@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { CaseImageFrame } from "@/components/case-image";
 import { formatPeriod } from "@/lib/format";
 import { localizePath } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics/clarity";
 import { useDictionary, useLocale } from "@/providers/locale-provider";
 
 type FilterId = "all" | "featured" | "web" | "mobile" | "saas";
@@ -60,6 +61,7 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
       <Link
         href={localizePath(locale, `/projects/${project.slug}`)}
         className="relative flex flex-1 flex-col p-6 sm:p-8"
+        onClick={() => trackEvent("project_opened", { case_slug: project.slug, project_surface: "projects" })}
         onMouseMove={(e) => {
           const el = e.currentTarget.parentElement;
           if (!el) return;
@@ -81,11 +83,6 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
           {(project.category || project.kind) && (
             <Badge>
               {project.category ?? project.kind}
-            </Badge>
-          )}
-          {project.featured && (
-            <Badge variant="solid">
-              {t.featuredBadge}
             </Badge>
           )}
           <span className="ml-auto text-xs text-[var(--muted)]">{formatPeriod(project.year, locale)}</span>
@@ -153,13 +150,11 @@ export function ProjectsShowcase({ projects }: { projects: ProjectWithKind[] }) 
             {t.introAfter}
           </p>
         </div>
-        <p className="text-sm text-[var(--muted)]">
-          <span className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--fg)]">{visible.length}</span>{" "}
-          {t.visible}
-        </p>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.filterAria}>
+      {/* Botones con aria-pressed, no tablist: no hay tabpanel ni navegación con
+          flechas, así que el rol tab prometía un patrón que no existía. */}
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t.filterAria}>
         {filters.map((id) => {
           const f = { id, label: t.filters[id] };
           const active = filter === f.id;
@@ -167,10 +162,12 @@ export function ProjectsShowcase({ projects }: { projects: ProjectWithKind[] }) 
             <button
               key={f.id}
               type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setFilter(f.id)}
-              className={`relative rounded-full px-4 py-2 text-sm font-semibold transition ${
+              aria-pressed={active}
+              onClick={() => {
+                setFilter(f.id);
+                trackEvent("projects_filter_changed", { filter_id: f.id });
+              }}
+              className={`relative inline-flex min-h-10 items-center rounded-full px-4 py-2 text-sm font-semibold transition ${
                 active ? "text-[var(--accent-fg)]" : "border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)]/40 hover:text-[var(--fg)]"
               }`}
             >
@@ -187,8 +184,11 @@ export function ProjectsShowcase({ projects }: { projects: ProjectWithKind[] }) 
         })}
       </div>
 
+      <h2 className="sr-only">{t.featuredTitle}</h2>
       <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
-        <AnimatePresence mode="popLayout">
+        {/* initial={false}: las tarjetas llegan visibles en el HTML; solo animan
+            al cambiar de filtro (antes las 9 arrancaban en opacity:0). */}
+        <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((p, i) => (
             <ProjectShowcaseCard key={p.slug} project={p} index={i} />
           ))}

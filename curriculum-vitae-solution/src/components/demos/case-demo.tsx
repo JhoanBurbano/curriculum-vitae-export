@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { clarityEvent } from "@/lib/analytics/clarity";
 import type { DemoLang } from "@/components/demos/demo-frame";
+import { DEMO_IDS, type DemoSlug } from "@/components/demos/registry";
 
 /**
  * Demos interactivas por caso. Cada una se carga solo en su página
@@ -12,22 +13,30 @@ import type { DemoLang } from "@/components/demos/demo-frame";
  */
 const Skeleton = () => <div className="h-[34rem] animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />;
 
-const DEMOS = {
-  "mesa-lista": dynamic(() => import("./mesa-lista-demo").then((m) => m.MesaListaDemo), { ssr: false, loading: Skeleton }),
-  "tatami-pass": dynamic(() => import("./tatami-pass-demo").then((m) => m.TatamiPassDemo), { ssr: false, loading: Skeleton }),
+const load = {
+  mesaLista: dynamic(() => import("./mesa-lista-demo").then((m) => m.MesaListaDemo), { ssr: false, loading: Skeleton }),
+  tatamiPass: dynamic(() => import("./tatami-pass-demo").then((m) => m.TatamiPassDemo), { ssr: false, loading: Skeleton }),
   fintru: dynamic(() => import("./fintru-demo").then((m) => m.FintruDemo), { ssr: false, loading: Skeleton }),
-} as const;
+  checkout: dynamic(() => import("./checkout-demo").then((m) => m.CheckoutDemo), { ssr: false, loading: Skeleton }),
+  agentTrace: dynamic(() => import("./agent-trace-demo").then((m) => m.AgentTraceDemo), { ssr: false, loading: Skeleton }),
+  academy: dynamic(() => import("./academy-demo").then((m) => m.AcademyDemo), { ssr: false, loading: Skeleton }),
+};
 
-export type DemoSlug = keyof typeof DEMOS;
-
-export function hasDemo(slug: string): slug is DemoSlug {
-  return slug in DEMOS;
-}
+/** Slug del caso → componente. El id de medición vive en `registry.ts`. */
+const DEMOS: Record<DemoSlug, { Demo: (typeof load)[keyof typeof load]; id: string }> = {
+  "mesa-lista": { Demo: load.mesaLista, id: DEMO_IDS["mesa-lista"] },
+  "tatami-pass": { Demo: load.tatamiPass, id: DEMO_IDS["tatami-pass"] },
+  fintru: { Demo: load.fintru, id: DEMO_IDS.fintru },
+  "checkout-riesgo-aplazo": { Demo: load.checkout, id: DEMO_IDS["checkout-riesgo-aplazo"] },
+  "cheaf-marketplace-mobile": { Demo: load.checkout, id: DEMO_IDS["cheaf-marketplace-mobile"] },
+  "multi-agent-product-system": { Demo: load.agentTrace, id: DEMO_IDS["multi-agent-product-system"] },
+  "academy-manager": { Demo: load.academy, id: DEMO_IDS["academy-manager"] },
+};
 
 /** Monta la demo del caso y dispara `demo_<id>_viewed` cuando entra en pantalla. */
 export function CaseDemo({ slug, lang = "es" }: { slug: DemoSlug; lang?: DemoLang }) {
   const ref = useRef<HTMLDivElement>(null);
-  const Demo = DEMOS[slug];
+  const { Demo, id } = DEMOS[slug];
 
   useEffect(() => {
     const el = ref.current;
@@ -35,7 +44,7 @@ export function CaseDemo({ slug, lang = "es" }: { slug: DemoSlug; lang?: DemoLan
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          clarityEvent(`demo_${slug.replace(/-/g, "_")}_viewed`);
+          clarityEvent(`demo_${id}_viewed`);
           io.disconnect();
         }
       },
@@ -43,7 +52,7 @@ export function CaseDemo({ slug, lang = "es" }: { slug: DemoSlug; lang?: DemoLan
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [slug]);
+  }, [id]);
 
   return (
     <div ref={ref}>

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-23 — Hallazgos de las auditorías sin datos del dueño
+
+Rama `claude/ajustes-auditorias-a15c1c`. Detalle por hallazgo en [auditorias/README.md](auditorias/README.md).
+
+- **Home:** H1 con la promesa, un CTA primario y uno secundario, cifras sacadas de los casos, servicios justo después de los casos, sin el bloque duplicado de /about. El hero recibe solo los campos que usa.
+- **Caso:** server component en dos columnas con índice por actos, caja CTA, CTA tras resultados y barra fija en móvil. Tres demos nuevas: traza multi-agente, checkout idempotente y mora de Academy Manager.
+- **Servicios:** FAQ con `FAQPage`, `ProfessionalService` en JSON-LD, entregables en frases y packs más legibles.
+- **Confianza:** aviso de privacidad en `/privacy`, footer con contacto, banner de consentimiento compacto, bloque "Lo práctico" en /about.
+- **Blog:** enlaces internos `[texto](/ruta)` y CTA por post con el servicio preseleccionado.
+- **Accesibilidad y móvil:** áreas táctiles de 40 px, wordmark visible a 375 px, anillo de foco legible en claro, un solo H1 por página, chip del hero con variante clara.
+- **Copy ES/EN:** título SEO y subtítulo con público y zona horaria, menos inglés en la versión en español, casos de Sportiva, Movelo, LingoQuesto, Cheaf y Fintru reescritos. Sin cifras, clientes ni precios nuevos.
+- **Medición:** `trackEvent` con etiquetas; `booking_clicked` con `booking_surface` y `utm_content`; eventos de caso, post, FAQ, filtros, footer y consentimiento (`docs/UTM-LINKS.md` §3).
+
 ## 2026-12-23 — Portadas en video y galerías en alta
 
 Rama `feat/case-videos`.

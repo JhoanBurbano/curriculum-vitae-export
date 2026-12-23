@@ -7,6 +7,11 @@ export const expoSdk57NuevaArquitectura: BlogPost = {
     "The New Architecture stopped being optional in SDK 55. If you're coming from further back, the migration isn't a flag: it's a review of dependencies, builds and tests.",
   date: "2026-07-28",
   topics: ["mobile", "producto"],
+  cta: {
+    serviceId: "mobile-product",
+    title: "Is your app still on SDK 54 or earlier?",
+    body: "I review your native dependencies, builds and tests, and leave you a migration plan to the New Architecture: what has to be replaced and in what order.",
+  },
   takeaway:
     "If your app is still on SDK 54 or earlier, the real work isn't bumping the version: it's auditing which native libraries still assume the Bridge. Start there, not with the upgrade.",
   body: [

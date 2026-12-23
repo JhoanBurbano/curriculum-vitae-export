@@ -56,7 +56,7 @@ export default async function CvPage({ params }: Props) {
             {c.header.nameLine1} {c.header.nameLine2}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            {intro.role ?? "AI Product Engineer"} — {intro.subtitle}
+            {intro.role ?? "AI Product Engineer"} — {intro.promise ?? intro.subtitle}
             {t.introSuffix}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

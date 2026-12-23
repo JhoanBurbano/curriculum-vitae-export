@@ -4,6 +4,10 @@ import { ClarityTrackedAnchor } from "@/components/clarity-tracked-anchor";
 import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import { PageMotion } from "@/providers/page-motion";
 import { ServicePackCard } from "@/components/service-pack-card";
+import { FaqList } from "@/components/faq-list";
+import { StickyCta } from "@/components/sticky-cta";
+import { JsonLdFaq, JsonLdProfessionalService } from "@/components/json-ld";
+import { bookingHref } from "@/lib/booking";
 import { getCv } from "@/lib/cv";
 import { getAllProjects } from "@/lib/projects";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -29,6 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * Cada servicio sigue la plantilla problema → qué hago → entregables → plazo →
  * rango → caso → CTA, y enlaza a evidencia. Un servicio sin caso que lo respalde
  * es un claim sin prueba (§42).
+ *
+ * Auditoría 2026-12: la etiqueta "Desde" solo acompaña a una cifra ("Desde: Por
+ * alcance" no se lee); los packs comparten una sola nota de precio a nivel de
+ * sección; la FAQ responde las objeciones de un comprador de fuera (zona
+ * horaria, cobro, después del lanzamiento) y va también como schema FAQPage.
  */
 export default async function ServicesPage({ params }: Props) {
   const lang = assertLocale((await params).lang);
@@ -37,9 +46,15 @@ export default async function ServicesPage({ params }: Props) {
   const packIds = new Set(c.servicePacks.map((p) => p.requestServiceId));
   const cases = new Map(getAllProjects(c).map((p) => [p.slug, p]));
   const core = c.services.filter((s) => !packIds.has(s.id));
+  const faq = c.faq ?? [];
+  // Los tres packs repetían la misma nota de precio: se muestra una vez.
+  const packNotes = [...new Set(c.servicePacks.map((p) => p.priceNote).filter(Boolean))];
+  const sharedPackNote = packNotes.length === 1 ? packNotes[0] : undefined;
 
   return (
     <PageMotion>
+      <JsonLdProfessionalService lang={lang} />
+      <JsonLdFaq items={faq} />
       <div className="border-b border-[var(--border)] bg-[var(--surface)]/40">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <Eyebrow>{t.eyebrow}</Eyebrow>
@@ -52,7 +67,9 @@ export default async function ServicesPage({ params }: Props) {
           {c.header.bookingUrl && (
             <ClarityTrackedAnchor
               clarityEventOnClick="services_booking_clicked"
-              href={c.header.bookingUrl}
+              legacyEvent="booking_clicked"
+              clarityTags={{ booking_surface: "services_hero" }}
+              href={bookingHref(c.header.bookingUrl, "services_hero")}
               target="_blank"
               rel="noreferrer"
               className="mt-7 inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
@@ -131,7 +148,7 @@ export default async function ServicesPage({ params }: Props) {
                     )}
                     {s.priceHint && (
                       <div>
-                        <Eyebrow size="sm" weight="bold" tone="muted">{t.from}</Eyebrow>
+                        <Eyebrow size="sm" weight="bold" tone="muted">{/^USD/i.test(s.priceHint) ? t.from : t.modality}</Eyebrow>
                         <p className="mt-1.5 text-sm font-bold text-[var(--accent-ink)]">{s.priceHint}</p>
                       </div>
                     )}
@@ -148,6 +165,7 @@ export default async function ServicesPage({ params }: Props) {
                     )}
                     <ClarityTrackedLink
                       clarityEventOnClick="service_cta_clicked"
+                      clarityTags={{ service_id: s.id, cta_surface: "services" }}
                       href={localizePath(lang, `/request-service?service=${encodeURIComponent(s.id)}&ref=services`)}
                       className="mt-auto inline-flex w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110"
                     >
@@ -168,6 +186,7 @@ export default async function ServicesPage({ params }: Props) {
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
                 {t.packsBody}
+                {sharedPackNote && <> {sharedPackNote}</>}
               </p>
             </div>
             <Link href={localizePath(lang, "/request-service")} className="text-sm font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline">
@@ -178,12 +197,28 @@ export default async function ServicesPage({ params }: Props) {
           <ul className="mt-10 grid gap-6 lg:grid-cols-3">
             {c.servicePacks.map((pack) => (
               <li key={pack.requestServiceId} className="min-h-0">
-                <ServicePackCard pack={pack} lang={lang} />
+                <ServicePackCard pack={pack} lang={lang} hidePriceNote={Boolean(sharedPackNote)} />
               </li>
             ))}
           </ul>
         </div>
+
+        {faq.length > 0 && (
+          <section className="mt-20 border-t border-[var(--border)] pt-16" aria-labelledby="faq-title">
+            <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+              <div>
+                <Eyebrow>{t.faqEyebrow}</Eyebrow>
+                <h2 id="faq-title" className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold sm:text-3xl">
+                  {t.faqTitle}
+                </h2>
+              </div>
+              <FaqList items={faq} />
+            </div>
+          </section>
+        )}
       </div>
+
+      <StickyCta href={localizePath(lang, "/request-service?ref=services_sticky")} label={t.stickyCta} surface="services" />
     </PageMotion>
   );
 }

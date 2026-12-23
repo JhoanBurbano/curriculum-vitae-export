@@ -6,14 +6,17 @@ import { getDictionary, type Locale } from "@/lib/i18n";
 /**
  * Production Proof (§5).
  *
+ * Auditoría 2026-12: "11 equipos" y "4 productos con dominio" eran cifras de
+ * inventario que no le importan a un comprador. Dos de las cuatro pasan a ser
+ * resultados de cliente ya publicados en los casos.
+ *
  * Todas se **calculan desde `cv-copy.json`**, no se escriben a mano. Dos razones:
  * no pueden quedar desactualizadas cuando cambie el CV, y sobre todo no pueden
  * ser inventadas — cada número de aquí es verificable recorriendo los datos del
  * propio sitio.
  *
- * Lo que NO está aquí, a propósito: métricas de resultado de cliente (conversión,
- * errores, tiempos). Esas no se pueden derivar de estos datos y no se inventan;
- * van en el campo `impact` de cada proyecto cuando existan las reales.
+ * Las cifras de resultado salen del campo `impact` de cada caso (ya publicado
+ * con su fuente): aquí no se escribe ningún número a mano.
  */
 
 /** Pasarelas de pago integradas, leídas de coreSkills → Fintech. */
@@ -29,47 +32,31 @@ function countGateways(cv: CvCopy): number {
   return found.size;
 }
 
-/** Roles con liderazgo técnico explícito en el título. */
-function countLeadRoles(cv: CvCopy): number {
-  return cv.experience.filter((e) => /team lead|tech lead|lead\b/i.test(e.role)).length;
+/** Años de experiencia, leídos del resumen profesional ("8+ years"). */
+function parseYears(summary: string): number | null {
+  const m = summary.match(/(\d+)\s*\+/);
+  return m ? parseInt(m[1], 10) : null;
 }
 
-/**
- * Casos de portada con dominio público vivo.
- *
- * Se cuentan solo los `spotlight`, no todos los proyectos con URL. Contar los 11
- * daría "10 productos en vivo", cierto en lo literal pero inflado en el fondo:
- * varios son landings propias, no trabajo entregado. Un número que un cliente
- * puede desinflar preguntando es peor que un número más pequeño y sólido.
- *
- * Por lo mismo, una URL de `*.vercel.app` no cuenta: la etiqueta promete dominio
- * público y un subdominio de la plataforma no lo es. La cifra sube sola el día
- * que ese proyecto apunte a su dominio, sin que nadie tenga que acordarse.
- */
-const PLATFORM_HOST = /\.vercel\.app$/i;
-
-function hasPublicDomain(url?: string): boolean {
-  if (!url) return false;
-  try {
-    return !PLATFORM_HOST.test(new URL(url).hostname);
-  } catch {
-    return false;
-  }
-}
-
-function countLiveProducts(cv: CvCopy): number {
-  return getAllProjects(cv).filter((p) => p.spotlight && (hasPublicDomain(p.webUrl) || hasPublicDomain(p.appUrl)))
-    .length;
+/** Primera cifra de `impact` de un caso: solo existe si el caso tiene números reales. */
+function firstImpact(cv: CvCopy, slug: string): string | null {
+  return getAllProjects(cv).find((p) => p.slug === slug)?.impact?.[0]?.value ?? null;
 }
 
 export function CareerStats({ cv, lang }: { cv: CvCopy; lang: Locale }) {
   const t = getDictionary(lang).stats;
+  // Dos cifras de inventario (pasarelas, años) y dos de resultado de cliente,
+  // tomadas del `impact` publicado de cada caso. Si un caso pierde su cifra, su
+  // bloque desaparece en lugar de mostrar un número viejo.
+  const years = parseYears(cv.professionalSummary);
+  const credentials = firstImpact(cv, "tatami-pass");
+  const orders = firstImpact(cv, "mesa-lista");
   const stats = [
     { value: String(countGateways(cv)), label: t.gateways },
-    { value: String(countLeadRoles(cv)), label: t.leadRoles },
-    { value: String(countLiveProducts(cv)), label: t.liveProducts },
-    { value: String(cv.experience.length), label: t.teams },
-  ];
+    credentials && { value: credentials, label: t.credentials },
+    orders && { value: orders, label: t.orders },
+    years && { value: `${years}+`, label: t.years },
+  ].filter((s): s is { value: string; label: string } => Boolean(s));
 
   return (
     <section className="border-b border-[var(--border)] bg-[var(--surface)]/40">
@@ -78,7 +65,7 @@ export function CareerStats({ cv, lang }: { cv: CvCopy; lang: Locale }) {
         <dl className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>
-              <dd className="font-[family-name:var(--font-display)] text-4xl font-extrabold leading-none text-[var(--accent-ink)] sm:text-5xl">
+              <dd className="font-[family-name:var(--font-display)] whitespace-nowrap text-4xl font-extrabold leading-none text-[var(--accent-ink)] sm:text-5xl">
                 {s.value}
               </dd>
               <dt className="mt-3 text-xs leading-snug text-[var(--muted)]">{s.label}</dt>

@@ -8,12 +8,17 @@ export const agenticEnProduccion: BlogPost = {
   date: "2026-08-04",
   topics: ["agentic", "producto"],
   featured: true,
+  cta: {
+    serviceId: "ai-product-engineering",
+    title: "Does your AI demo need to reach production?",
+    body: "I help you decide what the agent decides and what a person decides, and build the failure paths before the happy path. Tell me what you have today.",
+  },
   takeaway:
     "If you can't answer \"what happens when the agent gets it wrong\" with a mechanism instead of an intention, you don't have a product yet: you have a lucky demo.",
   body: [
     {
       kind: "p",
-      text: "I've been building multi-agent systems with defined roles, rules and execution flows since 2023, and I've integrated payments into apps with real transactions. The gap between those two things is the one almost nobody measures: an agent that's right 95% of the time is a spectacular demo and an unacceptable product if the remaining 5% touches money.",
+      text: "I've been building [multi-agent systems](/projects/multi-agent-product-system) with defined roles, rules and execution flows since 2023, and I've [integrated payments into apps with real transactions](/projects/cheaf-marketplace-mobile). The gap between those two things is the one almost nobody measures: an agent that's right 95% of the time is a spectacular demo and an unacceptable product if the remaining 5% touches money.",
     },
     { kind: "h2", text: "The demo lies by design" },
     {
