@@ -92,19 +92,21 @@ export function HeroHome({ data }: { data: CvCopy }) {
             transition={{ delay: 0.28 }}
             className="mt-8 flex flex-wrap gap-3"
           >
-            <Link
-              href="/projects"
-              onClick={() => clarityEvent("hero_view_work_clicked")}
-              className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110"
-            >
-              Ver mi trabajo
-            </Link>
+            {/* La marca habla primero a clientes freelance (docs/BRAND.md): el CTA
+                principal es empezar un proyecto; los casos son la prueba. */}
             <Link
               href="/request-service"
               onClick={() => clarityEvent("hero_work_with_me_clicked")}
+              className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110"
+            >
+              Hablemos de tu producto
+            </Link>
+            <Link
+              href="/projects"
+              onClick={() => clarityEvent("hero_view_work_clicked")}
               className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
             >
-              Trabajemos juntos
+              Ver casos
             </Link>
             {/* Tercer CTA del §4. El CV vuelve al primer viewport: un reclutador que
                 aterriza desde LinkedIn no debería tener que buscarlo en el footer. */}

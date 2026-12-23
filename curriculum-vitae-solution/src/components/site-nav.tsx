@@ -70,9 +70,9 @@ export function SiteNav() {
             className="group inline-flex items-center gap-2 rounded-lg outline-none ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg)] focus-visible:ring-2"
           >
             <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/15 transition group-hover:ring-[var(--accent)]/50 sm:h-10 sm:w-10">
-              <Image src="/js-isotype.png" alt="Isotipo JS — inicio" fill className="object-contain p-1" sizes="40px" priority />
+              <Image src="/js-isotype.png" alt="jsburbano — inicio" fill className="object-contain p-1" sizes="40px" priority />
             </span>
-            <Eyebrow as="span" size="sm" weight="medium" tone="muted" className="hidden sm:inline">folio</Eyebrow>
+            <span className="hidden font-[family-name:var(--font-display)] text-base font-bold lowercase tracking-tight text-[var(--fg)] sm:inline">jsburbano</span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
@@ -109,7 +109,7 @@ export function SiteNav() {
               onClick={() => onNavigate("/request-service")}
               className="hidden rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] transition hover:brightness-110 lg:inline-flex"
             >
-              Trabajemos juntos <span aria-hidden>→</span>
+              Hablemos <span aria-hidden>→</span>
             </Link>
             <ThemeToggle />
             <IconButton
@@ -162,7 +162,7 @@ export function SiteNav() {
               onClick={() => onNavigate("/request-service")}
               className="mb-6 inline-flex w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 py-3.5 text-base font-bold text-[var(--accent-fg)]"
             >
-              Trabajemos juntos <span aria-hidden>&nbsp;→</span>
+              Hablemos <span aria-hidden>&nbsp;→</span>
             </Link>
             <Eyebrow tone="muted">Navegación</Eyebrow>
           </motion.div>

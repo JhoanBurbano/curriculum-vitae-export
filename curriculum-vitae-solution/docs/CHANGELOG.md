@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-22 — Marca jsburbano unificada
+
+Rama `feat/brand-consistency`. Las decisiones y el checklist por canal están en [BRAND.md](BRAND.md).
+
+### Marca
+- Wordmark `jsburbano` junto al isotipo en el nav, y "jsburbano · Jhoan Burbano" en el pie.
+- Títulos de página firmados con la marca (`Proyectos · jsburbano`); `siteName` de Open Graph y `alternateName` en el JSON-LD.
+- Frase de marca en el hero y el pie: "Llevo tu producto del problema a producción: AI, pagos y mobile."
+- Nuevo campo opcional `header.brand` en `CvCopy`.
+
+### Audiencia: clientes freelance primero
+- CTA principal del hero: "Hablemos de tu producto" (`/request-service`); "Ver casos" y "Ver CV" después.
+- El botón del nav pasa a "Hablemos". La ruta "Construyamos algo" va antes que "Contrátame".
+
+### Casos
+- Nuevos casos de éxito: **Mesa Lista** (POS offline-first, en producción en Donde Blanca) y **Tatami Pass** (acreditación del Campeonato Nacional ITF 2026), con capturas reales.
+- Million sale del portfolio (backend de demo caído y marca ajena). Sus URLs redirigen a `/projects`, y el servicio "Plataformas web" apunta a Academy Manager.
+- Caucana Taekwon-Do y TEAM BLACK pasan a "También he construido". La sección de academias sale de la home.
+
+### Idiomas
+- Inglés B2 (EF SET, certificado) y portugués B1 en el CV y el PDF regenerado.
+
 ## 2026-12-22 — Mejoras de conversión, rendimiento, seguridad y mantenimiento
 
 Rama `feat/portfolio-improvements`.
