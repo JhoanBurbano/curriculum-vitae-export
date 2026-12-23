@@ -419,7 +419,7 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/mesa-lista/hero.webp",
+          "src": "/projects/mesa-lista/cover-2df3eeed.webp",
           "alt": "Mesa Lista's kitchen screen with orders by table, and the waiter app building a lunch order",
           "width": 1600,
           "height": 1000
@@ -519,7 +519,7 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/tatami-pass/hero.webp",
+          "src": "/projects/tatami-pass/cover-68c215e8.webp",
           "alt": "A printed National Championship credential next to the gate scanner approving it in green",
           "width": 1600,
           "height": 1000
@@ -686,7 +686,7 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/multi-agent-product-system/hero.webp",
+          "src": "/projects/multi-agent-product-system/cover-5d1f9d27.webp",
           "alt": "An orchestrator routes work to product, design, engineering and QA agents; a person approves before production",
           "width": 1600,
           "height": 1000
@@ -799,7 +799,7 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/academy-manager/hero.webp",
+          "src": "/projects/academy-manager/cover-93068fdf.webp",
           "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics — on desktop and on mobile",
           "width": 1600,
           "height": 1000
@@ -914,7 +914,7 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/fintru/hero.webp",
+          "src": "/projects/fintru/cover-344df954.webp",
           "alt": "Fintru landing page with the main message and the waitlist — on desktop and on mobile",
           "width": 1600,
           "height": 1000
@@ -1139,7 +1139,7 @@
         "tier": 3,
         "spotlight": false,
         "cover": {
-          "src": "/projects/caucana-taekwondo/hero.webp",
+          "src": "/projects/caucana-taekwondo/cover-4f03ac65.webp",
           "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking — on desktop and on mobile",
           "width": 1600,
           "height": 1000
@@ -1282,7 +1282,7 @@
         "spotlight": false,
         "tier": 3,
         "cover": {
-          "src": "/projects/team-black/hero.webp",
+          "src": "/projects/team-black/cover-8ff69803.webp",
           "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained” — on desktop and on mobile",
           "width": 1600,
           "height": 1000
@@ -1332,7 +1332,7 @@
         "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/sportiva/hero.webp",
+          "src": "/projects/sportiva/cover-619436e9.webp",
           "alt": "Sportiva landing page with the app mockup — on desktop and on mobile",
           "width": 1600,
           "height": 1000
@@ -1382,7 +1382,7 @@
         "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/movelo/hero.webp",
+          "src": "/projects/movelo/cover-d30c7f2f.webp",
           "alt": "Movelo landing page: faster deliveries for merchants — on desktop and on mobile",
           "width": 1600,
           "height": 1000
@@ -1433,7 +1433,7 @@
         "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
         "tier": 3,
         "cover": {
-          "src": "/projects/lingoquesto-case/hero.webp",
+          "src": "/projects/lingoquesto-case/cover-ba75196e.webp",
           "alt": "LingoQuesto sign-in screen — on desktop and on mobile",
           "width": 1600,
           "height": 1000
@@ -1489,7 +1489,7 @@
         ],
         "tier": 2,
         "cover": {
-          "src": "/projects/checkout-riesgo-aplazo/hero.webp",
+          "src": "/projects/checkout-riesgo-aplazo/cover-dc539211.webp",
           "alt": "Sketch of a buy-now-pay-later checkout and the risk decision that approves it",
           "width": 1600,
           "height": 1000
@@ -1526,7 +1526,7 @@
         "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
         "tier": 3,
         "cover": {
-          "src": "/projects/portfolio-cv-next/hero.webp",
+          "src": "/projects/portfolio-cv-next/cover-03e2f69e.webp",
           "alt": "jsburbano.dev home page in dark theme — on desktop and on mobile",
           "width": 1600,
           "height": 1000
@@ -1652,7 +1652,7 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/cheaf-marketplace-mobile/hero.webp",
+          "src": "/projects/cheaf-marketplace-mobile/cover-34d333b9.webp",
           "alt": "Sketch of the marketplace app and its critical path, with the idempotent payment highlighted",
           "width": 1600,
           "height": 1000

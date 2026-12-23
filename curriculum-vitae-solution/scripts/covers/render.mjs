@@ -2,12 +2,16 @@
  * Genera las portadas de los casos: `node scripts/covers/render.mjs [slug…]`.
  *
  * Cada portada es una escena en `template.html` con pantallas reales de
- * `sources/`. Sale a `public/projects/<slug>/hero.webp` (1600×1000).
+ * `sources/`. Sale a `public/projects/<slug>/cover-<hash>.webp` (1600×1000) y
+ * actualiza `cover.src` en los dos archivos de contenido. El hash va en el
+ * nombre porque el optimizador de imágenes cachea por URL: con un nombre fijo,
+ * una portada nueva seguiría saliendo vieja.
  * Necesita Google Chrome instalado (playwright-core usa el canal "chrome").
  */
 import { chromium } from "playwright-core";
 import sharp from "sharp";
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,13 +19,21 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 const src = (f) => "data:image/webp;base64," + readFileSync(join(here, "sources", f)).toString("base64");
 
-/** Pantalla de escritorio que sale por abajo + teléfono delante, a la derecha. */
-function stage(slug, glow = [80, 16]) {
+/*
+ * Composición única: todo apoya en la misma línea de suelo (FLOOR).
+ * MacBook a la izquierda y teléfono delante, a la derecha, solapando la
+ * esquina del portátil. Mismas medidas en todas las portadas.
+ */
+const FLOOR = 850;
+const LAPTOP = { x: 120, w: 1180 }; // tapa 1040 × 666 + base 20 → arriba en y=164
+const PHONE = { x: 1176, w: 284, h: 600 };
+
+function stage(slug, glow = [80, 16], files = {}) {
   return {
     glow,
     elements: [
-      { type: "screen", src: src(`${slug}-screen.webp`), x: 110, y: 220, w: 1180, h: 738 },
-      { type: "phone", src: src(`${slug}-phone.webp`), x: 1150, y: 270, w: 312, h: 676, z: 3, statusBar: true },
+      { type: "laptop", src: src(files.screen ?? `${slug}-screen.webp`), x: LAPTOP.x, y: FLOOR - 686, w: LAPTOP.w, z: 1, floor: FLOOR, pos: files.pos },
+      { type: "phone", src: src(files.phone ?? `${slug}-phone.webp`), x: PHONE.x, y: FLOOR - PHONE.h, w: PHONE.w, h: PHONE.h, z: 3, statusBar: files.statusBar ?? true, floor: FLOOR },
     ],
   };
 }
@@ -42,18 +54,13 @@ const node = (x, y, label, sub, on = false) =>
   }</div>`;
 
 const covers = {
-  "mesa-lista": {
-    glow: [76, 14],
-    elements: [
-      { type: "screen", src: src("mesa-lista-kds.webp"), x: 90, y: 200, w: 1180, h: 664, pos: "top left" },
-      { type: "phone", src: src("mesa-lista-phone.webp"), x: 1130, y: 250, w: 330, h: 720, z: 3, statusBar: true },
-    ],
-  },
+  "mesa-lista": stage("mesa-lista", [76, 14], { screen: "mesa-lista-kds.webp", phone: "mesa-lista-phone.webp", pos: "top left" }),
   "tatami-pass": {
-    glow: [72, 12],
+    glow: [70, 12],
     elements: [
-      { type: "card", src: src("tatami-credential.webp"), x: 330, y: 130, w: 500, h: 750, rot: -7, z: 2 },
-      { type: "phone", src: src("tatami-phone-ok.webp"), x: 930, y: 200, w: 340, h: 760, z: 3, island: false },
+      // Credencial y scanner de pie sobre el mismo suelo, sin giros.
+      { type: "card", src: src("tatami-credential.webp"), x: 403, y: FLOOR - 660, w: 440, h: 660, z: 2, floor: FLOOR },
+      { type: "phone", src: src("tatami-phone-ok.webp"), x: 913, y: FLOOR - PHONE.h, w: PHONE.w, h: PHONE.h, z: 3, island: false, floor: FLOOR },
     ],
   },
   "multi-agent-product-system": {
@@ -96,7 +103,7 @@ const covers = {
         w: 1600,
         h: 1000,
         html:
-          `<div class="phone shadow" style="position:absolute;left:250px;top:150px;width:350px;height:740px">
+          `<div class="phone shadow" style="position:absolute;left:250px;top:150px;width:330px;height:700px">
             <div class="glass" style="background:#0b0b0b;padding:64px 22px 22px">
               <div class="island"></div>
               <div class="skel" style="height:44px;border-radius:22px;margin-bottom:22px"></div>
@@ -138,7 +145,7 @@ const covers = {
         w: 1600,
         h: 1000,
         html:
-          `<div class="screen shadow" style="position:absolute;left:150px;top:200px;width:560px;height:640px;padding:44px;background:#0d0d0d">
+          `<div class="screen shadow" style="position:absolute;left:150px;top:210px;width:560px;height:640px;padding:44px;background:#0d0d0d">
             <div class="skel" style="height:16px;width:40%"></div>
             <div class="skel" style="height:44px;width:70%;margin-top:18px;background:#262626"></div>
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px">
@@ -193,9 +200,20 @@ for (const slug of slugs) {
   });
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
   const png = await page.screenshot({ type: "png" });
-  const out = join(root, "public", "projects", slug, "hero.webp");
-  mkdirSync(dirname(out), { recursive: true });
-  await sharp(png).webp({ quality: 84 }).toFile(out);
+  const webp = await sharp(png).webp({ quality: 84 }).toBuffer();
+  const name = `cover-${createHash("sha256").update(webp).digest("hex").slice(0, 8)}.webp`;
+  const dir = join(root, "public", "projects", slug);
+  mkdirSync(dir, { recursive: true });
+  for (const f of readdirSync(dir)) if (/^(hero|cover)(-[0-9a-f]+)?\.webp$/.test(f) && f !== name) unlinkSync(join(dir, f));
+  writeFileSync(join(dir, name), webp);
+  for (const file of ["cv-copy.json", "cv-copy.en.json"]) {
+    const path = join(root, "src", "data", file);
+    const data = JSON.parse(readFileSync(path, "utf8"));
+    for (const p of [...data.projects.web, ...data.projects.mobile]) {
+      if (p.slug === slug && p.cover) p.cover = { ...p.cover, src: `/projects/${slug}/${name}`, width: 1600, height: 1000 };
+    }
+    writeFileSync(path, JSON.stringify(data, null, 2) + "\n");
+  }
   console.log("✓", slug);
 }
 await browser.close();

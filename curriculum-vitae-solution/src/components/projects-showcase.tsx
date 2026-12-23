@@ -44,13 +44,17 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: DUR_BASE, delay: Math.min(index * STAGGER, 0.35), ease }}
-      className={`group relative flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] ${
+      className={`group relative flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-[translate,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-[var(--accent)]/30 hover:shadow-pack motion-reduce:hover:translate-y-0 ${
         project.featured && index === 0 ? "sm:col-span-2" : ""
       }`}
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100"
         style={{ background: SPOTLIGHT_GRADIENT }}
+        aria-hidden
+      />
+      <span
+        className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-0 transition duration-700 group-hover:opacity-70"
         aria-hidden
       />
       <Link
@@ -67,6 +71,7 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
         {project.cover && (
           <CaseImageFrame
             variant="cover"
+            transitionName={`cover-${project.slug}`}
             image={project.cover}
             sizes={project.featured && index === 0 ? "(min-width: 1024px) 960px, 100vw" : "(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"}
             className="-mx-6 -mt-6 mb-7 border-b border-[var(--border)] sm:-mx-8 sm:-mt-8"

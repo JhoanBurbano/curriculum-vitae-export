@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import "../globals.css";
 import { fontVariables } from "../fonts";
@@ -83,7 +84,10 @@ export default async function RootLayout({
             <MotionProvider>
               <ClarityProvider>
                 <SiteNav />
-                <main className="flex flex-1 flex-col">{children}</main>
+                {/* Fundido corto entre páginas (ver globals.css). */}
+                <ViewTransition>
+                  <main className="flex flex-1 flex-col">{children}</main>
+                </ViewTransition>
                 <SiteFooter lang={lang} />
               </ClarityProvider>
             </MotionProvider>

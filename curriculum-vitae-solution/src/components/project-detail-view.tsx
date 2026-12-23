@@ -189,6 +189,7 @@ export function ProjectDetailView({
         {project.cover && (
           <CaseImageFrame
             variant="cover"
+            transitionName={`cover-${project.slug}`}
             image={project.cover}
             sizes="(min-width: 1024px) 960px, 100vw"
             priority

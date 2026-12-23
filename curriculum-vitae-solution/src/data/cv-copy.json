@@ -419,7 +419,7 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/mesa-lista/hero.webp",
+          "src": "/projects/mesa-lista/cover-2df3eeed.webp",
           "alt": "La pantalla de cocina de Mesa Lista con pedidos por mesa, y la app del mesero armando un menú del día",
           "width": 1600,
           "height": 1000
@@ -519,7 +519,7 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/tatami-pass/hero.webp",
+          "src": "/projects/tatami-pass/cover-68c215e8.webp",
           "alt": "Credencial impresa del Campeonato Nacional junto al scanner de puerta que la valida en verde",
           "width": 1600,
           "height": 1000
@@ -686,7 +686,7 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/multi-agent-product-system/hero.webp",
+          "src": "/projects/multi-agent-product-system/cover-5d1f9d27.webp",
           "alt": "Un orquestador reparte el trabajo entre agentes de producto, diseño, ingeniería y QA; una persona aprueba antes de producción",
           "width": 1600,
           "height": 1000
@@ -799,7 +799,7 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/academy-manager/hero.webp",
+          "src": "/projects/academy-manager/cover-93068fdf.webp",
           "alt": "Landing de Mi Academia: “El sistema operativo de tu academia”, con métricas de uso — en escritorio y en el celular",
           "width": 1600,
           "height": 1000
@@ -914,7 +914,7 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/fintru/hero.webp",
+          "src": "/projects/fintru/cover-344df954.webp",
           "alt": "Landing de Fintru con el mensaje principal y la lista de espera — en escritorio y en el celular",
           "width": 1600,
           "height": 1000
@@ -1139,7 +1139,7 @@
         "tier": 3,
         "spotlight": false,
         "cover": {
-          "src": "/projects/caucana-taekwondo/hero.webp",
+          "src": "/projects/caucana-taekwondo/cover-4f03ac65.webp",
           "alt": "Home de la Academia Caucana de Taekwon-Do con estudiantes, logros y reserva de clase — en escritorio y en el celular",
           "width": 1600,
           "height": 1000
@@ -1282,7 +1282,7 @@
         "spotlight": false,
         "tier": 3,
         "cover": {
-          "src": "/projects/team-black/hero.webp",
+          "src": "/projects/team-black/cover-8ff69803.webp",
           "alt": "Landing de TEAM BLACK: “El boxeo no se mira, se entrena” — en escritorio y en el celular",
           "width": 1600,
           "height": 1000
@@ -1332,7 +1332,7 @@
         "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/sportiva/hero.webp",
+          "src": "/projects/sportiva/cover-619436e9.webp",
           "alt": "Landing de Sportiva con el mockup de la app — en escritorio y en el celular",
           "width": 1600,
           "height": 1000
@@ -1382,7 +1382,7 @@
         "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/movelo/hero.webp",
+          "src": "/projects/movelo/cover-d30c7f2f.webp",
           "alt": "Landing de Movelo: entregas más rápidas para comercios — en escritorio y en el celular",
           "width": 1600,
           "height": 1000
@@ -1433,7 +1433,7 @@
         "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
         "tier": 3,
         "cover": {
-          "src": "/projects/lingoquesto-case/hero.webp",
+          "src": "/projects/lingoquesto-case/cover-ba75196e.webp",
           "alt": "Pantalla de acceso de LingoQuesto — en escritorio y en el celular",
           "width": 1600,
           "height": 1000
@@ -1489,7 +1489,7 @@
         ],
         "tier": 2,
         "cover": {
-          "src": "/projects/checkout-riesgo-aplazo/hero.webp",
+          "src": "/projects/checkout-riesgo-aplazo/cover-dc539211.webp",
           "alt": "Esquema de un checkout de compra en cuotas y la decisión de riesgo que lo aprueba",
           "width": 1600,
           "height": 1000
@@ -1526,7 +1526,7 @@
         "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
         "tier": 3,
         "cover": {
-          "src": "/projects/portfolio-cv-next/hero.webp",
+          "src": "/projects/portfolio-cv-next/cover-03e2f69e.webp",
           "alt": "Home de jsburbano.dev en tema oscuro — en escritorio y en el celular",
           "width": 1600,
           "height": 1000
@@ -1652,7 +1652,7 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/cheaf-marketplace-mobile/hero.webp",
+          "src": "/projects/cheaf-marketplace-mobile/cover-34d333b9.webp",
           "alt": "Esquema de la app de marketplace y su camino crítico, con el pago idempotente resaltado",
           "width": 1600,
           "height": 1000

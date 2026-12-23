@@ -79,6 +79,7 @@ export function FlagshipCases({ projects, lang }: { projects: ProjectWithKind[];
             {p.cover && (
               <CaseImageFrame
                 variant="cover"
+                transitionName={`cover-${p.slug}`}
                 image={p.cover}
                 sizes="(min-width: 1024px) 360px, 100vw"
                 className="hidden self-center rounded-2xl border border-[var(--border)] lg:block"

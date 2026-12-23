@@ -53,6 +53,25 @@
   .phone .glass { position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #000; }
   .phone .island { position: absolute; top: 12px; left: 50%; width: 92px; height: 26px; transform: translateX(-50%); border-radius: 20px; background: #000; z-index: 2; }
 
+
+  /* MacBook: tapa con bisel negro fino y base de aluminio oscuro más ancha. */
+  .laptop .lid { position: absolute; top: 0; border-radius: 22px 22px 6px 6px; padding: 16px 16px 20px;
+    background: #0b0b0c; border: 1px solid rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .laptop .lid .cam { position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #1d1d1f; }
+  .laptop .lid .glass { position: relative; width: 100%; height: 100%; border-radius: 6px; overflow: hidden; background: #000; }
+  .laptop .lid .glass::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 32%); }
+  .laptop .base { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; border-radius: 3px 3px 18px 18px;
+    background: linear-gradient(to bottom, #3a3a3d 0%, #222225 35%, #121214 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 30px 60px -10px rgba(0,0,0,.9); }
+  .laptop .base::before { content: ""; position: absolute; top: 0; left: 50%; width: 170px; height: 7px; margin-left: -85px;
+    border-radius: 0 0 9px 9px; background: linear-gradient(#141416, #1f1f22); }
+
+  /* Sombra de contacto: todo apoya en el mismo suelo (línea base común). */
+  .contact { position: absolute; height: 40px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.95), transparent 70%); filter: blur(8px); }
+
   .card { border-radius: 22px; overflow: hidden; background: #fff; }
 
   /* Reflejo lima bajo la escena: el único color de marca fuera de las pantallas. */
@@ -91,12 +110,20 @@
       <div class="grid"></div>`;
     for (const e of cfg.elements) {
       const d = document.createElement("div");
-      d.className = "el " + (e.type === "html" ? "" : e.type + " shadow");
+      d.className = "el " + (e.type === "html" ? "" : e.type + (e.type === "laptop" ? "" : " shadow"));
       Object.assign(d.style, {
         left: e.x + "px", top: e.y + "px", width: e.w + "px", height: e.h ? e.h + "px" : "auto",
         transform: `rotate(${e.rot ?? 0}deg)`, zIndex: e.z ?? 1, opacity: e.opacity ?? 1,
       });
-      if (e.type === "phone") {
+      if (e.type === "laptop") {
+        // Tapa centrada sobre una base 6 % más ancha a cada lado; la pantalla es 16:10.
+        const inset = Math.round(e.w * 0.06);
+        const lidW = e.w - inset * 2;
+        const lidH = Math.round((lidW - 32) / 1.6) + 36;
+        d.style.height = lidH + 20 + "px";
+        d.innerHTML = `<div class="lid" style="left:${inset}px;width:${lidW}px;height:${lidH}px"><span class="cam"></span>
+          <div class="glass"><img src="${e.src}" style="object-position:${e.pos ?? "top center"}"></div></div><div class="base"></div>`;
+      } else if (e.type === "phone") {
         // statusBar: capturas de página sin barra de estado; se la damos para que la isla no tape el logo.
         const bar = e.statusBar ? '<div style="height:48px;background:#000"></div>' : "";
         d.innerHTML = `<div class="glass">${e.island === false ? "" : '<div class="island"></div>'}${bar}<img src="${e.src}" style="height:${e.statusBar ? "calc(100% - 48px)" : "100%"}"></div>`;
@@ -106,6 +133,12 @@
         d.innerHTML = `<img src="${e.src}" style="object-position:${e.pos ?? "top center"}">`;
       }
       stage.appendChild(d);
+      if (e.floor) {
+        const c = document.createElement("div");
+        c.className = "contact";
+        Object.assign(c.style, { left: e.x + e.w * 0.04 + "px", width: e.w * 0.92 + "px", top: e.floor - 22 + "px", zIndex: (e.z ?? 1) - 1 });
+        stage.appendChild(c);
+      }
     }
     stage.insertAdjacentHTML("beforeend", `<div class="floor"></div>
       <svg class="grain" width="1600" height="1000"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>

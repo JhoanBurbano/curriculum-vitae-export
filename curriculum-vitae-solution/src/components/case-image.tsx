@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 import type { CaseImage } from "@/types/cv";
 
 /**
@@ -20,16 +21,19 @@ export function CaseImageFrame({
   priority = false,
   className = "",
   variant = "frame",
+  transitionName,
 }: {
   image: CaseImage;
   sizes: string;
   priority?: boolean;
   className?: string;
   variant?: "frame" | "cover";
+  /** Nombre de View Transition compartido entre la card y la cabecera del caso. Único por página. */
+  transitionName?: string;
 }) {
   if (variant === "cover") {
-    return (
-      <figure className={`relative overflow-hidden bg-black ${className}`}>
+    const figure = (
+      <figure className={`shine relative overflow-hidden bg-black ${className}`}>
         <Image
           src={image.src}
           alt={image.alt}
@@ -40,6 +44,13 @@ export function CaseImageFrame({
           className="h-auto w-full transition duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </figure>
+    );
+    return transitionName ? (
+      <ViewTransition name={transitionName} share="cover-morph" default="none">
+        {figure}
+      </ViewTransition>
+    ) : (
+      figure
     );
   }
   // Vertical = captura de móvil: marco de teléfono, no de navegador.
