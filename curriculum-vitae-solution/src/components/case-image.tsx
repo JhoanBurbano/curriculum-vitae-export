@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ViewTransition } from "react";
 import type { CaseImage } from "@/types/cv";
+import { CoverVideo } from "./cover-video";
 
 /**
  * Imagen de un caso.
@@ -22,6 +23,7 @@ export function CaseImageFrame({
   className = "",
   variant = "frame",
   transitionName,
+  videoSize = "small",
 }: {
   image: CaseImage;
   sizes: string;
@@ -30,6 +32,8 @@ export function CaseImageFrame({
   variant?: "frame" | "cover";
   /** Nombre de View Transition compartido entre la card y la cabecera del caso. Único por página. */
   transitionName?: string;
+  /** Qué versión del video usar: la ligera (cards) o la completa (cabecera del caso). */
+  videoSize?: "small" | "large";
 }) {
   if (variant === "cover") {
     const figure = (
@@ -41,8 +45,12 @@ export function CaseImageFrame({
           height={image.height}
           sizes={sizes}
           priority={priority}
+          quality={90}
           className="h-auto w-full transition duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
+        {image.video && (
+          <CoverVideo src={(videoSize === "small" && image.videoSmall) || image.video} eager={priority} label={image.alt} />
+        )}
       </figure>
     );
     return transitionName ? (
@@ -53,13 +61,21 @@ export function CaseImageFrame({
       figure
     );
   }
-  // Vertical = captura de móvil: marco de teléfono, no de navegador.
-  if (image.height > image.width) {
+  // Vertical y angosta (proporción de celular): marco de teléfono.
+  if (image.width / image.height < 0.56) {
     return (
       <figure
         className={`overflow-hidden rounded-[1.75rem] border-[6px] border-[var(--fg)]/85 bg-[var(--bg)] shadow-form ${className}`}
       >
-        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} className="h-auto w-full" />
+        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} quality={90} className="h-auto w-full" />
+      </figure>
+    );
+  }
+  // Vertical y ancha (una pieza impresa, como una credencial): sin marco de dispositivo.
+  if (image.height > image.width) {
+    return (
+      <figure className={`overflow-hidden rounded-2xl border border-[var(--border)] shadow-form ${className}`}>
+        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} quality={90} className="h-auto w-full" />
       </figure>
     );
   }
@@ -77,6 +93,7 @@ export function CaseImageFrame({
         height={image.height}
         sizes={sizes}
         priority={priority}
+        quality={90}
         className="h-auto w-full"
       />
     </figure>

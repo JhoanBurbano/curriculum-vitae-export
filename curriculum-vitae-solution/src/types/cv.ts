@@ -37,6 +37,10 @@ export interface CaseImage {
   alt: string;
   width: number;
   height: number;
+  /** Portada en video (loop sin audio, 1600×1000); `src` es su póster. */
+  video?: string;
+  /** La misma portada a 960×600, para las cards. */
+  videoSmall?: string;
 }
 
 export interface CvProject {

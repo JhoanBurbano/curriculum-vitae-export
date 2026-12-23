@@ -72,6 +72,22 @@
   .contact { position: absolute; height: 40px; border-radius: 50%;
     background: radial-gradient(ellipse at center, rgba(0,0,0,.95), transparent 70%); filter: blur(8px); }
 
+
+  /* Video: la página se desplaza dentro de la pantalla bajo una barra fija. */
+  .glass .scroller { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+  .glass img { display: block; width: 100%; }
+  .glass .scroller img { height: auto !important; object-fit: initial; }
+  .glass .bar { position: absolute; left: 0; right: 0; top: 0; z-index: 2; }
+  .glass .bar img { height: auto !important; }
+  .glass .state { position: absolute; inset: 0; opacity: 0; }
+  .glass .state:first-child { opacity: 1; }
+  .glass .state img { object-fit: cover; object-position: top center; }
+  .statusbar { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: #000; z-index: 3;
+    color: #fff; font: 600 15px/40px -apple-system, "SF Pro Text", sans-serif; padding: 0 30px; display: flex; justify-content: space-between; }
+  .statusbar i { font-style: normal; letter-spacing: 1px; font-size: 12px; }
+  .sweep { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.10) 50%, transparent 60%); transform: translateX(-120%); }
+
   .card { border-radius: 22px; overflow: hidden; background: #fff; }
 
   /* Reflejo lima bajo la escena: el único color de marca fuera de las pantallas. */
@@ -98,6 +114,21 @@
 <div id="stage"></div>
 <script>
   // window.COVER lo inyecta render.mjs: { glow: [x%, y%], elements: [...] }.
+  // Contenido de una pantalla: imagen fija, página con scroll (+ barra fija) o varios estados.
+  function screenContent(e) {
+    const top = e.statusBar ? '<div class="statusbar"><span>9:41</span><i>●●● ▮</i></div>' : "";
+    const pad = e.statusBar ? "top:40px;" : "";
+    if (e.scroll) {
+      return `${top}<div style="position:absolute;inset:0;${pad}overflow:hidden">
+        <div class="scroller"><img src="${e.scroll}"></div>
+        ${e.header ? `<div class="bar"><img src="${e.header}"></div>` : ""}</div><div class="sweep"></div>`;
+    }
+    if (e.states) {
+      return `${top}<div style="position:absolute;inset:0;${pad}">${e.states.map((s) => `<div class="state"><img src="${s}"></div>`).join("")}</div><div class="sweep"></div>`;
+    }
+    return null;
+  }
+
   function render(cfg) {
     const stage = document.getElementById("stage");
     const [gx, gy] = cfg.glow ?? [78, 18];
@@ -121,8 +152,11 @@
         const lidW = e.w - inset * 2;
         const lidH = Math.round((lidW - 32) / 1.6) + 36;
         d.style.height = lidH + 20 + "px";
+        const inner = screenContent(e) ?? `<img src="${e.src}" style="object-position:${e.pos ?? "top center"}">`;
         d.innerHTML = `<div class="lid" style="left:${inset}px;width:${lidW}px;height:${lidH}px"><span class="cam"></span>
-          <div class="glass"><img src="${e.src}" style="object-position:${e.pos ?? "top center"}"></div></div><div class="base"></div>`;
+          <div class="glass">${inner}</div></div><div class="base"></div>`;
+      } else if (e.type === "phone" && (e.scroll || e.states)) {
+        d.innerHTML = `<div class="glass">${e.island === false ? "" : '<div class="island" style="z-index:5"></div>'}${screenContent(e)}</div>`;
       } else if (e.type === "phone") {
         // statusBar: capturas de página sin barra de estado; se la damos para que la isla no tape el logo.
         const bar = e.statusBar ? '<div style="height:48px;background:#000"></div>' : "";
@@ -145,6 +179,80 @@
       <div class="vignette"></div>`);
   }
   if (window.COVER) render(window.COVER);
+
+  /*
+   * Animación del video, toda con Web Animations y en pausa: video.mjs fija
+   * currentTime cuadro a cuadro, así que el resultado es exacto y el loop cierra.
+   * T = duración del loop en ms.
+   */
+  window.animate_ = async function (T) {
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
+    const ease = "cubic-bezier(.65,0,.35,1)";
+    let k = 0;
+    for (const sc of document.querySelectorAll(".scroller")) {
+      const view = sc.parentElement.clientHeight;
+      const max = Math.max(0, sc.scrollHeight - view);
+      const a = Math.min(max, view * 0.9), b = Math.min(max, view * 2.1);
+      const o = k++ * 0.04; // el teléfono va un poco detrás del portátil
+      sc.animate(
+        [
+          { offset: 0, transform: "translateY(0)", easing: ease },
+          { offset: 0.1 + o, transform: "translateY(0)", easing: ease },
+          { offset: 0.3 + o, transform: `translateY(${-a}px)`, easing: ease },
+          { offset: 0.42 + o, transform: `translateY(${-a}px)`, easing: ease },
+          { offset: 0.62 + o, transform: `translateY(${-b}px)`, easing: ease },
+          { offset: 0.74 + o, transform: `translateY(${-b}px)`, easing: ease },
+          { offset: 0.96, transform: "translateY(0)" },
+          { offset: 1, transform: "translateY(0)" },
+        ],
+        { duration: T, iterations: Infinity },
+      );
+    }
+    for (const group of document.querySelectorAll(".glass > div:has(> .state)")) {
+      const states = [...group.children];
+      const n = states.length;
+      const f = 0.04;
+      states.forEach((st, i) => {
+        if (n < 2) return;
+        const s0 = i / n, s1 = (i + 1) / n;
+        const frames = i === 0
+          ? [[0, 1], [s1 - f, 1], [s1, 0], [1 - f, 0], [1, 1]]
+          : [[0, 0], [s0 - f, 0], [s0, 1], [s1 - f, 1], [s1, 0]].concat(s1 < 1 ? [[1, 0]] : []);
+        st.animate(frames.map(([offset, opacity]) => ({ offset, opacity })), { duration: T, iterations: Infinity });
+      });
+    }
+    // Un destello cruza cada pantalla una vez por vuelta.
+    document.querySelectorAll(".sweep").forEach((sw, i) =>
+      sw.animate(
+        [{ offset: 0, transform: "translateX(-120%)" }, { offset: 0.05 + i * 0.02, transform: "translateX(-120%)", easing: ease }, { offset: 0.17 + i * 0.02, transform: "translateX(120%)" }, { offset: 1, transform: "translateX(120%)" }],
+        { duration: T, iterations: Infinity },
+      ),
+    );
+    // Cámara: respiración lenta que vuelve al punto de partida.
+    const els = [...document.querySelectorAll("#stage > .el, #stage > .contact")];
+    const cam = [];
+    for (let i = 0; i <= 12; i++) {
+      const p = i / 12, s = 1 + 0.025 * (1 - Math.cos(2 * Math.PI * p)) / 2, y = -10 * (1 - Math.cos(2 * Math.PI * p)) / 2;
+      cam.push({ offset: p, transform: `translateY(${y}px) scale(${s})` });
+    }
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "position:absolute;inset:0;transform-origin:50% 85%";
+    els.forEach((el) => wrap.appendChild(el));
+    document.getElementById("stage").insertBefore(wrap, document.querySelector("#stage > .floor"));
+    wrap.animate(cam, { duration: T, iterations: Infinity });
+    // Luz: el foco lima respira un poco.
+    document.querySelector(".light")?.animate([{ opacity: 1 }, { opacity: 0.8 }, { opacity: 1 }], { duration: T, iterations: Infinity });
+    // Diagramas: los nodos encendidos laten y los trazos activos fluyen.
+    document.querySelectorAll(".node.on, .core").forEach((n) =>
+      n.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.35)" }, { filter: "brightness(1)" }], { duration: T / 3, iterations: Infinity }),
+    );
+    document.querySelectorAll("svg path").forEach((p) => {
+      p.setAttribute("stroke-dasharray", p.getAttribute("stroke-dasharray") ?? "10 14");
+      p.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -240 }], { duration: T, iterations: Infinity });
+    });
+    document.getAnimations().forEach((an) => an.pause());
+  };
+  window.seek_ = (ms) => document.getAnimations().forEach((an) => (an.currentTime = ms));
 </script>
 </body>
 </html>

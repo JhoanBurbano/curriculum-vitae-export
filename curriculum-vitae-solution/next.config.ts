@@ -36,6 +36,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  images: {
+    // 90 para las portadas y la galería de los casos (capturas con texto fino,
+    // que a 75 se ven sucias); 75 para el resto. AVIF primero: pesa menos.
+    qualities: [75, 90],
+    formats: ["image/avif", "image/webp"],
+  },
   // La raíz de la app es `app/[lang]` (dos idiomas): no hay un layout raíz único
   // con el que componer el 404 de URLs que no coinciden con nada.
   experimental: {
