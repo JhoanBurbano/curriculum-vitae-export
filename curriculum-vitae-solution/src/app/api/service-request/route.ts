@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getCv } from "@/lib/cv";
+import { clientIp, fetchWithTimeout, isHoneypotFilled, isTooFast, rateLimit } from "@/lib/server/guard";
 
 /**
  * Recepción de solicitudes de servicio.
@@ -21,7 +22,7 @@ import { getCv } from "@/lib/cv";
  * mientras no haya credenciales configuradas.
  */
 
-const bodySchema = z.object({
+export const bodySchema = z.object({
   serviceId: z.string().min(1),
   name: z.string().min(2).max(120),
   email: z.string().email().max(200),
@@ -54,7 +55,7 @@ async function sendWithResend(lead: Lead): Promise<boolean> {
   const to = process.env.LEADS_TO_EMAIL;
   if (!key || !to) return false;
 
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetchWithTimeout("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -73,7 +74,7 @@ async function sendWithWebhook(lead: Lead): Promise<boolean> {
   const url = process.env.LEADS_WEBHOOK_URL;
   if (!url) return false;
 
-  const res = await fetch(url, {
+  const res = await fetchWithTimeout(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ kind: "service-request", ...lead, text: renderText(lead) }),
@@ -89,6 +90,20 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ error: "JSON inválido" }, { status: 400 });
   }
+
+  if (!rateLimit(`service-request:${clientIp(req)}`)) {
+    return Response.json({ error: "Demasiadas solicitudes. Intenta en unos minutos.", code: "rate_limited" }, { status: 429 });
+  }
+
+  if (json && typeof json === "object") {
+    const body = json as Record<string, unknown>;
+    // Un bot recibe un 200 sin entregar nada: no se le da señal para reintentar.
+    if (isHoneypotFilled(body)) return Response.json({ ok: true });
+    if (isTooFast(body)) {
+      return Response.json({ error: "Envío demasiado rápido. Revisa los datos y vuelve a enviar.", code: "too_fast" }, { status: 429 });
+    }
+  }
+
 
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) {

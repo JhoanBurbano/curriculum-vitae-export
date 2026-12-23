@@ -5,7 +5,7 @@ import { PageMotion } from "@/providers/page-motion";
 import { PostBody } from "@/components/blog/post-body";
 import { PostCard } from "@/components/blog/post-card";
 import { SubscribeForm } from "@/components/blog/subscribe-form";
-import { getCv } from "@/lib/cv";
+import { getCv, getSiteUrl } from "@/lib/cv";
 import { formatPostDate, getAllPosts, getPostBySlug, getReadingMinutes, getRelatedPosts } from "@/lib/blog";
 import { TOPIC_LABELS } from "@/types/blog";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -52,9 +52,9 @@ export default async function BlogPostPage({ params }: Props) {
     description: post.summary,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    author: { "@type": "Person", name: author, url: c.seo.siteUrl },
+    author: { "@type": "Person", name: author, url: getSiteUrl() },
     keywords: post.topics.map((t) => TOPIC_LABELS[t]),
-    mainEntityOfPage: `${c.seo.siteUrl.replace(/\/$/, "")}/blog/${post.slug}`,
+    mainEntityOfPage: `${getSiteUrl()}/blog/${post.slug}`,
   };
 
   return (

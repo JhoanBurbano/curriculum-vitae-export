@@ -1,4 +1,4 @@
-import { getCv } from "@/lib/cv";
+import { getCv, getSiteUrl } from "@/lib/cv";
 
 function JsonLd({ payload }: { payload: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(payload) }} />;
@@ -26,8 +26,8 @@ export function JsonLdPerson() {
         "@type": "Person",
         name,
         jobTitle: c.header.role ?? "AI Product Engineer",
-        url: c.seo.siteUrl,
-        image: `${c.seo.siteUrl.replace(/\/$/, "")}${c.header.image}`,
+        url: getSiteUrl(),
+        image: `${getSiteUrl()}${c.header.image}`,
         email,
         sameAs: c.footerLinks.map((f) => f.url),
         knowsAbout: c.seo.keywords,
@@ -40,7 +40,7 @@ export function JsonLdPerson() {
 
 /** Breadcrumb (§28). `items` va de la raíz a la página actual. */
 export function JsonLdBreadcrumb({ items }: { items: Array<{ name: string; path: string }> }) {
-  const base = getCv().seo.siteUrl.replace(/\/$/, "");
+  const base = getSiteUrl();
   return (
     <JsonLd
       payload={{
@@ -72,7 +72,7 @@ export function JsonLdCase({
   year: string;
 }) {
   const c = getCv();
-  const base = c.seo.siteUrl.replace(/\/$/, "");
+  const base = getSiteUrl();
   const name = `${c.header.nameLine1} ${c.header.nameLine2}`.trim();
 
   return (
@@ -84,6 +84,8 @@ export function JsonLdCase({
         description,
         url: `${base}/projects/${slug}`,
         creator: { "@type": "Person", name, url: base, jobTitle: c.header.role },
+        author: { "@type": "Person", name, url: base },
+        image: `${base}/projects/${slug}/opengraph-image`,
         keywords: stack.join(", "),
         dateCreated: year,
         inLanguage: "es",

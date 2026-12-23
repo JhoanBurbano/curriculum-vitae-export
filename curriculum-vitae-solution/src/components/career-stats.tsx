@@ -72,7 +72,7 @@ export function CareerStats({ cv }: { cv: CvCopy }) {
   return (
     <section className="border-b border-[var(--border)] bg-[var(--surface)]/40">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
-        <Eyebrow tone="muted">Production experience</Eyebrow>
+        <Eyebrow tone="muted">Experiencia en producción</Eyebrow>
         <dl className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>

@@ -8,3 +8,6 @@ build
 .env.production.local
 .vercel
 .env*
+
+# Artefactos de compilación de TypeScript
+*.tsbuildinfo

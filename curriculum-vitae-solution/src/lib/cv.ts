@@ -8,6 +8,15 @@ export function getCv(): CvCopy {
 }
 
 /**
+ * URL pública del sitio, sin barra final. Una sola fuente para canonical,
+ * sitemap, robots, RSS y JSON-LD: `NEXT_PUBLIC_SITE_URL` y, si falta,
+ * `seo.siteUrl` del JSON.
+ */
+export function getSiteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? cv.seo.siteUrl).replace(/\/$/, "");
+}
+
+/**
  * Resumen para el sitio (español) con fallback al del CV (inglés).
  *
  * Son dos textos a propósito: el CV se lee en inglés porque su audiencia es

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { clientIp, fetchWithTimeout, isHoneypotFilled, isTooFast, rateLimit } from "@/lib/server/guard";
 
 /**
  * Suscripción al blog.
@@ -15,7 +16,7 @@ import { z } from "zod";
  * el webhook apunta a un proveedor real sin tocar el frontend.
  */
 
-const bodySchema = z.object({
+export const bodySchema = z.object({
   email: z.string().email().max(200),
   /** Desde qué post llegó, si aplica: dice qué tema convierte. */
   source: z.string().max(120).optional(),
@@ -28,6 +29,20 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ error: "JSON inválido" }, { status: 400 });
   }
+
+  if (!rateLimit(`subscribe:${clientIp(req)}`, 3)) {
+    return Response.json({ error: "Demasiados intentos. Prueba más tarde.", code: "rate_limited" }, { status: 429 });
+  }
+
+  if (json && typeof json === "object") {
+    const body = json as Record<string, unknown>;
+    // Un bot recibe un 200 sin entregar nada: no se le da señal para reintentar.
+    if (isHoneypotFilled(body)) return Response.json({ ok: true });
+    if (isTooFast(body)) {
+      return Response.json({ error: "Envío demasiado rápido. Revisa los datos y vuelve a enviar.", code: "too_fast" }, { status: 429 });
+    }
+  }
+
 
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) {
@@ -42,7 +57,7 @@ export async function POST(req: Request) {
 
   try {
     if (key && to) {
-      const res = await fetch("https://api.resend.com/emails", {
+      const res = await fetchWithTimeout("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -57,7 +72,7 @@ export async function POST(req: Request) {
     }
 
     if (webhook) {
-      const res = await fetch(webhook, {
+      const res = await fetchWithTimeout(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind: "subscribe", email, source, at }),

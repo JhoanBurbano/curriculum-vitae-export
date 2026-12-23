@@ -7,6 +7,7 @@ import { CaseDiagramView } from "@/components/case-diagram";
 import type { ProjectWithKind } from "@/lib/projects";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { CaseImageFrame } from "@/components/case-image";
 
 const ease = EASE_OUT_EXPO;
 
@@ -148,6 +149,10 @@ export function ProjectDetailView({
           </div>
         </motion.div>
 
+        {project.cover && (
+          <CaseImageFrame image={project.cover} sizes="(min-width: 768px) 720px, 100vw" priority className="mt-12" />
+        )}
+
         <div className="mt-16 space-y-14 border-t border-[var(--border)] pt-14">
           {project.overview && (
             <SectionBlock eyebrow={step()} title="Overview" delay={0.06}>
@@ -251,6 +256,17 @@ export function ProjectDetailView({
                 ))}
               </div>
             </SectionBlock>
+          )}
+
+          {project.gallery && project.gallery.length > 0 && (
+            <section>
+              <Eyebrow size="sm" weight="bold">Capturas</Eyebrow>
+              <div className="mt-6 flex flex-wrap justify-center gap-6 sm:justify-start">
+                {project.gallery.map((img) => (
+                  <CaseImageFrame key={img.src} image={img} sizes="220px" className="w-[220px]" />
+                ))}
+              </div>
+            </section>
           )}
 
           {/* El stack cierra, no abre. */}

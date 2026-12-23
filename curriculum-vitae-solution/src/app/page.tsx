@@ -46,7 +46,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <Eyebrow>Featured work</Eyebrow>
+            <Eyebrow>Casos destacados</Eyebrow>
             <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold sm:text-3xl">
               Cuatro casos que sostienen lo que digo
             </h2>
@@ -124,7 +124,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl space-y-10 border-t border-[var(--border)] px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Eyebrow>Writing</Eyebrow>
+            <Eyebrow>Escritos</Eyebrow>
             <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold sm:text-3xl">Últimas notas</h2>
           </div>
           <TextLink href="/blog" arrow>

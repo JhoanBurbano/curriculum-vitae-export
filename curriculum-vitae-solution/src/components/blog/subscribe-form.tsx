@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { clarityEvent } from "@/lib/analytics/clarity";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Message } from "@/components/ui/message";
+import { Honeypot } from "@/components/ui/honeypot";
 
 /**
  * Captura de email al pie del blog.
@@ -16,6 +17,11 @@ export function SubscribeForm({ source }: { source?: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [errMsg, setErrMsg] = useState("");
+  const [trap, setTrap] = useState("");
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -25,7 +31,7 @@ export function SubscribeForm({ source }: { source?: string }) {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), source: source ?? "blog" }),
+        body: JSON.stringify({ email: email.trim(), source: source ?? "blog", website: trap, startedAt: startedAt.current }),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { code?: string };
@@ -33,7 +39,11 @@ export function SubscribeForm({ source }: { source?: string }) {
         setErrMsg(
           data.code === "unconfigured"
             ? "La suscripción no está activa todavía. Puedes seguir el RSS mientras tanto."
-            : "No se pudo suscribir. Intenta de nuevo.",
+            : data.code === "rate_limited"
+              ? "Demasiados intentos. Prueba en unos minutos."
+              : data.code === "too_fast"
+                ? "Un segundo: vuelve a pulsar Suscribirme."
+              : "No se pudo suscribir. Intenta de nuevo.",
         );
         clarityEvent("subscribe_error");
         return;
@@ -59,7 +69,8 @@ export function SubscribeForm({ source }: { source?: string }) {
         promociones.
       </p>
 
-      <form onSubmit={onSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row">
+      <form onSubmit={onSubmit} className="relative mt-5 flex flex-col gap-3 sm:flex-row">
+        <Honeypot value={trap} onChange={setTrap} />
         <label htmlFor="subscribe-email" className="sr-only">
           Tu email
         </label>

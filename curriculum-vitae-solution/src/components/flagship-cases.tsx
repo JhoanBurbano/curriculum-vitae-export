@@ -1,6 +1,7 @@
 import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import type { ProjectWithKind } from "@/lib/projects";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { CaseImageFrame } from "@/components/case-image";
 
 /**
  * Casos flagship en la home (§8, §24).
@@ -25,7 +26,7 @@ export function FlagshipCases({ projects }: { projects: ProjectWithKind[] }) {
           <ClarityTrackedLink
             href={`/projects/${p.slug}`}
             clarityEventOnClick={`project_opened_${p.slug}`}
-            className="group grid gap-4 py-8 transition sm:grid-cols-[auto_1fr] sm:gap-8 sm:py-10"
+            className={`group grid gap-4 py-8 transition sm:gap-8 sm:py-10 ${p.cover ? "sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_300px]" : "sm:grid-cols-[auto_1fr]"}`}
           >
             <span className="font-[family-name:var(--font-display)] text-sm font-bold tabular-nums text-[var(--muted)] sm:pt-1">
               {String(i + 1).padStart(2, "0")}
@@ -71,6 +72,14 @@ export function FlagshipCases({ projects }: { projects: ProjectWithKind[] }) {
                 Ver el caso <span aria-hidden>&nbsp;→</span>
               </span>
             </div>
+
+            {p.cover && (
+              <CaseImageFrame
+                image={p.cover}
+                sizes="(min-width: 1024px) 300px, 100vw"
+                className="hidden self-center transition duration-500 group-hover:border-[var(--accent)]/40 lg:block"
+              />
+            )}
           </ClarityTrackedLink>
         </li>
       ))}

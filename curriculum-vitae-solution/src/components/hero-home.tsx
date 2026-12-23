@@ -37,9 +37,11 @@ export function HeroHome({ data }: { data: CvCopy }) {
             {h.nameLine1} {h.nameLine2}
           </motion.p>
 
+          {/* El h1 es el LCP: entra solo con desplazamiento, nunca desde opacity 0,
+              para que se pinte con el HTML y no espere a hidratar. */}
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ delay: 0.1, duration: 0.45 }}
             className="mt-3 font-[family-name:var(--font-display)] text-5xl font-bold uppercase leading-[0.95] tracking-tight text-[var(--fg)] sm:text-6xl md:text-7xl"
           >

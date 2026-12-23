@@ -32,6 +32,13 @@ export interface CaseDiagram {
   levels: Array<{ nodes: CaseDiagramNode[] }>;
 }
 
+export interface CaseImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface CvProject {
   slug: string;
   title: string;
@@ -78,6 +85,14 @@ export interface CvProject {
    * Ej.: { value: "-38%", label: "tiempo de onboarding" }
    */
   impact?: { value: string; label: string }[];
+  /**
+   * Captura principal del caso, servida desde `/public/projects/<slug>/`.
+   * Se muestra en la card y como cabecera del detalle. `alt` describe lo que
+   * se ve, no repite el título.
+   */
+  cover?: CaseImage;
+  /** Capturas adicionales para el detalle (pantallas clave, mobile, flujos). */
+  gallery?: CaseImage[];
 
   /* --- Plantilla estándar de case study (§23) ---------------------------- */
   /* Ninguno es obligatorio: el renderer omite la sección que no tiene datos,

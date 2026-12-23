@@ -586,7 +586,21 @@
           "Un servicio bien hecho es discovery pagado: Caucana me dio el problema que Academy Manager resuelve.",
           "Lo que se modela como regla sobrevive; lo que se resuelve en la UI se pierde en el siguiente rediseño."
         ],
-        "tier": 1
+        "tier": 1,
+        "cover": {
+          "src": "/projects/academy-manager/cover.webp",
+          "alt": "Landing de Mi Academia: “El sistema operativo de tu academia”, con métricas de uso",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/academy-manager/mobile.webp",
+            "alt": "Landing de Mi Academia: “El sistema operativo de tu academia”, con métricas de uso — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "fintru",
@@ -681,7 +695,21 @@
           "Product Engineering también es decidir qué NO construir — y defenderlo cuando las 20 métricas eran todas razonables.",
           "Validar la narrativa cuesta semanas; construir integraciones bancarias equivocadas cuesta meses."
         ],
-        "tier": 1
+        "tier": 1,
+        "cover": {
+          "src": "/projects/fintru/cover.webp",
+          "alt": "Landing de Fintru con el mensaje principal y la lista de espera",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/fintru/mobile.webp",
+            "alt": "Landing de Fintru con el mensaje principal y la lista de espera — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "boolgool",
@@ -886,7 +914,21 @@
           "De aquí salieron dos cosas distintas: un producto (Academy Manager) y una línea de servicio repetible (marca y landing para academias), que ya va por su tercer cliente con TEAM BLACK."
         ],
         "tier": 2,
-        "spotlight": true
+        "spotlight": true,
+        "cover": {
+          "src": "/projects/caucana-taekwondo/cover.webp",
+          "alt": "Home de la Academia Caucana de Taekwon-Do con estudiantes, logros y reserva de clase",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/caucana-taekwondo/mobile.webp",
+            "alt": "Home de la Academia Caucana de Taekwon-Do con estudiantes, logros y reserva de clase — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "team-black",
@@ -1009,7 +1051,21 @@
         "category": "Client",
         "featured": true,
         "spotlight": true,
-        "tier": 2
+        "tier": 2,
+        "cover": {
+          "src": "/projects/team-black/cover.webp",
+          "alt": "Landing de TEAM BLACK: “El boxeo no se mira, se entrena”",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/team-black/mobile.webp",
+            "alt": "Landing de TEAM BLACK: “El boxeo no se mira, se entrena” — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "million-real-estate",
@@ -1069,9 +1125,23 @@
           "Story de producto lista para growth loops",
           "Repo público de referencia"
         ],
-        "webUrl": "https://sportiva-git-main-jhoanburbanos-projects.vercel.app",
+        "webUrl": "https://sportiva-landing.vercel.app",
         "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
-        "tier": 3
+        "tier": 3,
+        "cover": {
+          "src": "/projects/sportiva/cover.webp",
+          "alt": "Landing de Sportiva con el mockup de la app",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/sportiva/mobile.webp",
+            "alt": "Landing de Sportiva con el mockup de la app — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "movelo",
@@ -1101,7 +1171,21 @@
         ],
         "webUrl": "https://movelo-landing.vercel.app",
         "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
-        "tier": 3
+        "tier": 3,
+        "cover": {
+          "src": "/projects/movelo/cover.webp",
+          "alt": "Landing de Movelo: entregas más rápidas para comercios",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/movelo/mobile.webp",
+            "alt": "Landing de Movelo: entregas más rápidas para comercios — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "lingoquesto-case",
@@ -1132,7 +1216,21 @@
         ],
         "webUrl": "https://lingoquesto-case.vercel.app",
         "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
-        "tier": 3
+        "tier": 3,
+        "cover": {
+          "src": "/projects/lingoquesto-case/cover.webp",
+          "alt": "Pantalla de acceso de LingoQuesto",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/lingoquesto-case/mobile.webp",
+            "alt": "Pantalla de acceso de LingoQuesto — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       },
       {
         "slug": "checkout-riesgo-aplazo",
@@ -1199,7 +1297,21 @@
         ],
         "webUrl": "https://www.jsburbano.dev",
         "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
-        "tier": 2
+        "tier": 2,
+        "cover": {
+          "src": "/projects/portfolio-cv-next/cover.webp",
+          "alt": "Home de jsburbano.dev en tema oscuro",
+          "width": 1440,
+          "height": 900
+        },
+        "gallery": [
+          {
+            "src": "/projects/portfolio-cv-next/mobile.webp",
+            "alt": "Home de jsburbano.dev en tema oscuro — vista móvil",
+            "width": 780,
+            "height": 1688
+          }
+        ]
       }
     ],
     "mobile": [

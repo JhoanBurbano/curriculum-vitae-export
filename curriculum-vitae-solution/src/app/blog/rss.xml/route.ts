@@ -1,4 +1,4 @@
-import { getCv } from "@/lib/cv";
+import { getCv, getSiteUrl } from "@/lib/cv";
 import { getAllPosts } from "@/lib/blog";
 import { TOPIC_LABELS } from "@/types/blog";
 
@@ -16,7 +16,7 @@ function escapeXml(s: string): string {
 
 export async function GET() {
   const c = getCv();
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? c.seo.siteUrl).replace(/\/$/, "");
+  const base = getSiteUrl();
   const author = `${c.header.nameLine1} ${c.header.nameLine2}`.trim();
   const posts = getAllPosts();
 

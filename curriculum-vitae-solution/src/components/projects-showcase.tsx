@@ -8,6 +8,7 @@ import { DUR_BASE, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Chip } from "@/components/ui/chip";
 import { Badge } from "@/components/ui/badge";
+import { CaseImageFrame } from "@/components/case-image";
 
 type FilterId = "all" | "featured" | "web" | "mobile" | "saas";
 
@@ -64,6 +65,13 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
           el.style.setProperty("--my", `${e.clientY - r.top}px`);
         }}
       >
+        {project.cover && (
+          <CaseImageFrame
+            image={project.cover}
+            sizes={project.featured && index === 0 ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
+            className="mb-6 transition duration-500 group-hover:border-[var(--accent)]/40"
+          />
+        )}
         <div className="flex flex-wrap items-center gap-2">
           {(project.category || project.kind) && (
             <Badge>
@@ -72,7 +80,7 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
           )}
           {project.featured && (
             <Badge variant="solid">
-              Featured
+              Destacado
             </Badge>
           )}
           <span className="ml-auto text-xs text-[var(--muted)]">{project.year}</span>

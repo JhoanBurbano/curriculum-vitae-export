@@ -1,0 +1,54 @@
+# Changelog
+
+## 2026-12-22 — Mejoras de conversión, rendimiento, seguridad y mantenimiento
+
+Rama `feat/portfolio-improvements`.
+
+### Casos de estudio
+- Capturas reales (escritorio + móvil) de 8 casos con sitio en vivo, en `public/projects/<slug>/`.
+  Se muestran en las cards de `/projects`, en los casos destacados de la home y en el detalle.
+  Las capturas verticales usan marco de teléfono; las horizontales, de navegador (`case-image.tsx`).
+- Nuevos campos `cover` y `gallery` en `CvProject`.
+- Imagen OG propia por caso (`/projects/[slug]/opengraph-image`), con la primera cifra de `impact` si existe.
+- Sportiva apunta a `sportiva-landing.vercel.app` en vez de a una preview de rama.
+
+### Rendimiento y accesibilidad
+- El HTML del servidor ya no llega con `opacity:0`: la entrada de página y el h1 del hero solo se desplazan.
+  Antes el LCP esperaba a hidratar y sin JS la página se veía vacía.
+- `<noscript>` que deja visibles las animaciones si no hay JavaScript.
+- `MotionConfig reducedMotion="user"`: se respeta `prefers-reduced-motion`.
+
+### Seguridad
+- Cabeceras globales en `next.config.ts`: CSP (sin nonce para no perder el render estático),
+  `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`.
+- Formularios (`/api/service-request`, `/api/subscribe`), en `lib/server/guard.ts`:
+  - honeypot `website`: el bot recibe 200 y no se entrega nada;
+  - envío en menos de 3 s: 429 `too_fast` (no se descarta en silencio; el form ofrece reintentar o mailto);
+  - rate limit por IP en memoria (5 solicitudes / 3 suscripciones cada 10 min, por instancia);
+  - `fetch` a Resend/webhook con timeout de 8 s.
+
+### Privacidad
+- Clarity solo se carga con consentimiento explícito (banner con Aceptar/Rechazar del mismo peso).
+  La elección se guarda en `localStorage` y se puede cambiar desde "Cookies" en el footer.
+  `ad_Storage` queda denegado siempre.
+
+### SEO
+- Una sola fuente para la URL del sitio: `getSiteUrl()` (`NEXT_PUBLIC_SITE_URL` → `seo.siteUrl`).
+- El sitemap solo declara `lastModified` donde hay fecha real (posts).
+- JSON-LD de casos con `author` e `image`.
+- Textos de interfaz unificados en español ("Casos destacados", "Escritos", "Destacado"…).
+
+### Mantenimiento
+- `src/lib/content/cv-schema.ts`: esquema Zod de `cv-copy.json` + integridad referencial
+  (slugs únicos, `caseStudySlug` y `requestServiceId` válidos, imágenes existentes).
+  Corre en `npm test` y en `prebuild`.
+- Vitest con 19 tests: contenido, anti-spam y APIs (con `fetch` mockeado).
+- Dependencias: Next 16.5.3, React 19.3.1, Zod 4.6, Tailwind 4.3, framer-motion 12.43.
+- README reescrito; `*.tsbuildinfo` fuera de git.
+
+### Pendiente (requiere material o decisión)
+- Cifras reales en `impact` y `testimonials` (no se inventan).
+- Capturas de Cheaf, Aplazo, sistema multi-agente, Boolgool y operaciones data-driven.
+- `real-state.jsburbano.dev` (Million) muestra "Something went wrong" en producción.
+- Producción no tiene `RESEND_API_KEY` ni `LEADS_WEBHOOK_URL`: los leads caen al mailto.
+- Versión en inglés (i18n) y rate limit global (Upstash) si llega spam real.

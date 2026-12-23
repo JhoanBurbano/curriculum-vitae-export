@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import { getCv } from "@/lib/cv";
+import { ConsentReopenButton } from "@/components/consent-reopen-button";
 
 export function SiteFooter() {
   const c = getCv();
@@ -30,6 +31,7 @@ export function SiteFooter() {
               {f.label}
             </ClarityTrackedLink>
           ))}
+          <ConsentReopenButton className="text-[var(--muted)] underline-offset-4 transition hover:text-[var(--accent-ink)] hover:underline" />
         </div>
       </div>
     </footer>

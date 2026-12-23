@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { clarityEvent, claritySetTag, clarityUpgrade } from "@/lib/analytics/clarity";
 import type { CvService } from "@/types/cv";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Message } from "@/components/ui/message";
+import { Honeypot } from "@/components/ui/honeypot";
 
 const initial = { name: "", email: "", company: "", budget: "", timeline: "", message: "" };
 
@@ -40,6 +41,11 @@ export function ServiceRequestForm({ services, contactEmail }: { services: CvSer
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [errMsg, setErrMsg] = useState("");
   const [fallbackHref, setFallbackHref] = useState("");
+  const [trap, setTrap] = useState("");
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const selected = useMemo(() => services.find((s) => s.id === serviceId), [services, serviceId]);
 
@@ -59,6 +65,8 @@ export function ServiceRequestForm({ services, contactEmail }: { services: CvSer
           budget: form.budget,
           timeline: form.timeline,
           message: form.message.trim(),
+          website: trap,
+          startedAt: startedAt.current,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; code?: string };
@@ -94,12 +102,14 @@ export function ServiceRequestForm({ services, contactEmail }: { services: CvSer
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-form sm:p-9 lg:p-10"
+      className="relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-form sm:p-9 lg:p-10"
     >
       <div className="border-b border-[var(--border)] pb-6">
         <h2 className="font-[family-name:var(--font-display)] text-xl font-bold sm:text-2xl">Tu solicitud</h2>
         <p className="mt-2 text-sm text-[var(--muted)]">Campos mínimos para responderte con una propuesta o preguntas concretas.</p>
       </div>
+
+      <Honeypot value={trap} onChange={setTrap} />
 
       <div className="mt-8 space-y-6">
         <fieldset>
