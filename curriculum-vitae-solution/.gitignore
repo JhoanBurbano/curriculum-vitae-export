@@ -46,3 +46,7 @@ next-env.d.ts
 # API-persisted leads (local dev)
 .data/
 .claude/launch.json
+
+# Portadas: capturas de producto (pesadas, se regeneran) y archivos intermedios
+scripts/covers/captures
+scripts/covers/.build/

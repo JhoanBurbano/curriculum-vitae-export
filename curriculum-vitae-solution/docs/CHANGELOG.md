@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-23 — Portadas en video y galerías en alta
+
+Rama `feat/case-videos`.
+
+- **Una portada en video por caso:** loop de 12 s sin audio, listo para marketing, renderizado cuadro a cuadro desde capturas reales en alta (escritorio a 2x, celular a 3x).
+  - Sitios en vivo: la página se desplaza dentro del MacBook y del teléfono, con pausas en las secciones clave.
+  - Mesa Lista y Tatami Pass: se montaron en local con datos de demostración, y sus pantallas se funden entre estados.
+  - Multi-agente, Cheaf y checkout BNPL: el esquema del sistema, con los trazos fluyendo y los nodos activos latiendo.
+  - Cámara con respiración lenta, un destello por vuelta y cierre del loop sin salto.
+- **En el sitio:**
+  - Primero se pinta el póster; el video se funde encima cuando ya reproduce.
+  - En las cards se usa la versión de 960×600 y solo se reproduce mientras está en pantalla.
+  - En la cabecera del caso se usa la de 1600×1000.
+  - Con movimiento reducido queda el póster.
+- **Galerías nuevas** desde las mismas capturas, a calidad 90 y en AVIF o WebP. Reemplazan las capturas viejas de baja resolución. Las de escritorio van a todo el ancho y los celulares en fila.
+- **Sin cifras del restaurante:** el panel de admin de Mesa Lista no aparece ni en el video ni en la galería. Con la marca del restaurante, sus ventas de demo se leerían como reales.
+- **Auditorías UX/UI:**
+  - [productos montados en local](auditorias/ux-ui-productos.md) y [sitios en vivo](auditorias/ux-ui-sitios.md);
+  - incluyen qué hallazgos se ven hoy en los videos y cómo regenerarlos tras un arreglo.
+- **Scripts** en `scripts/covers/`:
+  - `capture.mjs` (sitios en vivo);
+  - `render.mjs` (video, póster y URLs en el contenido);
+  - `gallery.mjs` (galerías).
+  - Las capturas no van al repo: pesan y se regeneran.
+
 ## 2026-12-23 — Portadas de los casos y acabado premium
 
 Rama `feat/case-covers`.

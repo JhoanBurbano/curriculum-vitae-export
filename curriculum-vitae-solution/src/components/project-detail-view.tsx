@@ -190,6 +190,7 @@ export function ProjectDetailView({
           <CaseImageFrame
             variant="cover"
             transitionName={`cover-${project.slug}`}
+            videoSize="large"
             image={project.cover}
             sizes="(min-width: 1024px) 960px, 100vw"
             priority
@@ -314,18 +315,20 @@ export function ProjectDetailView({
           {project.gallery && project.gallery.length > 0 && (
             <section>
               <Eyebrow size="sm" weight="bold">{ts.gallery}</Eyebrow>
-              <div className="mt-6 flex flex-wrap justify-center gap-6 sm:justify-start">
-                {project.gallery.map((img) => {
-                  const landscape = img.width > img.height;
-                  return (
-                    <CaseImageFrame
-                      key={img.src}
-                      image={img}
-                      sizes={landscape ? "(min-width: 640px) 480px, 100vw" : "220px"}
-                      className={landscape ? "w-full sm:w-[480px]" : "w-[220px]"}
-                    />
-                  );
-                })}
+              {/* Escritorio a todo el ancho; celulares en fila, todos al mismo alto. */}
+              <div className="mt-6 space-y-6">
+                {project.gallery
+                  .filter((img) => img.width > img.height)
+                  .map((img) => (
+                    <CaseImageFrame key={img.src} image={img} sizes="(min-width: 1024px) 960px, 100vw" className="w-full" />
+                  ))}
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {project.gallery
+                    .filter((img) => img.width <= img.height)
+                    .map((img) => (
+                      <CaseImageFrame key={img.src} image={img} sizes="(min-width: 1024px) 240px, 45vw" className="w-full" />
+                    ))}
+                </div>
               </div>
             </section>
           )}

@@ -5,6 +5,13 @@ Dos auditorías completas, hechas el 2026-12-22 sobre el sitio en vivo y el repo
 - [Marketing y contenido](2026-12-marketing-contenido.md): posicionamiento, oferta y precios, conversión por página, confianza, SEO, plan de 30 días, casos, servicios, blog, microcopy, eventos.
 - [Producto/UX y diseño](2026-12-producto-diseno.md): arquitectura de información, recorridos, formulario, móvil, accesibilidad, rendimiento, diseño visual, demos interactivas, eventos.
 
+Y dos auditorías UX/UI de los productos de los casos, del 2026-12-23. Se hicieron junto con las portadas en video, que salen de esas mismas pantallas:
+
+- [Productos montados en local](ux-ui-productos.md): Mesa Lista y Tatami Pass, con datos de demostración.
+- [Sitios en vivo](ux-ui-sitios.md): Academy Manager, Fintru, Caucana, TEAM BLACK, Sportiva, Movelo, LingoQuesto y este portfolio.
+
+Cada una dice qué hallazgos se ven hoy en el video y cómo regenerarlo después de un arreglo (`scripts/covers/README.md`).
+
 ## Qué se hizo en este ciclo (PR `feat/growth-i18n-demos`)
 
 | Hallazgo | Estado |

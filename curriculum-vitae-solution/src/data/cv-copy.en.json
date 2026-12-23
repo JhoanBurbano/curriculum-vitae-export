@@ -419,23 +419,37 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/mesa-lista/cover-2df3eeed.webp",
+          "src": "/projects/mesa-lista/cover-e8e4feb3.webp",
           "alt": "Mesa Lista's kitchen screen with orders by table, and the waiter app building a lunch order",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/mesa-lista/cover-e8e4feb3.mp4",
+          "videoSmall": "/projects/mesa-lista/cover-e8e4feb3-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/mesa-lista/screen.webp",
-            "alt": "Mesa Lista kitchen display on the restaurant's TV, with orders by table",
-            "width": 1280,
-            "height": 720
+            "src": "/projects/mesa-lista/shot-cocina-27749988.webp",
+            "alt": "Kitchen display with orders by table and how long each has waited",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/mesa-lista/mobile.webp",
-            "alt": "Mesa Lista table view on the waiter's phone",
-            "width": 412,
-            "height": 700
+            "src": "/projects/mesa-lista/shot-mesero-862efa04.webp",
+            "alt": "A table's order on the waiter's phone, with the lunch menu and specials",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/mesa-lista/shot-mesas-49cd8b8f.webp",
+            "alt": "Table map with each table's state: in the kitchen, ready to serve, waiting to pay",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/mesa-lista/shot-cobro-91f60246.webp",
+            "alt": "Checkout with the Bre-B QR code on screen",
+            "width": 1170,
+            "height": 2532
           }
         ],
         "detailParagraphs": [
@@ -519,23 +533,43 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/tatami-pass/cover-68c215e8.webp",
+          "src": "/projects/tatami-pass/cover-7e49e2c4.webp",
           "alt": "A printed National Championship credential next to the gate scanner approving it in green",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/tatami-pass/cover-7e49e2c4.mp4",
+          "videoSmall": "/projects/tatami-pass/cover-7e49e2c4-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/tatami-pass/radio.webp",
-            "alt": "Tatami Pass gate scanner with the gate-to-gate radio",
-            "width": 1280,
-            "height": 720
+            "src": "/projects/tatami-pass/shot-valida-8efdb1f5.webp",
+            "alt": "Gate scanner: valid credential, in green, verified offline",
+            "width": 1170,
+            "height": 2532
           },
           {
-            "src": "/projects/tatami-pass/scanner.webp",
-            "alt": "Gate scanner on a phone: valid credential, in green",
-            "width": 226,
-            "height": 508
+            "src": "/projects/tatami-pass/shot-rechazo-97aeb84e.webp",
+            "alt": "Gate scanner: revoked credential, in red, with supervisor override",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/tatami-pass/shot-puertas-f48691f3.webp",
+            "alt": "Live gates: entries, rate per minute and each scanner's status",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/tatami-pass/shot-alertas-dcb966d4.webp",
+            "alt": "Alerts: a credential used at two gates and manual entries with a reason",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/tatami-pass/shot-credencial-25e2352b.webp",
+            "alt": "Printed credential with a role band and a signed QR code (demo data)",
+            "width": 2363,
+            "height": 3544
           }
         ],
         "detailParagraphs": [
@@ -686,10 +720,12 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/multi-agent-product-system/cover-5d1f9d27.webp",
+          "src": "/projects/multi-agent-product-system/cover-4e550af9.webp",
           "alt": "An orchestrator routes work to product, design, engineering and QA agents; a person approves before production",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/multi-agent-product-system/cover-4e550af9.mp4",
+          "videoSmall": "/projects/multi-agent-product-system/cover-4e550af9-sm.mp4"
         }
       },
       {
@@ -799,23 +835,25 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/academy-manager/cover-93068fdf.webp",
+          "src": "/projects/academy-manager/cover-f9f4adcd.webp",
           "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics — on desktop and on mobile",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/academy-manager/cover-f9f4adcd.mp4",
+          "videoSmall": "/projects/academy-manager/cover-f9f4adcd-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/academy-manager/screen.webp",
-            "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics",
-            "width": 1440,
-            "height": 900
+            "src": "/projects/academy-manager/shot-escritorio-42437c12.webp",
+            "alt": "Academy Manager: first screen on desktop",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/academy-manager/mobile.webp",
-            "alt": "Mi Academia landing page: “The operating system for your academy”, with usage metrics — mobile view",
-            "width": 780,
-            "height": 1688
+            "src": "/projects/academy-manager/shot-celular-c12e351c.webp",
+            "alt": "Academy Manager: first screen on mobile",
+            "width": 1170,
+            "height": 2532
           }
         ]
       },
@@ -914,23 +952,25 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/fintru/cover-344df954.webp",
+          "src": "/projects/fintru/cover-a7287e35.webp",
           "alt": "Fintru landing page with the main message and the waitlist — on desktop and on mobile",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/fintru/cover-a7287e35.mp4",
+          "videoSmall": "/projects/fintru/cover-a7287e35-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/fintru/screen.webp",
-            "alt": "Fintru landing page with the main message and the waitlist",
-            "width": 1440,
-            "height": 900
+            "src": "/projects/fintru/shot-escritorio-e8a9fee5.webp",
+            "alt": "Fintru: first screen on desktop",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/fintru/mobile.webp",
-            "alt": "Fintru landing page with the main message and the waitlist — mobile view",
-            "width": 780,
-            "height": 1688
+            "src": "/projects/fintru/shot-celular-5f810624.webp",
+            "alt": "Fintru: first screen on mobile",
+            "width": 1170,
+            "height": 2532
           }
         ]
       },
@@ -1139,23 +1179,25 @@
         "tier": 3,
         "spotlight": false,
         "cover": {
-          "src": "/projects/caucana-taekwondo/cover-4f03ac65.webp",
+          "src": "/projects/caucana-taekwondo/cover-73f793dc.webp",
           "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking — on desktop and on mobile",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/caucana-taekwondo/cover-73f793dc.mp4",
+          "videoSmall": "/projects/caucana-taekwondo/cover-73f793dc-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/caucana-taekwondo/screen.webp",
-            "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking",
-            "width": 1440,
-            "height": 900
+            "src": "/projects/caucana-taekwondo/shot-escritorio-da3a763b.webp",
+            "alt": "Academia Caucana de Taekwon-Do: first screen on desktop",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/caucana-taekwondo/mobile.webp",
-            "alt": "Academia Caucana de Taekwon-Do home page with students, achievements and class booking — mobile view",
-            "width": 780,
-            "height": 1688
+            "src": "/projects/caucana-taekwondo/shot-celular-1c75277a.webp",
+            "alt": "Academia Caucana de Taekwon-Do: first screen on mobile",
+            "width": 1170,
+            "height": 2532
           }
         ]
       },
@@ -1282,23 +1324,25 @@
         "spotlight": false,
         "tier": 3,
         "cover": {
-          "src": "/projects/team-black/cover-8ff69803.webp",
+          "src": "/projects/team-black/cover-f305c309.webp",
           "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained” — on desktop and on mobile",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/team-black/cover-f305c309.mp4",
+          "videoSmall": "/projects/team-black/cover-f305c309-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/team-black/screen.webp",
-            "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained”",
-            "width": 1440,
-            "height": 900
+            "src": "/projects/team-black/shot-escritorio-ac418511.webp",
+            "alt": "TEAM BLACK: first screen on desktop",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/team-black/mobile.webp",
-            "alt": "TEAM BLACK landing page: “Boxing isn't watched, it's trained” — mobile view",
-            "width": 780,
-            "height": 1688
+            "src": "/projects/team-black/shot-celular-d1933ee3.webp",
+            "alt": "TEAM BLACK: first screen on mobile",
+            "width": 1170,
+            "height": 2532
           }
         ]
       },
@@ -1332,23 +1376,25 @@
         "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/sportiva/cover-619436e9.webp",
+          "src": "/projects/sportiva/cover-9fd2e05b.webp",
           "alt": "Sportiva landing page with the app mockup — on desktop and on mobile",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/sportiva/cover-9fd2e05b.mp4",
+          "videoSmall": "/projects/sportiva/cover-9fd2e05b-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/sportiva/screen.webp",
-            "alt": "Sportiva landing page with the app mockup",
-            "width": 1440,
-            "height": 900
+            "src": "/projects/sportiva/shot-escritorio-389b0166.webp",
+            "alt": "Sportiva: first screen on desktop",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/sportiva/mobile.webp",
-            "alt": "Sportiva landing page with the app mockup — mobile view",
-            "width": 780,
-            "height": 1688
+            "src": "/projects/sportiva/shot-celular-a0f3eaab.webp",
+            "alt": "Sportiva: first screen on mobile",
+            "width": 1170,
+            "height": 2532
           }
         ]
       },
@@ -1382,23 +1428,25 @@
         "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/movelo/cover-d30c7f2f.webp",
+          "src": "/projects/movelo/cover-508d9b58.webp",
           "alt": "Movelo landing page: faster deliveries for merchants — on desktop and on mobile",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/movelo/cover-508d9b58.mp4",
+          "videoSmall": "/projects/movelo/cover-508d9b58-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/movelo/screen.webp",
-            "alt": "Movelo landing page: faster deliveries for merchants",
-            "width": 1440,
-            "height": 900
+            "src": "/projects/movelo/shot-escritorio-343a7d15.webp",
+            "alt": "Movelo: first screen on desktop",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/movelo/mobile.webp",
-            "alt": "Movelo landing page: faster deliveries for merchants — mobile view",
-            "width": 780,
-            "height": 1688
+            "src": "/projects/movelo/shot-celular-1bd89740.webp",
+            "alt": "Movelo: first screen on mobile",
+            "width": 1170,
+            "height": 2532
           }
         ]
       },
@@ -1433,23 +1481,25 @@
         "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
         "tier": 3,
         "cover": {
-          "src": "/projects/lingoquesto-case/cover-ba75196e.webp",
+          "src": "/projects/lingoquesto-case/cover-21f47c2b.webp",
           "alt": "LingoQuesto sign-in screen — on desktop and on mobile",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/lingoquesto-case/cover-21f47c2b.mp4",
+          "videoSmall": "/projects/lingoquesto-case/cover-21f47c2b-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/lingoquesto-case/screen.webp",
-            "alt": "LingoQuesto sign-in screen",
-            "width": 1440,
-            "height": 900
+            "src": "/projects/lingoquesto-case/shot-escritorio-4f70907b.webp",
+            "alt": "LingoQuesto: first screen on desktop",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/lingoquesto-case/mobile.webp",
-            "alt": "LingoQuesto sign-in screen — mobile view",
-            "width": 780,
-            "height": 1688
+            "src": "/projects/lingoquesto-case/shot-celular-48e32929.webp",
+            "alt": "LingoQuesto: first screen on mobile",
+            "width": 1170,
+            "height": 2532
           }
         ]
       },
@@ -1489,10 +1539,12 @@
         ],
         "tier": 2,
         "cover": {
-          "src": "/projects/checkout-riesgo-aplazo/cover-dc539211.webp",
+          "src": "/projects/checkout-riesgo-aplazo/cover-274e7238.webp",
           "alt": "Sketch of a buy-now-pay-later checkout and the risk decision that approves it",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/checkout-riesgo-aplazo/cover-274e7238.mp4",
+          "videoSmall": "/projects/checkout-riesgo-aplazo/cover-274e7238-sm.mp4"
         }
       },
       {
@@ -1526,23 +1578,25 @@
         "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
         "tier": 3,
         "cover": {
-          "src": "/projects/portfolio-cv-next/cover-03e2f69e.webp",
+          "src": "/projects/portfolio-cv-next/cover-e4bf249e.webp",
           "alt": "jsburbano.dev home page in dark theme — on desktop and on mobile",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/portfolio-cv-next/cover-e4bf249e.mp4",
+          "videoSmall": "/projects/portfolio-cv-next/cover-e4bf249e-sm.mp4"
         },
         "gallery": [
           {
-            "src": "/projects/portfolio-cv-next/screen.webp",
-            "alt": "jsburbano.dev home page in dark theme",
-            "width": 1440,
-            "height": 900
+            "src": "/projects/portfolio-cv-next/shot-escritorio-fefa534f.webp",
+            "alt": "Portfolio & web presence: first screen on desktop",
+            "width": 2400,
+            "height": 1500
           },
           {
-            "src": "/projects/portfolio-cv-next/mobile.webp",
-            "alt": "jsburbano.dev home page in dark theme — mobile view",
-            "width": 780,
-            "height": 1688
+            "src": "/projects/portfolio-cv-next/shot-celular-ccc12d80.webp",
+            "alt": "Portfolio & web presence: first screen on mobile",
+            "width": 1170,
+            "height": 2532
           }
         ]
       }
@@ -1652,10 +1706,12 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/cheaf-marketplace-mobile/cover-34d333b9.webp",
+          "src": "/projects/cheaf-marketplace-mobile/cover-2cea325e.webp",
           "alt": "Sketch of the marketplace app and its critical path, with the idempotent payment highlighted",
           "width": 1600,
-          "height": 1000
+          "height": 1000,
+          "video": "/projects/cheaf-marketplace-mobile/cover-2cea325e.mp4",
+          "videoSmall": "/projects/cheaf-marketplace-mobile/cover-2cea325e-sm.mp4"
         }
       },
       {

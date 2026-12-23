@@ -1,23 +1,40 @@
 /**
- * Genera las portadas de los casos: `node scripts/covers/render.mjs [slug…]`.
+ * Genera la portada de cada caso: `node scripts/covers/render.mjs [slug…] [--still]`.
  *
- * Cada portada es una escena en `template.html` con pantallas reales de
- * `sources/`. Sale a `public/projects/<slug>/cover-<hash>.webp` (1600×1000) y
- * actualiza `cover.src` en los dos archivos de contenido. El hash va en el
- * nombre porque el optimizador de imágenes cachea por URL: con un nombre fijo,
- * una portada nueva seguiría saliendo vieja.
- * Necesita Google Chrome instalado (playwright-core usa el canal "chrome").
+ * Cada portada es una escena de `template.html` (MacBook y teléfono sobre la
+ * misma línea de suelo) con pantallas reales del producto, tomadas de
+ * `captures/<slug>/` (ver capture.mjs; las de Mesa Lista y Tatami Pass se
+ * capturan con el producto montado en local y datos de demo).
+ *
+ * Por caso escribe en `public/projects/<slug>/`:
+ * - `cover-<hash>.webp`: el póster, el primer cuadro en alta calidad;
+ * - `cover-<hash>.mp4` (1600×1000) y `cover-<hash>-sm.mp4` (960×600): el loop
+ *   de 12 s, renderizado cuadro a cuadro (no es una grabación de pantalla), así
+ *   que sale nítido y cierra sin salto.
+ * Y actualiza `cover` en `cv-copy.json` y `cv-copy.en.json`. El hash va en el
+ * nombre porque el optimizador de imágenes y la CDN cachean por URL.
+ *
+ * Necesita Google Chrome (playwright-core usa el canal "chrome") y ffmpeg.
  */
 import { chromium } from "playwright-core";
 import sharp from "sharp";
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
-const src = (f) => "data:image/webp;base64," + readFileSync(join(here, "sources", f)).toString("base64");
+/** Captura de `captures/<slug>/<file>`; falla si no existe para no publicar una portada a medias. */
+const cap = (slug, file) => {
+  const p = join(here, "captures", slug, file);
+  if (!existsSync(p)) throw new Error(`Falta la captura ${slug}/${file}: corre capture.mjs`);
+  return pathToFileURL(p).href;
+};
+const capIf = (slug, file) => (existsSync(join(here, "captures", slug, file)) ? cap(slug, file) : undefined);
+const FPS = 30;
+const LOOP_MS = 12000;
 
 /*
  * Composición única: todo apoya en la misma línea de suelo (FLOOR).
@@ -28,12 +45,24 @@ const FLOOR = 850;
 const LAPTOP = { x: 120, w: 1180 }; // tapa 1040 × 666 + base 20 → arriba en y=164
 const PHONE = { x: 1176, w: 284, h: 600 };
 
-function stage(slug, glow = [80, 16], files = {}) {
+/** Sitio en vivo: la página se desplaza en el MacBook y en el teléfono. */
+function stage(slug, glow = [80, 16]) {
   return {
     glow,
     elements: [
-      { type: "laptop", src: src(files.screen ?? `${slug}-screen.webp`), x: LAPTOP.x, y: FLOOR - 686, w: LAPTOP.w, z: 1, floor: FLOOR, pos: files.pos },
-      { type: "phone", src: src(files.phone ?? `${slug}-phone.webp`), x: PHONE.x, y: FLOOR - PHONE.h, w: PHONE.w, h: PHONE.h, z: 3, statusBar: files.statusBar ?? true, floor: FLOOR },
+      { type: "laptop", scroll: cap(slug, "desktop-full.png"), header: capIf(slug, "desktop-header.png"), x: LAPTOP.x, y: FLOOR - 686, w: LAPTOP.w, z: 1, floor: FLOOR },
+      { type: "phone", scroll: cap(slug, "phone-full.png"), header: capIf(slug, "phone-header.png"), x: PHONE.x, y: FLOOR - PHONE.h, w: PHONE.w, h: PHONE.h, z: 3, statusBar: true, floor: FLOOR },
+    ],
+  };
+}
+
+/** Producto montado en local: varios estados que se funden en cada pantalla. */
+function app(slug, laptopStates, phoneStates, glow = [76, 14], phone = {}) {
+  return {
+    glow,
+    elements: [
+      { type: "laptop", states: laptopStates.map((f) => cap(slug, f)), x: LAPTOP.x, y: FLOOR - 686, w: LAPTOP.w, z: 1, floor: FLOOR },
+      { type: "phone", states: phoneStates.map((f) => cap(slug, f)), x: PHONE.x, y: FLOOR - PHONE.h, w: PHONE.w, h: PHONE.h, z: 3, statusBar: phone.statusBar ?? true, island: phone.island, floor: FLOOR },
     ],
   };
 }
@@ -54,15 +83,24 @@ const node = (x, y, label, sub, on = false) =>
   }</div>`;
 
 const covers = {
-  "mesa-lista": stage("mesa-lista", [76, 14], { screen: "mesa-lista-kds.webp", phone: "mesa-lista-phone.webp", pos: "top left" }),
-  "tatami-pass": {
-    glow: [70, 12],
-    elements: [
-      // Credencial y scanner de pie sobre el mismo suelo, sin giros.
-      { type: "card", src: src("tatami-credential.webp"), x: 403, y: FLOOR - 660, w: 440, h: 660, z: 2, floor: FLOOR },
-      { type: "phone", src: src("tatami-phone-ok.webp"), x: 913, y: FLOOR - PHONE.h, w: PHONE.w, h: PHONE.h, z: 3, island: false, floor: FLOOR },
-    ],
-  },
+  // Montados en local con datos de demo (ver docs/auditorias/ux-ui-productos.md).
+  "mesa-lista": () =>
+    app(
+      "mesa-lista",
+      // Sin el panel de admin: con la marca del restaurante, sus cifras de
+      // demo se leerían como ventas reales, y esas no se publican.
+      ["kitchen-tv.png"],
+      ["waiter-order-menu.png", "waiter-order.png", "waiter-tables.png", "cashier-checkout-breb.png"],
+      [76, 14],
+      { statusBar: false },
+    ),
+  "tatami-pass": () => app(
+    "tatami-pass",
+    ["admin-dashboard.png", "admin-alerts.png", "admin-credentials.png"],
+    ["scanner-valid.png", "scanner-denied.png", "scanner-valid.png"],
+    [70, 12],
+    { statusBar: false },
+  ),
   "multi-agent-product-system": {
     glow: [36, 42],
     elements: [
@@ -176,44 +214,90 @@ const covers = {
       },
     ],
   },
-  "academy-manager": stage("academy-manager"),
-  fintru: stage("fintru", [70, 14]),
-  "caucana-taekwondo": stage("caucana-taekwondo"),
-  "team-black": stage("team-black"),
-  sportiva: stage("sportiva"),
-  movelo: stage("movelo"),
-  "lingoquesto-case": stage("lingoquesto-case"),
-  "portfolio-cv-next": stage("portfolio-cv-next"),
+  "academy-manager": () => stage("academy-manager"),
+  fintru: () => stage("fintru", [70, 14]),
+  "caucana-taekwondo": () => stage("caucana-taekwondo"),
+  "team-black": () => stage("team-black"),
+  sportiva: () => stage("sportiva"),
+  movelo: () => stage("movelo"),
+  "lingoquesto-case": () => stage("lingoquesto-case"),
+  "portfolio-cv-next": () => stage("portfolio-cv-next"),
 };
 
-const wanted = process.argv.slice(2);
+
+const args = process.argv.slice(2);
+const stillOnly = args.includes("--still");
+const wanted = args.filter((a) => !a.startsWith("--"));
 const slugs = wanted.length ? wanted : Object.keys(covers);
 const template = readFileSync(join(here, "template.html"), "utf8");
+const build = join(here, ".build");
+mkdirSync(build, { recursive: true });
 
-const browser = await chromium.launch({ channel: "chrome" });
+function ffmpeg(out, size) {
+  const p = spawn("ffmpeg", [
+    "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
+    ...(size ? ["-vf", `scale=${size}:flags=lanczos`] : []),
+    "-c:v", "libx264", "-preset", "slow", "-crf", size ? "25" : "22", "-pix_fmt", "yuv420p",
+    "-profile:v", "high", "-movflags", "+faststart", "-an", out,
+  ]);
+  const done = new Promise((ok, ko) => p.on("close", (c) => (c === 0 ? ok() : ko(new Error(`ffmpeg ${c}`)))));
+  return { stdin: p.stdin, done };
+}
+
+const write = (stream, buf) => new Promise((ok) => (stream.write(buf) ? ok() : stream.once("drain", ok)));
+
+const browser = await chromium.launch({ channel: "chrome", args: ["--allow-file-access-from-files"] });
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
 for (const slug of slugs) {
-  const cfg = covers[slug];
-  if (!cfg) throw new Error(`Sin portada definida: ${slug}`);
-  await page.setContent(template.replace("<script>", `<script>window.COVER=${JSON.stringify(cfg)};`), {
-    waitUntil: "load",
-  });
-  await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
-  const png = await page.screenshot({ type: "png" });
-  const webp = await sharp(png).webp({ quality: 84 }).toBuffer();
-  const name = `cover-${createHash("sha256").update(webp).digest("hex").slice(0, 8)}.webp`;
+  const def = covers[slug];
+  if (!def) throw new Error(`Sin portada definida: ${slug}`);
+  const cfg = typeof def === "function" ? def() : def; // perezoso: solo exige las capturas del caso que se renderiza
+  const html = join(build, `${slug}.html`);
+  writeFileSync(html, template.replace("<script>", `<script>window.COVER=${JSON.stringify(cfg)};`));
+  await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
+  await page.evaluate((T) => window.animate_(T), LOOP_MS);
+  await page.evaluate(() => window.seek_(0));
+
+  const poster = await sharp(await page.screenshot({ type: "png" })).webp({ quality: 90 }).toBuffer();
+  const tmpBig = join(build, `${slug}.mp4`);
+  const tmpSm = join(build, `${slug}-sm.mp4`);
+  if (!stillOnly) {
+    const big = ffmpeg(tmpBig);
+    const sm = ffmpeg(tmpSm, "960:600");
+    const frames = Math.round((LOOP_MS / 1000) * FPS);
+    for (let i = 0; i < frames; i++) {
+      await page.evaluate((ms) => window.seek_(ms), (i * 1000) / FPS);
+      const png = await page.screenshot({ type: "png" });
+      await write(big.stdin, png);
+      await write(sm.stdin, png);
+    }
+    big.stdin.end();
+    sm.stdin.end();
+    await Promise.all([big.done, sm.done]);
+  }
+
+  const hash = createHash("sha256").update(poster).update(stillOnly ? "" : readFileSync(tmpBig)).digest("hex").slice(0, 8);
   const dir = join(root, "public", "projects", slug);
   mkdirSync(dir, { recursive: true });
-  for (const f of readdirSync(dir)) if (/^(hero|cover)(-[0-9a-f]+)?\.webp$/.test(f) && f !== name) unlinkSync(join(dir, f));
-  writeFileSync(join(dir, name), webp);
+  for (const f of readdirSync(dir)) if (/^(hero|cover)(-[0-9a-f]+)?(-sm)?\.(webp|mp4)$/.test(f)) unlinkSync(join(dir, f));
+  const base = `cover-${hash}`;
+  writeFileSync(join(dir, `${base}.webp`), poster);
+  if (!stillOnly) {
+    writeFileSync(join(dir, `${base}.mp4`), readFileSync(tmpBig));
+    writeFileSync(join(dir, `${base}-sm.mp4`), readFileSync(tmpSm));
+  }
   for (const file of ["cv-copy.json", "cv-copy.en.json"]) {
     const path = join(root, "src", "data", file);
     const data = JSON.parse(readFileSync(path, "utf8"));
     for (const p of [...data.projects.web, ...data.projects.mobile]) {
-      if (p.slug === slug && p.cover) p.cover = { ...p.cover, src: `/projects/${slug}/${name}`, width: 1600, height: 1000 };
+      if (p.slug !== slug || !p.cover) continue;
+      p.cover = { ...p.cover, src: `/projects/${slug}/${base}.webp`, width: 1600, height: 1000 };
+      delete p.cover.video;
+      delete p.cover.videoSmall;
+      if (!stillOnly) Object.assign(p.cover, { video: `/projects/${slug}/${base}.mp4`, videoSmall: `/projects/${slug}/${base}-sm.mp4` });
     }
     writeFileSync(path, JSON.stringify(data, null, 2) + "\n");
   }
-  console.log("✓", slug);
+  console.log("✓", slug, stillOnly ? "(still)" : "");
 }
 await browser.close();
