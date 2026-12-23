@@ -9,6 +9,8 @@ Rama `feat/portadas-v3`. Cada producto pasó por su auditoría UX/UI en su propi
 - **Tatami Pass:** grabado desde su modo demo (2.000 personas inventadas). El teléfono recorre los cuatro estados del scanner: válido, anti-passback, anulada y firma alterada. La credencial impresa sale de la galería hasta grabar la plantilla nueva.
 - **LingoQuesto:** su backend ya no existe; la portada y la galería son del modo demo (panel del profesor, práctica oral y logros).
 - `capture.mjs`, `render.mjs` y `gallery.mjs` actualizados; cómo regrabar cada producto en `scripts/covers/README.md`.
+- **Nitidez:** la escena se renderiza a 2x (3200×2000) y se reduce con lanczos. Video grande 2560×1600 (CRF 19), video de tarjeta 1600×1000 (CRF 21), póster WebP 2560×1600 (q92). Antes salía a 1x, 1600×1000 y 960×600 (CRF 25), y el texto de las pantallas se veía pixelado.
+- **Lista de casos:** la tarjeta destacada ocupa dos columnas, así que ahora reproduce el video grande y pide la imagen a 1200 px. Antes estiraba el video de tarjeta pequeña al doble de su ancho.
 
 ## 2026-12-23 — Hallazgos de las auditorías sin datos del dueño
 

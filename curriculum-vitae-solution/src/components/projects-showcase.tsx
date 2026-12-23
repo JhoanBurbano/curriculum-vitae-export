@@ -75,7 +75,8 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
             variant="cover"
             transitionName={`cover-${project.slug}`}
             image={project.cover}
-            sizes={project.featured && index === 0 ? "(min-width: 1024px) 960px, 100vw" : "(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"}
+            sizes={project.featured && index === 0 ? "(min-width: 1280px) 1200px, 100vw" : "(min-width: 1280px) 600px, (min-width: 640px) 50vw, 100vw"}
+            videoSize={project.featured && index === 0 ? "large" : "small"}
             className="-mx-6 -mt-6 mb-7 border-b border-[var(--border)] sm:-mx-8 sm:-mt-8"
           />
         )}

@@ -419,12 +419,12 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/mesa-lista/cover-23bf9c5c.webp",
+          "src": "/projects/mesa-lista/cover-b64d42f9.webp",
           "alt": "La pantalla de cocina de Mesa Lista con pedidos por mesa, y la app del mesero armando un menú del día",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/mesa-lista/cover-23bf9c5c.mp4",
-          "videoSmall": "/projects/mesa-lista/cover-23bf9c5c-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/mesa-lista/cover-b64d42f9.mp4",
+          "videoSmall": "/projects/mesa-lista/cover-b64d42f9-sm.mp4"
         },
         "gallery": [
           {
@@ -539,12 +539,12 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/tatami-pass/cover-8dfd3b49.webp",
+          "src": "/projects/tatami-pass/cover-fb143344.webp",
           "alt": "Credencial impresa del Campeonato Nacional junto al scanner de puerta que la valida en verde",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/tatami-pass/cover-8dfd3b49.mp4",
-          "videoSmall": "/projects/tatami-pass/cover-8dfd3b49-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/tatami-pass/cover-fb143344.mp4",
+          "videoSmall": "/projects/tatami-pass/cover-fb143344-sm.mp4"
         },
         "gallery": [
           {
@@ -738,12 +738,12 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/multi-agent-product-system/cover-4e550af9.webp",
+          "src": "/projects/multi-agent-product-system/cover-768e8aa5.webp",
           "alt": "Un orquestador reparte el trabajo entre agentes de producto, diseño, ingeniería y QA; una persona aprueba antes de producción",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/multi-agent-product-system/cover-4e550af9.mp4",
-          "videoSmall": "/projects/multi-agent-product-system/cover-4e550af9-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/multi-agent-product-system/cover-768e8aa5.mp4",
+          "videoSmall": "/projects/multi-agent-product-system/cover-768e8aa5-sm.mp4"
         }
       },
       {
@@ -853,12 +853,12 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/academy-manager/cover-5f199446.webp",
+          "src": "/projects/academy-manager/cover-11fcd45e.webp",
           "alt": "Landing de Mi Academia: “El sistema operativo de tu academia”, con métricas de uso — en escritorio y en el celular",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/academy-manager/cover-5f199446.mp4",
-          "videoSmall": "/projects/academy-manager/cover-5f199446-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/academy-manager/cover-11fcd45e.mp4",
+          "videoSmall": "/projects/academy-manager/cover-11fcd45e-sm.mp4"
         },
         "gallery": [
           {
@@ -970,12 +970,12 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/fintru/cover-779b7202.webp",
+          "src": "/projects/fintru/cover-e6bfda04.webp",
           "alt": "Landing de Fintru con el mensaje principal y la lista de espera — en escritorio y en el celular",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/fintru/cover-779b7202.mp4",
-          "videoSmall": "/projects/fintru/cover-779b7202-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/fintru/cover-e6bfda04.mp4",
+          "videoSmall": "/projects/fintru/cover-e6bfda04-sm.mp4"
         },
         "gallery": [
           {
@@ -1197,12 +1197,12 @@
         "tier": 3,
         "spotlight": false,
         "cover": {
-          "src": "/projects/caucana-taekwondo/cover-d57a5dd3.webp",
+          "src": "/projects/caucana-taekwondo/cover-9c29d419.webp",
           "alt": "Home de la Academia Caucana de Taekwon-Do con estudiantes, logros y reserva de clase — en escritorio y en el celular",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/caucana-taekwondo/cover-d57a5dd3.mp4",
-          "videoSmall": "/projects/caucana-taekwondo/cover-d57a5dd3-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/caucana-taekwondo/cover-9c29d419.mp4",
+          "videoSmall": "/projects/caucana-taekwondo/cover-9c29d419-sm.mp4"
         },
         "gallery": [
           {
@@ -1342,12 +1342,12 @@
         "spotlight": false,
         "tier": 3,
         "cover": {
-          "src": "/projects/team-black/cover-53aa6bc2.webp",
+          "src": "/projects/team-black/cover-01e4fbae.webp",
           "alt": "Landing de TEAM BLACK: “El boxeo no se mira, se entrena” — en escritorio y en el celular",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/team-black/cover-53aa6bc2.mp4",
-          "videoSmall": "/projects/team-black/cover-53aa6bc2-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/team-black/cover-01e4fbae.mp4",
+          "videoSmall": "/projects/team-black/cover-01e4fbae-sm.mp4"
         },
         "gallery": [
           {
@@ -1394,12 +1394,12 @@
         "repoUrl": "https://github.com/JhoanBurbano/sportiva-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/sportiva/cover-c0e1a71f.webp",
+          "src": "/projects/sportiva/cover-ba51109f.webp",
           "alt": "Landing de Sportiva con el mockup de la app — en escritorio y en el celular",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/sportiva/cover-c0e1a71f.mp4",
-          "videoSmall": "/projects/sportiva/cover-c0e1a71f-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/sportiva/cover-ba51109f.mp4",
+          "videoSmall": "/projects/sportiva/cover-ba51109f-sm.mp4"
         },
         "gallery": [
           {
@@ -1446,12 +1446,12 @@
         "repoUrl": "https://github.com/JhoanBurbano/movelo-landing",
         "tier": 3,
         "cover": {
-          "src": "/projects/movelo/cover-1803848f.webp",
+          "src": "/projects/movelo/cover-ae5c4e94.webp",
           "alt": "Landing de Movelo: entregas más rápidas para comercios — en escritorio y en el celular",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/movelo/cover-1803848f.mp4",
-          "videoSmall": "/projects/movelo/cover-1803848f-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/movelo/cover-ae5c4e94.mp4",
+          "videoSmall": "/projects/movelo/cover-ae5c4e94-sm.mp4"
         },
         "gallery": [
           {
@@ -1499,12 +1499,12 @@
         "repoUrl": "https://github.com/JhoanBurbano/lingoquesto-case",
         "tier": 3,
         "cover": {
-          "src": "/projects/lingoquesto-case/cover-99bbd8d4.webp",
+          "src": "/projects/lingoquesto-case/cover-83e43761.webp",
           "alt": "Pantalla de acceso de LingoQuesto — en escritorio y en el celular",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/lingoquesto-case/cover-99bbd8d4.mp4",
-          "videoSmall": "/projects/lingoquesto-case/cover-99bbd8d4-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/lingoquesto-case/cover-83e43761.mp4",
+          "videoSmall": "/projects/lingoquesto-case/cover-83e43761-sm.mp4"
         },
         "gallery": [
           {
@@ -1569,12 +1569,12 @@
         ],
         "tier": 2,
         "cover": {
-          "src": "/projects/checkout-riesgo-aplazo/cover-274e7238.webp",
+          "src": "/projects/checkout-riesgo-aplazo/cover-30e4ffbc.webp",
           "alt": "Esquema de un checkout de compra en cuotas y la decisión de riesgo que lo aprueba",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/checkout-riesgo-aplazo/cover-274e7238.mp4",
-          "videoSmall": "/projects/checkout-riesgo-aplazo/cover-274e7238-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/checkout-riesgo-aplazo/cover-30e4ffbc.mp4",
+          "videoSmall": "/projects/checkout-riesgo-aplazo/cover-30e4ffbc-sm.mp4"
         }
       },
       {
@@ -1608,12 +1608,12 @@
         "repoUrl": "https://github.com/JhoanBurbano/curriculum-vitae-export",
         "tier": 3,
         "cover": {
-          "src": "/projects/portfolio-cv-next/cover-8f880e20.webp",
+          "src": "/projects/portfolio-cv-next/cover-84cd8e4d.webp",
           "alt": "Home de jsburbano.dev en tema oscuro — en escritorio y en el celular",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/portfolio-cv-next/cover-8f880e20.mp4",
-          "videoSmall": "/projects/portfolio-cv-next/cover-8f880e20-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/portfolio-cv-next/cover-84cd8e4d.mp4",
+          "videoSmall": "/projects/portfolio-cv-next/cover-84cd8e4d-sm.mp4"
         },
         "gallery": [
           {
@@ -1736,12 +1736,12 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/cheaf-marketplace-mobile/cover-2cea325e.webp",
+          "src": "/projects/cheaf-marketplace-mobile/cover-99b9ba1c.webp",
           "alt": "Esquema de la app de marketplace y su camino crítico, con el pago idempotente resaltado",
-          "width": 1600,
-          "height": 1000,
-          "video": "/projects/cheaf-marketplace-mobile/cover-2cea325e.mp4",
-          "videoSmall": "/projects/cheaf-marketplace-mobile/cover-2cea325e-sm.mp4"
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/cheaf-marketplace-mobile/cover-99b9ba1c.mp4",
+          "videoSmall": "/projects/cheaf-marketplace-mobile/cover-99b9ba1c-sm.mp4"
         }
       },
       {
