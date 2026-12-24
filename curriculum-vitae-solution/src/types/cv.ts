@@ -259,6 +259,10 @@ export interface CvExperienceItem {
   highlights?: string[];
   /** Caso relacionado en /projects, para conectar claim con evidencia (§42). */
   caseStudySlug?: string;
+  /** Más casos de este mismo rol, enlazados bajo el principal. */
+  relatedCaseSlugs?: string[];
+  /** Cargos dentro de la misma empresa, del primero al actual. */
+  progression?: Array<{ role: string; period: string }>;
 }
 
 export interface CvCopy {

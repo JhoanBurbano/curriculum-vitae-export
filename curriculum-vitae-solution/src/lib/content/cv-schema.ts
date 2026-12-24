@@ -69,6 +69,8 @@ export const cvSchema = z.looseObject({
       period: z.string(),
       description: z.string(),
       caseStudySlug: z.string().optional(),
+      relatedCaseSlugs: z.array(z.string()).optional(),
+      progression: z.array(z.object({ role: z.string().min(2), period: z.string().min(4) })).optional(),
     }),
   ),
   projects: z.object({ web: z.array(project), mobile: z.array(project) }),
@@ -113,6 +115,9 @@ export function validateCv(raw: unknown, fileExists: (publicPath: string) => boo
   }
   for (const e of cv.experience) {
     if (e.caseStudySlug && !slugs.has(e.caseStudySlug)) issues.push(`experience.${e.company}: caso inexistente "${e.caseStudySlug}"`);
+    for (const slug of e.relatedCaseSlugs ?? []) {
+      if (!slugs.has(slug)) issues.push(`experience.${e.company}: caso relacionado inexistente "${slug}"`);
+    }
   }
   for (const pack of cv.servicePacks) {
     if (!serviceIds.has(pack.requestServiceId)) issues.push(`servicePacks.${pack.title}: servicio inexistente "${pack.requestServiceId}"`);

@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { CvExperienceItem } from "@/types/cv";
 import { formatPeriod } from "@/lib/format";
 import { getDictionary, localizePath, type Locale } from "@/lib/i18n";
+import { getCv } from "@/lib/cv";
+import { getProjectBySlug } from "@/lib/projects";
 
 /**
  * Timeline de experiencia (§17).
@@ -13,6 +15,7 @@ import { getDictionary, localizePath, type Locale } from "@/lib/i18n";
  */
 export function ExperienceTimeline({ experience, lang }: { experience: CvExperienceItem[]; lang: Locale }) {
   const t = getDictionary(lang).experience;
+  const c = getCv(lang);
   return (
     <ol className="relative mx-auto max-w-3xl border-l border-[var(--border)] pl-8">
       {experience.map((job, i) => (
@@ -21,6 +24,17 @@ export function ExperienceTimeline({ experience, lang }: { experience: CvExperie
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-ink)]">{formatPeriod(job.period, lang)}</p>
           <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold">{job.role}</h3>
           <p className="text-sm font-medium text-[var(--muted)]">{job.company}</p>
+          {job.progression && job.progression.length > 1 && (
+            <ol aria-label={t.progression} className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted)]">
+              {job.progression.map((step, k) => (
+                <li key={step.role} className="flex items-center gap-2">
+                  {k > 0 && <span aria-hidden>→</span>}
+                  <span className={k === job.progression!.length - 1 ? "font-semibold text-[var(--fg)]" : undefined}>{step.role}</span>
+                  <span className="opacity-70">{formatPeriod(step.period, lang)}</span>
+                </li>
+              ))}
+            </ol>
+          )}
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{job.description}</p>
 
           {job.highlights && job.highlights.length > 0 && (
@@ -51,6 +65,28 @@ export function ExperienceTimeline({ experience, lang }: { experience: CvExperie
             >
               {t.viewCase} <span aria-hidden>&nbsp;→</span>
             </Link>
+          )}
+
+          {job.relatedCaseSlugs && job.relatedCaseSlugs.length > 0 && (
+            <div className="mt-3">
+              <p className="text-xs font-semibold uppercase tracking-field text-[var(--muted)]">{t.relatedCases}</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {job.relatedCaseSlugs.map((slug) => {
+                  const p = getProjectBySlug(c, slug);
+                  if (!p) return null;
+                  return (
+                    <li key={slug}>
+                      <Link
+                        href={localizePath(lang, `/projects/${slug}`)}
+                        className="inline-flex rounded-full border border-[var(--border)] px-3 py-1 text-xs font-medium text-[var(--muted)] transition hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                      >
+                        {p.title.replace(/^Cheaf — /, "")}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           )}
 
           {i < experience.length - 1 && (

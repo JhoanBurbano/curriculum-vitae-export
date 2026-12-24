@@ -219,21 +219,44 @@
   ],
   "experience": [
     {
-      "role": "Senior Mobile Engineer (Team Lead)",
+      "role": "AI Product Engineer (Team Lead)",
       "company": "Cheaf",
       "period": "2024 — Present",
-      "description": "Lidero el desarrollo de las apps móviles que sostienen flujos transaccionales reales: checkout, entrega y validación. Aplico workflows asistidos por AI para acelerar desarrollo, refactor y entrega de features, y trabajo el onboarding y la confiabilidad de los flujos críticos como parte del producto, no como mantenimiento.",
+      "description": "Entré como Developer en la app de usuarios, pasé a Software Engineer con ownership de arquitectura y hoy soy AI Product Engineer: escribo los RFC de las iniciativas, las construyo en todo el stack —apps, web y backend— y diseño las herramientas de AI que usa el equipo.",
       "kind": "employment",
       "weight": "flagship",
       "highlights": [
-        "Flujos transaccionales reales de punta a punta: checkout, entrega y validación post-pago.",
-        "Reducción de fricción en onboarding midiendo tiempo por paso, no por intuición.",
-        "Confiabilidad en estados de fallo: reintentos, doble tap y órdenes duplicadas.",
-        "Liderazgo técnico: límites por feature, revisiones orientadas a riesgo y debugging en producción."
+        "Checkout y pagos con Mercado Pago en tres países: tarjetas, cupones, delivery y validación post-pago.",
+        "Tienda Cheaf Online: entrega programada de punta a punta, del RFC a la ruta del repartidor.",
+        "PWA de comercios con paridad de funciones para reemplazar la app nativa.",
+        "Re-arquitectura de la app de usuarios: estructura modular, Expo Router, upgrades de SDK y una auditoría de performance por etapas.",
+        "iOS y Android nativos: Live Activities, Live Updates y Cheaf Wrapped 2026.",
+        "AI aplicada al equipo: un MCP propio para que los agentes consulten analítica con login corporativo y auditoría."
       ],
       "caseStudySlug": "cheaf-marketplace-mobile",
-      "aiLeverage": "AI-assisted delivery en refactor, documentación y generación de features; revisión humana en pagos y persistencia.",
-      "descriptionEn": "Led development of mobile applications handling real transactional flows (checkout, delivery, validation). Applied AI-assisted workflows to accelerate development, refactoring, and feature delivery. Improved onboarding performance and reduced friction in critical flows. Increased reliability through better error handling and system design."
+      "aiLeverage": "Agentes de código en el día a día con revisión y merge humanos, RFC y planes redactados con AI y revisados a mano, y herramientas de AI internas como el MCP de datos.",
+      "descriptionEn": "Joined as a Developer on the consumer app, grew into Software Engineer with architecture ownership, and now work as AI Product Engineer: I write the RFCs for initiatives, build them across the stack (apps, web and backend) and design the AI tooling the team uses. Shipped checkout and Mercado Pago payments in three countries, scheduled home delivery end to end, a PWA to replace the native store app, the consumer app's re-architecture and performance audit, native Live Activities, and an in-house MCP that gives agents governed access to analytics.",
+      "progression": [
+        {
+          "role": "Developer",
+          "period": "Feb 2024 - 2025"
+        },
+        {
+          "role": "Software Engineer",
+          "period": "2026"
+        },
+        {
+          "role": "AI Product Engineer",
+          "period": "Nov 2026 - Present"
+        }
+      ],
+      "relatedCaseSlugs": [
+        "tienda-cheaf-online",
+        "cheaf-partners-pwa",
+        "cheaf-mcp",
+        "cheaf-wrapped-2026"
+      ],
+      "roleEn": "AI Product Engineer (Team Lead)"
     },
     {
       "role": "AI Product Engineer — Independent Products & AI R&D",
@@ -246,6 +269,7 @@
         "Sistema multi-agente de desarrollo de producto con orquestador, agentes por rol y human gate antes de producción.",
         "Context engineering y structured outputs para que la salida de un agente sea consumible por el siguiente, no solo legible.",
         "Academy Manager, Fintru y Boolgool: productos propios donde el problema lo elegí yo.",
+        "Productos propios con AI en el borde: Chispa (práctica adaptativa para niños), SupportMind (copiloto de soporte con RAG), Explorador (tutor escolar) y QR Orders.",
         "Marca y landing para academias como línea repetible: Caucana, Academy Manager y TEAM BLACK."
       ],
       "caseStudySlug": "multi-agent-product-system",
@@ -1629,6 +1653,761 @@
             "height": 2532
           }
         ]
+      },
+      {
+        "slug": "tienda-cheaf-online",
+        "title": "Cheaf — Tienda Online con entrega programada",
+        "description": "Una tienda con entrega a domicilio dentro de un marketplace de pickup: la construí en todo el stack, del RFC a la ruta del repartidor.",
+        "overview": "Tienda Cheaf Online es la línea de entrega programada de Cheaf: el usuario compra en la app y recibe su pedido en una ventana de entrega, en vez de pasar a recogerlo. La diseñé y construí en todo el stack: backend, app de usuarios, herramientas de los comercios y la operación de reparto.",
+        "detailParagraphs": [
+          "Cheaf nació para recoger en tienda. La entrega programada no era una pantalla nueva: cambiaba quién toca el pedido, cuándo se cierra el día y qué ve cada persona en cada momento.",
+          "Empezó como un overlay en la app y creció por hitos, cada uno con su RFC: primero comunicación y dirección, después zonas por código postal y al final la operación de reparto.",
+          "Trabajé en cinco repos a la vez —backend, app de usuarios, app y web de comercios, API de operaciones—, con un contrato escrito antes de cada hito para que front y back avanzaran en paralelo."
+        ],
+        "context": "Producto en producción dentro de Cheaf (2026). El detalle interno es confidencial: lo que sigue son las decisiones y capacidades, sin datos de negocio ni pantallas reales.",
+        "problem": "Un marketplace de pickup no sabe nada de direcciones, coberturas ni rutas. Para vender con entrega hacía falta saber si una dirección está dentro de la cobertura, cerrar el pedido a tiempo para la ruta del día y avisar al comprador sin exponer sus datos antes de tiempo.",
+        "users": [
+          "Compradores que quieren recibir en casa en una ventana de entrega.",
+          "Operadores que arman la ruta del día y repartidores que la recorren.",
+          "El equipo interno que define la cobertura por zonas."
+        ],
+        "constraints": [
+          "La base de pickup ya en producción no podía romperse: la entrega convive con el flujo de siempre.",
+          "Cinco repos y varios equipos, con front y back avanzando en paralelo.",
+          "Datos del comprador visibles para el repartidor solo el día de la entrega."
+        ],
+        "role": "Software Engineer → AI Product Engineer · Cheaf",
+        "productApproach": "Lo partí por hitos que se pudieran lanzar solos y escribí un RFC por hito antes de tocar código. Cada hito dejaba algo usable: primero vender con dirección, después limitar por zona y al final operar el reparto.",
+        "productDecisions": [
+          "Cobertura por código postal y no por radio: es como piensa la operación y se puede editar sin un desarrollador.",
+          "Ruta del día congelada a una hora de corte: lo que entra después va al día siguiente, en lugar de reordenar una ruta en marcha.",
+          "Contacto del comprador oculto hasta el día de entrega.",
+          "Avisos de «despachado» y «voy para allá» por WhatsApp, el canal que el comprador ya mira.",
+          "Fuera del primer alcance: seguimiento en tiempo real del repartidor. Primero que la ruta se cumpla."
+        ],
+        "architecture": "El backend resuelve el código postal de cada dirección contra polígonos de zonas al guardarla y expone si hay cobertura. El checkout de la app valida cobertura y ventana antes de cobrar. La ruta del día se congela a la hora de corte y se reparte en paradas agrupadas por dirección. Los operadores la ven en la app y en la web de comercios, y cada cambio de estado del reparto dispara un aviso al comprador desde la API de operaciones.",
+        "domainDiagram": {
+          "title": "Del pedido a la puerta",
+          "caption": "Cada paso vive en un sistema distinto. El contrato entre ellos se escribió en un RFC antes de cada hito.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Dirección",
+                  "note": "código postal → zona"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Checkout",
+                  "note": "cobertura · ventana"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Corte del día",
+                  "note": "ruta congelada"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Ruta",
+                  "note": "paradas por dirección"
+                },
+                {
+                  "label": "Avisos",
+                  "note": "WhatsApp"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Entrega"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Agentes de código para el andamiaje repetitivo entre repos (tipos, endpoints, pantallas espejo) y para redactar RFCs y planes a partir de notas. Revisé y fusioné yo cada cambio, y los contratos entre front y back los decidí a mano.",
+        "challenges": [
+          "Mantener coherentes cinco repos con un solo contrato: los RFCs fueron la fuente de verdad.",
+          "Que el pickup de siempre siguiera intacto mientras el checkout aprendía de direcciones y ventanas.",
+          "Una ruta que no cambie a mitad del día sin perder los pedidos que llegan tarde.",
+          "Editar la cobertura por zonas sin desplegar: un editor de polígonos para el equipo interno."
+        ],
+        "outcomes": [
+          "Entrega programada funcionando de punta a punta: compra con dirección, cobertura por zonas, ruta del día y avisos al comprador.",
+          "Un RFC por hito, que sirvió para que backend y frontend entregaran en paralelo.",
+          "Herramientas para operar el reparto en la app y en la web de comercios."
+        ],
+        "lessons": [
+          "Una feature que cambia quién toca el pedido no es una feature: es un producto nuevo dentro del anterior.",
+          "Escribir el contrato antes del código ahorra más coordinación que cualquier reunión."
+        ],
+        "stack": [
+          "React Native",
+          "Next.js",
+          "Django",
+          "PostGIS",
+          "TypeScript",
+          "WhatsApp"
+        ],
+        "year": "2026",
+        "highlight": "Todo el stack",
+        "category": "Product",
+        "tier": 2,
+        "spotlight": false,
+        "webUrl": "https://www.cheaf.com",
+        "cover": {
+          "src": "/projects/tienda-cheaf-online/cover-a0a7a38b.webp",
+          "alt": "Esquema del flujo de entrega: dirección, cobertura por zona, ruta del día y entrega",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/tienda-cheaf-online/cover-a0a7a38b.mp4",
+          "videoSmall": "/projects/tienda-cheaf-online/cover-a0a7a38b-sm.mp4"
+        }
+      },
+      {
+        "slug": "cheaf-partners-pwa",
+        "title": "Cheaf — App de comercios como PWA",
+        "description": "Una sola web instalable para reemplazar la app nativa de comercios, con paridad de funciones: armado de paquetes con escáner, pedidos, horarios y facturación por roles.",
+        "overview": "Los comercios aliados de Cheaf operaban con una app nativa y una web aparte. Construí una PWA que reúne las dos y está pensada para reemplazarlas, con las mismas funciones y sin pasar por las tiendas de apps.",
+        "detailParagraphs": [
+          "Mantener una app nativa para comercios cuesta lo mismo que una app de consumo, pero se usa en pocas pantallas y en dispositivos que no controla nadie. Una PWA se actualiza al instante y no espera revisión de las tiendas.",
+          "Fui el único autor del repo. Porté las pantallas una a una, con paridad: si el comercio lo hacía en la app nativa, tenía que poder hacerlo aquí.",
+          "Lo difícil no fue la interfaz sino lo que la web no trae de serie: escanear códigos de barras en iPhone, recibir push con la pestaña cerrada y funcionar con mala señal."
+        ],
+        "context": "Proyecto interno de Cheaf (ago–dic 2026). Interfaz confidencial: aquí solo hay esquemas y capacidades.",
+        "problem": "Dos productos para el mismo comercio (app nativa y web) duplicaban cada cambio, y cada arreglo en la app nativa esperaba la revisión de las tiendas.",
+        "users": [
+          "Personal de tienda que arma paquetes y entrega pedidos.",
+          "Encargados que gestionan horarios, stock y facturación.",
+          "Supervisores con vista por zona."
+        ],
+        "constraints": [
+          "Paridad con la app nativa: ningún comercio podía perder una función.",
+          "iPhone sin API nativa de escaneo de códigos de barras en la web.",
+          "Datos de facturación visibles solo para quien tiene el rol."
+        ],
+        "role": "Software Engineer · autor único del repo — Cheaf",
+        "productApproach": "Inventario de pantallas de la app nativa y la web, y migración por paridad: cada pantalla portada con su caso de uso, no un rediseño. Lo nuevo, como el editor de cobertura, llegó después de cubrir lo existente.",
+        "productDecisions": [
+          "PWA instalable y no otra app nativa: actualizaciones instantáneas y un solo código.",
+          "Escáner con un polyfill WASM servido desde el propio dominio, sin depender de un CDN externo.",
+          "Facturación con acceso por roles y exportación a PDF y XLSX.",
+          "CSP estricta con nonce, sin unsafe-inline ni unsafe-eval."
+        ],
+        "architecture": "Next.js con App Router y service worker propio: shell de la app en caché, aviso de nueva versión y push web con FCM. El escáner usa BarcodeDetector cuando existe y un polyfill WASM cuando no, como en iPhone. Los componentes se documentan en Storybook con revisión visual en Chromatic.",
+        "domainDiagram": {
+          "title": "Una web, todos los roles",
+          "caption": "El rol decide qué módulos se ven. El service worker mantiene la app usable con mala señal.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Comercio",
+                  "note": "instala la PWA"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Paquetes",
+                  "note": "escáner"
+                },
+                {
+                  "label": "Pedidos",
+                  "note": "push"
+                },
+                {
+                  "label": "Horarios"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Facturación",
+                  "note": "por roles · PDF · XLSX"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Service worker",
+                  "note": "caché · actualización"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Agentes para portar pantallas repetitivas y generar historias de Storybook, con los contratos de la API y la seguridad (CSP, roles) definidos y revisados a mano.",
+        "challenges": [
+          "Escanear códigos de barras en Safari de iPhone sin API nativa.",
+          "Push web con la app cerrada, también en iOS instalada como PWA.",
+          "Una CSP estricta sin romper librerías que inyectan estilos."
+        ],
+        "outcomes": [
+          "PWA con paridad de funciones con la app nativa: paquetes, pedidos, horarios, facturación y vista por zona.",
+          "Escáner de códigos de barras funcionando en iPhone.",
+          "Un solo código para lo que antes eran dos productos."
+        ],
+        "lessons": [
+          "Migrar por paridad es menos vistoso que rediseñar, pero es lo que permite apagar el sistema viejo.",
+          "En la web, lo nativo se resuelve con capacidades progresivas, no con promesas."
+        ],
+        "stack": [
+          "Next.js",
+          "PWA",
+          "TypeScript",
+          "Service Worker",
+          "FCM",
+          "WASM",
+          "Storybook"
+        ],
+        "year": "2026",
+        "highlight": "PWA",
+        "category": "Web",
+        "tier": 2,
+        "spotlight": false,
+        "cover": {
+          "src": "/projects/cheaf-partners-pwa/cover-5c8d6041.webp",
+          "alt": "Esquema de la PWA de comercios: módulos por rol sobre un service worker",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/cheaf-partners-pwa/cover-5c8d6041.mp4",
+          "videoSmall": "/projects/cheaf-partners-pwa/cover-5c8d6041-sm.mp4"
+        }
+      },
+      {
+        "slug": "cheaf-mcp",
+        "title": "Cheaf — MCP de datos para agentes",
+        "description": "Un servidor MCP propio que conecta Claude, Claude Code y Cursor a la analítica de la empresa: solo lectura, con login corporativo, enmascarado y auditoría por usuario.",
+        "overview": "El equipo ya usaba agentes de AI para consultar analítica, pero a través de un MCP de terceros sin versión fija y con claves repartidas. Construí un MCP remoto propio con login de Google corporativo, que da a los agentes acceso gobernado a eventos, insights, flags, experimentos y consultas de solo lectura.",
+        "detailParagraphs": [
+          "Un agente con acceso a datos es tan seguro como la herramienta que le das. Un MCP de terceros sin versión fija puede cambiar de un día para otro, y una clave compartida no dice quién preguntó qué.",
+          "El MCP lo despliega la empresa, entra con la cuenta corporativa y nadie maneja claves. Cada llamada queda registrada a nombre de quien la hizo.",
+          "Las consultas son de solo lectura y salen acotadas: límite automático de filas, tope de caracteres y correos enmascarados. Las dos herramientas que escriben están apagadas salvo que se activen a propósito."
+        ],
+        "context": "Herramienta interna de Cheaf (dic 2026), en mi etapa como AI Product Engineer. Sin datos, nombres de tablas ni URLs internas.",
+        "problem": "Los agentes son útiles para preguntar a los datos en lenguaje natural, pero sin gobierno se convierten en un riesgo: claves compartidas, herramientas que cambian sin aviso y ningún registro de quién consultó qué.",
+        "users": [
+          "Producto, datos e ingeniería consultando analítica desde Claude, Claude Code o Cursor.",
+          "Quien responde por la seguridad de los datos y necesita trazabilidad."
+        ],
+        "constraints": [
+          "Sin claves en las máquinas de las personas: acceso con identidad corporativa.",
+          "Nada de escrituras por defecto.",
+          "Datos personales enmascarados antes de llegar al modelo."
+        ],
+        "role": "AI Product Engineer · diseño e implementación — Cheaf",
+        "productApproach": "Lo traté como un producto para dos usuarios: el agente, que necesita herramientas pequeñas y bien descritas, y la persona responsable de los datos, que necesita límites y registro. Cada herramienta hace una sola cosa y devuelve un resultado acotado.",
+        "productDecisions": [
+          "MCP remoto con OAuth y no un paquete local: una sola versión, desplegada por la empresa.",
+          "Consultas solo SELECT, devueltas en CSV y con LIMIT automático.",
+          "Escrituras (anotaciones, flags) detrás de un flag explícito y apagadas por defecto.",
+          "Una interfaz DataSource para sumar otras fuentes, como un warehouse, sin cambiar las herramientas."
+        ],
+        "architecture": "Servidor MCP remoto desplegado en Vercel. El login es OAuth de Google restringido al dominio corporativo. Las herramientas se agrupan en dos familias: descubrimiento y consulta de datos (fuentes, tablas, descripción, SELECT de solo lectura) y analítica de producto (eventos, propiedades, insights, dashboards, flags, experimentos, cohortes, encuestas). Cada llamada pasa por el enmascarado y los topes, y queda en un registro por usuario.",
+        "architectureDiagram": {
+          "title": "Acceso gobernado",
+          "caption": "El modelo nunca ve una clave ni un correo sin enmascarar. Cada llamada queda a nombre de quien la hizo.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Claude · Claude Code · Cursor"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "OAuth corporativo",
+                  "note": "sin claves locales"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "cheaf-mcp",
+                  "note": "herramientas pequeñas y descritas"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Datos",
+                  "note": "solo SELECT · LIMIT"
+                },
+                {
+                  "label": "Analítica",
+                  "note": "eventos · flags · experimentos"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Enmascarado · topes · auditoría"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Es el objeto del caso: diseño de herramientas MCP para agentes (nombres, descripciones y salidas que un modelo usa bien), límites de contexto y guardas de seguridad entre el modelo y los datos.",
+        "challenges": [
+          "Descripciones de herramientas que un modelo elija bien sin cargar todo el esquema de datos en el contexto.",
+          "Respuestas acotadas: una consulta sin límite llena el contexto y degrada la respuesta.",
+          "Equilibrar utilidad y seguridad: solo lectura por defecto, sin volver la herramienta inútil."
+        ],
+        "outcomes": [
+          "Reemplazó un MCP de terceros sin versión fija por uno propio, gobernado por la empresa.",
+          "Acceso con identidad corporativa y registro de cada consulta por usuario.",
+          "Escrituras apagadas por defecto y datos personales enmascarados."
+        ],
+        "lessons": [
+          "El diseño de un MCP es diseño de producto: el usuario es un modelo y lee las descripciones al pie de la letra.",
+          "Gobernar el acceso de los agentes es lo que permite que una empresa los use con datos reales."
+        ],
+        "stack": [
+          "MCP",
+          "TypeScript",
+          "OAuth",
+          "Vercel",
+          "PostHog",
+          "Claude"
+        ],
+        "year": "2026",
+        "highlight": "Agentes",
+        "category": "AI",
+        "tier": 2,
+        "spotlight": false,
+        "cover": {
+          "src": "/projects/cheaf-mcp/cover-0a560553.webp",
+          "alt": "Esquema del MCP: agentes con login corporativo acceden a datos y analítica con enmascarado y auditoría",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/cheaf-mcp/cover-0a560553.mp4",
+          "videoSmall": "/projects/cheaf-mcp/cover-0a560553-sm.mp4"
+        }
+      },
+      {
+        "slug": "chispa",
+        "title": "Chispa — práctica adaptativa para niños",
+        "description": "Práctica de matemáticas, inglés, pensamiento crítico y más para niños de 8 a 11 años: funciona sin conexión y sin cuentas, y el tutor con AI es opcional y nunca da la respuesta.",
+        "overview": "Chispa es una app de práctica para niños de 8 a 11 años en cinco «superpoderes»: matemáticas, inglés, pensamiento crítico, comunicación y algoritmos. Se adapta al nivel de cada niño, escribe los ejercicios alrededor de lo que le gusta y les da a los padres temas para conversar en la semana.",
+        "detailParagraphs": [
+          "La mayoría de las apps infantiles piden una cuenta, mandan datos a terceros y premian con castigos disfrazados. Chispa hace lo contrario: no tiene cuentas, guarda todo en el dispositivo y las recompensas nunca restan.",
+          "El motor adaptativo es determinista: estima el nivel con un modelo Elo/Rasch, repasa con repetición espaciada y solo desbloquea una habilidad cuando la anterior está dominada.",
+          "La AI es opcional y está acotada: un tutor socrático que hace preguntas en vez de dar la respuesta, y un paso que suaviza el tono de la retroalimentación. La calificación la hace siempre la rúbrica local, y si no hay clave o la llamada falla, la app sigue igual."
+        ],
+        "context": "Producto propio (2026), publicado en chispa.jsburbano.dev.",
+        "problem": "Practicar en casa depende de que un adulto sepa explicar, y las apps que lo resuelven suelen cobrar con datos del niño o con mecánicas adictivas.",
+        "users": [
+          "Niños de 8 a 11 años.",
+          "Padres y madres que quieren acompañar sin ser profesores."
+        ],
+        "constraints": [
+          "Datos de menores: nada sale del dispositivo sin necesidad.",
+          "Funcionar sin conexión, en tabletas y celulares.",
+          "La AI no puede ser la fuente de la calificación ni dar respuestas."
+        ],
+        "role": "AI Product Engineer · producto, diseño e implementación",
+        "productApproach": "Primero el motor y el contenido, probados sin AI. La AI entró al final, como una capa que mejora la experiencia pero de la que nada depende.",
+        "productDecisions": [
+          "Sin cuentas: el progreso se pasa entre dispositivos exportando un archivo.",
+          "Tutor socrático: pregunta, no responde.",
+          "AI apagada por defecto y con caída silenciosa a la rúbrica local.",
+          "Recompensas sin castigo."
+        ],
+        "architecture": "Monorepo con cuatro paquetes: motor adaptativo, contenido, interfaz y web. La web es una PWA instalable en Next.js que funciona sin conexión. Dos rutas de API llaman a Claude (Haiku) solo si la familia activa el tutor en Ajustes, y nunca envían datos del niño.",
+        "architectureDiagram": {
+          "title": "La AI, al borde",
+          "caption": "Todo funciona sin la capa de AI. El tutor solo pregunta.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Niño",
+                  "note": "ejercicio con sus intereses"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Motor adaptativo",
+                  "note": "Elo/Rasch · repetición espaciada"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Rúbrica local",
+                  "note": "califica siempre"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Tutor socrático",
+                  "note": "opcional · Claude Haiku"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Panel familiar",
+                  "note": "conversaciones de la semana"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Tutor socrático con Claude Haiku limitado por diseño (no da respuestas, no califica, no recibe datos del niño) y desarrollo con agentes sobre un motor cubierto por tests.",
+        "challenges": [
+          "Que el tutor no dé la respuesta, ni cuando el niño insiste.",
+          "Un motor adaptativo que no frustre: dominar antes de avanzar sin estancarse.",
+          "Accesibilidad y uso con dedos pequeños en iPad."
+        ],
+        "outcomes": [
+          "PWA publicada que funciona sin conexión y sin cuentas.",
+          "40 habilidades en cinco áreas, con micro-lecciones y ejemplos resueltos.",
+          "230 tests unitarios y 36 pruebas end-to-end, también en iPad."
+        ],
+        "lessons": [
+          "Con menores, la mejor decisión de privacidad es no recoger el dato.",
+          "La AI aporta más cuando nada depende de ella."
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "PWA",
+          "Claude",
+          "Vitest",
+          "Playwright"
+        ],
+        "year": "2026",
+        "highlight": "EdTech",
+        "category": "AI",
+        "tier": 2,
+        "spotlight": false,
+        "webUrl": "https://chispa.jsburbano.dev",
+        "cover": {
+          "src": "/projects/chispa/cover-c7eed54a.webp",
+          "alt": "Chispa en el MacBook y en el celular",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/chispa/cover-c7eed54a.mp4",
+          "videoSmall": "/projects/chispa/cover-c7eed54a-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/chispa/shot-inicio-9ccc2771.webp",
+            "alt": "Inicio con la misión del día y el progreso en los cinco superpoderes (perfil de demostración)",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/chispa/shot-practica-d264f4dc.webp",
+            "alt": "Micro-lección de matemáticas con ejemplo resuelto en el tablero",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/chispa/shot-familia-4c2c7b4b.webp",
+            "alt": "Panel familiar con el avance y temas para conversar en la semana",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/chispa/shot-celular-c640e20c.webp",
+            "alt": "La misma lección en el celular",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
+      },
+      {
+        "slug": "supportmind-ai",
+        "title": "SupportMind AI — copiloto de soporte",
+        "description": "Clasifica tickets, busca en la base de conocimiento y propone una respuesta con sus fuentes. Una persona aprueba, edita o rechaza cada sugerencia.",
+        "overview": "SupportMind AI es un copiloto para equipos de soporte. Al analizar un ticket devuelve categoría, prioridad, sentimiento, resumen, respuesta sugerida, acción recomendada, confianza y las fuentes de la base de conocimiento que usó. Nada se envía sin que una persona lo apruebe.",
+        "detailParagraphs": [
+          "El valor de un copiloto de soporte no está en redactar bonito: está en que el agente pueda confiar en la sugerencia, y para eso tiene que ver de dónde salió.",
+          "Cada análisis cita sus fuentes y trae una confianza. Por debajo del umbral, el sistema no sugiere: marca el ticket para revisión humana.",
+          "Aprobar, editar o rechazar queda registrado, y el panel de analítica muestra la tasa de aprobación y la confianza: la evaluación del modelo sale del uso real."
+        ],
+        "context": "Proyecto de demostración propio (2026), construido para mostrar un flujo completo de RAG con aprobación humana. Los tickets y documentos de la demo son ficticios.",
+        "problem": "Los equipos de soporte pierden tiempo clasificando tickets, buscando en la documentación y redactando respuestas parecidas, y una AI que responde sola es un riesgo que nadie quiere asumir.",
+        "users": [
+          "Agentes de soporte.",
+          "Líderes de soporte que miden la calidad de las sugerencias."
+        ],
+        "constraints": [
+          "La AI nunca responde al cliente directamente.",
+          "Salidas que el sistema pueda validar, no prosa libre.",
+          "Proveedor de modelo intercambiable."
+        ],
+        "role": "AI Product Engineer · diseño e implementación",
+        "productApproach": "Diseñé el flujo alrededor de la decisión humana: la AI prepara, la persona decide y esa decisión alimenta la medición.",
+        "productDecisions": [
+          "Salida solo en JSON, validada con esquemas estrictos.",
+          "Umbral de confianza con caída a revisión humana.",
+          "Fuentes citadas en cada sugerencia.",
+          "Prompts versionados, para comparar cambios con datos."
+        ],
+        "architecture": "Web en Next.js y API en FastAPI con SQLAlchemy y Alembic. La base de conocimiento se divide en fragmentos y se guarda como embeddings en Postgres con pgvector. Al analizar un ticket, la API recupera los fragmentos relevantes, arma el prompt versionado, pide una salida JSON y la valida con Pydantic antes de mostrarla.",
+        "architectureDiagram": {
+          "title": "RAG con decisión humana",
+          "caption": "Por debajo del umbral de confianza, el ticket va directo a una persona.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Ticket"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Recuperación",
+                  "note": "pgvector · base de conocimiento"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Modelo",
+                  "note": "prompt versionado · JSON"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Validación",
+                  "note": "esquema estricto · confianza"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Agente",
+                  "note": "aprueba · edita · rechaza"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "RAG con embeddings en pgvector, salidas estructuradas validadas con esquemas, umbral de confianza con human-in-the-loop y prompts versionados. El proveedor de modelo está detrás de una interfaz.",
+        "challenges": [
+          "Que el modelo devuelva siempre JSON válido, y qué hacer cuando no.",
+          "Fragmentar la documentación sin cortar el contexto que hace útil una respuesta.",
+          "Medir la calidad con el uso real y no solo con ejemplos de prueba."
+        ],
+        "outcomes": [
+          "Flujo completo de ticket a respuesta aprobada, con fuentes y confianza.",
+          "Panel de analítica con tasa de aprobación y confianza.",
+          "Tests end-to-end de la API con el modelo simulado."
+        ],
+        "lessons": [
+          "En soporte, la confianza en la AI se gana mostrando las fuentes, no la redacción.",
+          "La decisión humana es también el mejor conjunto de evaluación."
+        ],
+        "stack": [
+          "Next.js",
+          "FastAPI",
+          "PostgreSQL",
+          "pgvector",
+          "OpenAI",
+          "Pydantic"
+        ],
+        "year": "2026",
+        "highlight": "RAG",
+        "category": "AI",
+        "tier": 3,
+        "spotlight": false,
+        "cover": {
+          "src": "/projects/supportmind-ai/cover-9396ea60.webp",
+          "alt": "SupportMind AI: análisis de un ticket con respuesta sugerida, confianza y fuentes",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/supportmind-ai/cover-9396ea60.mp4",
+          "videoSmall": "/projects/supportmind-ai/cover-9396ea60-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/supportmind-ai/shot-analisis-87eadc5d.webp",
+            "alt": "Análisis de un ticket: categoría, respuesta sugerida, confianza, fuentes y aprobación humana (datos ficticios)",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/supportmind-ai/shot-tickets-7f60bdb3.webp",
+            "alt": "Bandeja de tickets con el estado del análisis de AI",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/supportmind-ai/shot-conocimiento-cbb9b030.webp",
+            "alt": "Base de conocimiento que alimenta la búsqueda (RAG)",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/supportmind-ai/shot-analitica-d6ea24f8.webp",
+            "alt": "Analítica de aprobación y confianza de las sugerencias",
+            "width": 2400,
+            "height": 1500
+          }
+        ]
+      },
+      {
+        "slug": "explorador",
+        "title": "Explorador — tutor adaptativo escolar",
+        "description": "Plataforma de práctica para colegio en Colombia: diagnóstico, misiones por habilidad, grupos con un guía y un tutor con AI por misión.",
+        "overview": "Explorador es una plataforma de práctica escolar para Colombia. Los estudiantes son «exploradores», los padres o profesores son «guías» y los grupos son «expediciones». Un diagnóstico ubica al estudiante, las misiones trabajan habilidades concretas y un tutor con AI acompaña cada misión.",
+        "detailParagraphs": [
+          "A diferencia de Chispa, Explorador está pensado para que un adulto asigne y siga el trabajo: tiene cuentas, roles, grupos y planes de pago.",
+          "El piloto tiene contenido completo para tercer grado. La estructura (habilidades, misiones, asignaciones) está pensada para crecer grado por grado sin rehacer el producto.",
+          "El tutor responde en streaming y con un límite corto de tokens: acompaña la misión, no la resuelve."
+        ],
+        "context": "Producto propio en etapa de piloto (2026), sin desplegar en público.",
+        "problem": "Los guías no tienen cómo saber en qué habilidad se traba cada estudiante ni asignarle práctica a su medida sin preparar material a mano.",
+        "users": [
+          "Estudiantes de primaria y bachillerato.",
+          "Padres y profesores que guían a uno o varios estudiantes."
+        ],
+        "constraints": [
+          "Contenido alineado con el currículo colombiano.",
+          "Tutor con AI acotado en costo y en alcance.",
+          "Cuentas de menores gestionadas por un adulto."
+        ],
+        "role": "AI Product Engineer · producto e implementación",
+        "productApproach": "Empecé por un grado completo en vez de diez a medias: un piloto donde el diagnóstico, las misiones y el seguimiento funcionan de verdad.",
+        "productDecisions": [
+          "Roles separados para estudiante y guía desde el registro.",
+          "Diagnóstico antes de la primera misión.",
+          "Tutor por misión con límite corto de respuesta.",
+          "Planes familiar y para guías."
+        ],
+        "architecture": "Next.js con autenticación propia (JWT y recuperación de contraseña), Postgres con Drizzle, correos con Resend y pagos con Stripe. El tutor usa el AI SDK con streaming y solo se activa si hay clave configurada.",
+        "domainDiagram": {
+          "title": "Del diagnóstico a la misión",
+          "caption": "El guía ve en qué habilidad se traba cada explorador.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Explorador",
+                  "note": "registro con un guía"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Diagnóstico"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Misiones",
+                  "note": "por habilidad"
+                },
+                {
+                  "label": "Tutor",
+                  "note": "AI por misión"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Expedición",
+                  "note": "seguimiento del guía"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Tutor por misión con el AI SDK en streaming y límite de tokens, y desarrollo asistido por agentes con reglas del repo (AGENTS.md) para mantener las convenciones.",
+        "challenges": [
+          "Un tutor útil con respuestas cortas y costo controlado.",
+          "Modelar habilidades, misiones y asignaciones para crecer por grados.",
+          "Separar bien lo que ve el estudiante y lo que ve el guía."
+        ],
+        "outcomes": [
+          "Piloto completo de tercer grado: diagnóstico, misiones, recompensas y expediciones.",
+          "Cuentas con roles, recuperación de contraseña y planes de pago.",
+          "Tutor con AI por misión."
+        ],
+        "lessons": [
+          "Un grado completo enseña más sobre el producto que el temario entero a medias.",
+          "En edtech, el usuario que paga (el guía) y el que usa (el estudiante) necesitan productos distintos dentro de la misma app."
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "PostgreSQL",
+          "Drizzle",
+          "AI SDK",
+          "Stripe"
+        ],
+        "year": "2026",
+        "highlight": "EdTech",
+        "category": "AI",
+        "tier": 3,
+        "spotlight": false,
+        "cover": {
+          "src": "/projects/explorador/cover-a7770ac8.webp",
+          "alt": "Explorador en el MacBook y en el celular, con datos de prueba",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/explorador/cover-a7770ac8.mp4",
+          "videoSmall": "/projects/explorador/cover-a7770ac8-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/explorador/shot-ruta-ec4f276d.webp",
+            "alt": "Ruta del día y cola de la semana de un explorador de 3.º de primaria (datos de prueba)",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/explorador/shot-mision-39dde117.webp",
+            "alt": "Misión de fracciones con pistas del tutor con AI",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/explorador/shot-celular-ae5ec9ba.webp",
+            "alt": "La ruta del día en el celular",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
       }
     ],
     "mobile": [
@@ -1652,7 +2431,7 @@
         "highlight": "Team Lead",
         "category": "Mobile",
         "featured": true,
-        "role": "Senior Mobile Engineer · Team Lead — Cheaf",
+        "role": "Mobile Engineer · Team Lead — Cheaf",
         "problem": "En un marketplace con pago y entrega, la fricción de onboarding y los fallos en el camino crítico no se pagan en quejas: se pagan en retención. Un doble tap que duplica una orden o un pago que queda en un estado ambiguo destruyen la confianza más rápido de lo que cualquier feature la construye.",
         "productApproach": "Optimicé el camino crítico (descubrir → pedir → pagar → recibir) midiendo drop-offs y endureciendo edge cases.",
         "aiLeverage": "Refactor y documentación de flujos críticos asistidos por AI, con revisión humana obligatoria en todo lo que toca pagos o persistencia.",
@@ -1772,6 +2551,211 @@
         ],
         "spotlight": false,
         "tier": 2
+      },
+      {
+        "slug": "cheaf-wrapped-2026",
+        "title": "Cheaf Wrapped 2026",
+        "description": "El resumen del año de cada usuario, de punta a punta: RFC, cálculo en backend, motor de historias con motion y sonido, y un pasaporte 9:16 para compartir.",
+        "overview": "Cheaf Wrapped es el resumen del año dentro de la app: cada usuario ve en historias lo que rescató, sus favoritos y su «personalidad» de compra, y termina con un pasaporte para compartir. Me encargué del RFC, del modelo de cálculo en el backend, del motor de historias en la app y de los textos.",
+        "detailParagraphs": [
+          "Una campaña de fin de año tiene fecha fija: si no sale a tiempo, no sale. Eso obligó a decidir pronto qué se calculaba, dónde y qué pasaba con quien tenía pocos datos.",
+          "El cálculo corre en el backend por país, con reglas documentadas para cada métrica del resumen, y la app solo pinta. Así se puede corregir una regla sin publicar otra versión.",
+          "En la app construí un motor de historias reutilizable: animación, sonido, avance por toque, Reducir movimiento y un pasaporte final en 9:16 para compartir en redes."
+        ],
+        "context": "Campaña de Cheaf en producción (dic 2026). Sin cifras ni capturas reales: esquema del flujo y decisiones.",
+        "problem": "Un resumen del año personalizado tiene que estar listo en días, funcionar para quien compró una vez y para quien compró cien, y no publicar nada que el usuario no quiera compartir.",
+        "users": [
+          "Usuarios de la app que quieren ver y compartir su año.",
+          "El equipo de marketing, que necesita un momento compartible."
+        ],
+        "constraints": [
+          "Fecha fija de lanzamiento.",
+          "Usuarios con muy pocos datos: el resumen no puede quedar vacío ni sonar triste.",
+          "Accesibilidad: el motion se respeta con Reducir movimiento."
+        ],
+        "role": "AI Product Engineer · front, back y copy — Cheaf",
+        "productApproach": "Empecé por el RFC: qué historias, con qué reglas y qué pasa en los casos borde. Después backend y front avanzaron en paralelo contra ese contrato, y el acceso quedó detrás de un flag con ventana de fechas.",
+        "productDecisions": [
+          "Calcular en el backend y pintar en la app: las reglas se corrigen sin publicar una versión.",
+          "Historias con alternativa para quien tiene pocos datos, en vez de ocultar el Wrapped.",
+          "Acceso por deep link y feature flag con ventana de fechas.",
+          "Compartir una imagen 9:16 generada en el dispositivo, sin subir datos a un servicio externo."
+        ],
+        "architecture": "El backend calcula el resumen por país (ranking, personalidad, favoritos, categorías) con reglas de negocio documentadas, lo deja listo para consulta y lo expone por un endpoint. La app abre el Wrapped por deep link o desde un acceso con flag, reproduce las historias con su motor de animación y sonido y genera el pasaporte para compartir en el propio teléfono.",
+        "domainDiagram": {
+          "title": "Del dato a la historia",
+          "caption": "Las reglas viven en el backend. La app solo reproduce.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Compras del año"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Cálculo por país",
+                  "note": "reglas documentadas"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Historias",
+                  "note": "motion · sonido · Reducir movimiento"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Pasaporte 9:16",
+                  "note": "se comparte desde el teléfono"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Agentes para el andamiaje del motor de historias y de los endpoints, y para iterar los textos. Las reglas de cálculo y el tono final los decidí y revisé yo.",
+        "challenges": [
+          "Animación y sonido fluidos en Android de gama media.",
+          "Resúmenes que se sientan personales también con pocos datos.",
+          "Coordinar RFC, backend, app y copy en una ventana de días."
+        ],
+        "outcomes": [
+          "Wrapped entregado de punta a punta: RFC, backend, app y textos.",
+          "Motor de historias reutilizable para próximas campañas.",
+          "Pasaporte 9:16 compartible y accesibilidad con Reducir movimiento."
+        ],
+        "lessons": [
+          "Con fecha fija, el RFC no frena: es lo que permite trabajar en paralelo sin rehacer.",
+          "El caso borde (quien casi no compró) es el que decide si la campaña se siente cuidada."
+        ],
+        "stack": [
+          "React Native",
+          "Reanimated",
+          "Django",
+          "TypeScript",
+          "Feature flags"
+        ],
+        "year": "2026",
+        "highlight": "Campaña",
+        "category": "Mobile",
+        "tier": 2,
+        "spotlight": false,
+        "cover": {
+          "src": "/projects/cheaf-wrapped-2026/cover-0ee55cd5.webp",
+          "alt": "Esquema de historias del resumen del año en un teléfono, con el pasaporte final para compartir",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/cheaf-wrapped-2026/cover-0ee55cd5.mp4",
+          "videoSmall": "/projects/cheaf-wrapped-2026/cover-0ee55cd5-sm.mp4"
+        }
+      },
+      {
+        "slug": "qr-orders",
+        "title": "QR Orders — menú y pedidos por QR",
+        "description": "App para que un negocio pequeño publique su menú en un QR y reciba pedidos sin que el cliente tenga que registrarse.",
+        "overview": "QR Orders es una app móvil para negocios pequeños: el dueño carga sus productos, genera un QR y recibe los pedidos en el celular. El cliente escanea, elige y pide dejando solo su nombre y teléfono, sin descargar nada ni crear una cuenta.",
+        "detailParagraphs": [
+          "Un negocio pequeño no necesita un sistema de pedidos: necesita dejar de tomar pedidos por WhatsApp a mano. QR Orders resuelve solo eso.",
+          "Cada pedido pasa por estados simples (pendiente, aceptado, listo, entregado), y el dueño recibe una notificación cuando llega uno nuevo.",
+          "El modelo es freemium: un plan gratuito con límite de productos y pedidos al mes, y un plan pago por suscripción en la app."
+        ],
+        "context": "Producto propio (2026), en preparación para publicar en las tiendas.",
+        "problem": "Los negocios pequeños toman pedidos por chat y por teléfono: se pierden mensajes, se confunden pedidos y no hay un menú actualizado al que mandar al cliente.",
+        "users": [
+          "Dueños de negocios pequeños de comida y comercio.",
+          "Sus clientes, que piden desde el navegador."
+        ],
+        "constraints": [
+          "El cliente no instala nada ni se registra.",
+          "Precios en varias monedas (COP, USD, EUR).",
+          "Operación con un solo celular."
+        ],
+        "role": "Product Engineer · producto e implementación",
+        "productApproach": "El alcance más pequeño que reemplaza el chat: menú, QR, pedido y estados. Todo lo demás (pagos en línea, mesas, inventario) quedó fuera a propósito.",
+        "productDecisions": [
+          "Pedido sin login: nombre y teléfono bastan.",
+          "Cuatro estados de pedido, no más.",
+          "Notificaciones push en modo best effort desde Cloud Functions.",
+          "Freemium con límites claros en vez de prueba gratuita."
+        ],
+        "architecture": "App en Expo con Expo Router y TypeScript, sobre Firebase (Auth, Firestore, Storage y Functions). React Query para los datos y Zustand para el estado local. El menú se abre por enlace profundo desde el QR y las suscripciones van con RevenueCat.",
+        "domainDiagram": {
+          "title": "Del QR al pedido",
+          "caption": "El cliente nunca crea una cuenta.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "QR",
+                  "note": "enlace al menú"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Cliente",
+                  "note": "elige y pide con nombre y teléfono"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Pedido",
+                  "note": "pendiente → aceptado → listo → entregado"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Dueño",
+                  "note": "push · gestión desde el celular"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Construido con agentes de código (Cursor) a partir de una especificación del MVP, con revisión de reglas de seguridad de Firestore y de los flujos de pago hecha a mano.",
+        "challenges": [
+          "Reglas de Firestore que dejen pedir sin cuenta sin abrir la base.",
+          "Push confiable sin bloquear el pedido si la notificación falla.",
+          "Límites del plan gratuito aplicados en el servidor."
+        ],
+        "outcomes": [
+          "MVP completo: menú, QR, pedidos con estados, push y suscripción.",
+          "Checklist de publicación y guía de diseño según las HIG de Apple."
+        ],
+        "lessons": [
+          "Para un negocio pequeño, quitar un paso al cliente vale más que sumar una función al dueño."
+        ],
+        "stack": [
+          "Expo",
+          "React Native",
+          "TypeScript",
+          "Firebase",
+          "RevenueCat"
+        ],
+        "year": "2026",
+        "highlight": "Mobile",
+        "category": "Mobile",
+        "tier": 3,
+        "spotlight": false,
+        "cover": {
+          "src": "/projects/qr-orders/cover-bc273d8b.webp",
+          "alt": "Esquema de QR Orders: un QR abre el menú y el pedido llega al celular del dueño",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/qr-orders/cover-bc273d8b.mp4",
+          "videoSmall": "/projects/qr-orders/cover-bc273d8b-sm.mp4"
+        }
       }
     ]
   },
