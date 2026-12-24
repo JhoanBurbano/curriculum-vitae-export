@@ -55,6 +55,26 @@ const APPS = {
     ["admin-alerts.png", "alertas", "Alertas: credencial usada en dos puertas, ingresos manuales y scanners sin conexión", "Alerts: a credential used at two gates, manual entries and offline scanners"],
     ["admin-devices.png", "dispositivos", "Dispositivos: scanners enrolados, su zona y su última conexión", "Devices: enrolled scanners, their zone and last connection"],
   ],
+  // Perfil ficticio «Luna» inyectado en el navegador (Chispa no tiene cuentas).
+  chispa: [
+    ["desktop-home.png", "inicio", "Inicio con la misión del día y el progreso en los cinco superpoderes (perfil de demostración)", "Home with today's mission and progress across the five superpowers (demo profile)"],
+    ["desktop-practica.png", "practica", "Micro-lección de matemáticas con ejemplo resuelto en el tablero", "Math micro-lesson with a worked example on the board"],
+    ["desktop-familia.png", "familia", "Panel familiar con el avance y temas para conversar en la semana", "Family panel with progress and topics to talk about this week"],
+    ["phone-practica.png", "celular", "La misma lección en el celular", "The same lesson on a phone"],
+  ],
+  // Seed del propio repo: tickets y clientes ficticios (@example.com).
+  "supportmind-ai": [
+    ["desktop-ticket.png", "analisis", "Análisis de un ticket: categoría, respuesta sugerida, confianza, fuentes y aprobación humana (datos ficticios)", "Ticket analysis: category, suggested reply, confidence, sources and human approval (fictional data)"],
+    ["desktop-tickets.png", "tickets", "Bandeja de tickets con el estado del análisis de AI", "Ticket inbox with AI analysis status"],
+    ["desktop-knowledge.png", "conocimiento", "Base de conocimiento que alimenta la búsqueda (RAG)", "Knowledge base that feeds retrieval (RAG)"],
+    ["desktop-analytics.png", "analitica", "Analítica de aprobación y confianza de las sugerencias", "Approval and confidence analytics for suggestions"],
+  ],
+  // Cuenta de prueba local con un explorador ficticio de 3.º de primaria.
+  explorador: [
+    ["desktop-ruta.png", "ruta", "Ruta del día y cola de la semana de un explorador de 3.º de primaria (datos de prueba)", "Today's path and weekly queue for a third-grade explorer (test data)"],
+    ["desktop-mision.png", "mision", "Misión de fracciones con pistas del tutor con AI", "Fractions mission with AI tutor hints"],
+    ["phone-ruta.png", "celular", "La ruta del día en el celular", "Today's path on a phone"],
+  ],
   "lingoquesto-case": [
     ["desktop-dashboard.png", "panel", "Panel del profesor con el progreso de cada estudiante (modo demo)", "Teacher dashboard with each student's progress (demo mode)"],
     ["desktop-oral-practice.png", "practica-oral", "Práctica oral por voz en sala grupal (modo demo)", "Voice speaking practice in a group room (demo mode)"],

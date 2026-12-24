@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-24 — Casos de los últimos años: Cheaf y productos propios
+
+Rama `feat/casos-recientes`. Ocho casos nuevos en ES y EN, sacados de los repos (solo lectura) y confirmados con Jhoan. No hay cifras de uso ni de negocio: no las hay confirmadas.
+
+- **Cheaf, en esquema** (interfaz confidencial, sin datos internos):
+  - Tienda Cheaf Online: entrega programada en todo el stack.
+  - PWA de comercios: paridad con la app nativa para poder reemplazarla.
+  - cheaf-mcp: acceso gobernado de los agentes a la analítica.
+  - Cheaf Wrapped 2026: del RFC al pasaporte para compartir.
+- **Productos propios:**
+  - Chispa: en vivo, con un perfil ficticio.
+  - SupportMind AI: seed del repo.
+  - Explorador: cuenta de prueba local.
+  - QR Orders: en esquema, porque no tiene build público.
+- **Experiencia en Cheaf:** cargo actual AI Product Engineer (Team Lead), con la progresión Developer (feb 2024–2025) → Software Engineer (2026) → AI Product Engineer (nov 2026–hoy). Highlights nuevos y enlaces a los cinco casos de Cheaf.
+  - `experience[].progression` y `experience[].relatedCaseSlugs` son campos nuevos: el esquema los valida y el timeline los muestra.
+- **Freelance:** el highlight de productos propios suma Chispa, SupportMind, Explorador y QR Orders.
+- **Teamcore:** sin cambios, por decisión de Jhoan.
+- **Scripts:**
+  - `scripts/covers/capture-local.mjs`: captura pantallas concretas de productos montados en local.
+  - `render.mjs` tiene ayudas para escenas esquemáticas: `schemePhone` y un QR que no codifica nada.
+  - Cómo montar cada producto está en `scripts/covers/README.md`.
+
 ## 2026-12-23 — Portadas regrabadas tras el pulido de cada producto
 
 Rama `feat/portadas-v3`. Cada producto pasó por su auditoría UX/UI en su propio repo; las portadas y galerías se regrabaron con esas versiones.

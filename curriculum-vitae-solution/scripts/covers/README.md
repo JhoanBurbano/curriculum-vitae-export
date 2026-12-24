@@ -16,6 +16,14 @@ node scripts/covers/gallery.mjs [slug…]   # 3. galería → public/projects/<s
 - **Tatami Pass:** `npm run demo` en `tatamy-pass` (panel en `:8788/admin`, scanner en `:5180`, teclas 1–4 para los estados).
 - **LingoQuesto:** en vivo, por `https://lingoquesto-case.vercel.app/demo?to=/<ruta>&demo`.
 
+**Productos que se graban con `capture-local.mjs <slug>`** (pantallas concretas, no la página entera; la lista está en el script):
+
+- **Chispa:** en vivo, con un perfil ficticio («Luna») inyectado en `localStorage`. No tiene cuentas ni servidor.
+- **SupportMind AI** (`supportmind-ai`): `make demo` y `make dev-api` en `apps/supportmind`, y la web con `npm run dev --workspace=apps/web -- -p 3310`. Sin clave de OpenAI basta: el seed trae análisis de ejemplo y datos `@example.com`.
+- **Explorador:** `npm run mvp` en `apps/edtech` (Postgres en Docker, web en `:3001`). Crea en local una cuenta de prueba con un explorador ficticio y pásala como `EXPLORADOR_LOGIN=correo:clave`.
+
+**Esquemas** (sin capturas): los casos de Cheaf y QR Orders, que no tiene build público y depende del Firebase del producto.
+
 Nunca uses los datos reales del restaurante ni del evento.
 
 ## Reglas

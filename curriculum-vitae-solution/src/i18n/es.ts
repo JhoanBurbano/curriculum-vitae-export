@@ -270,6 +270,8 @@ export const es = {
     softSkills: "Soft skills",
     aiLeverage: "AI leverage:",
     viewCase: "Ver el caso",
+    progression: "Progresión en la empresa",
+    relatedCases: "Más casos de este rol",
     skillsCapabilities: "Capacidades",
     skillsTools: "Herramientas",
     skillsToolsBody: "Lo que uso hoy. Cambia más rápido que lo de la izquierda.",

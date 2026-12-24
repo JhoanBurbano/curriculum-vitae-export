@@ -265,6 +265,8 @@ export const en: Dictionary = {
     softSkills: "Soft skills",
     aiLeverage: "AI leverage:",
     viewCase: "Read the case study",
+    progression: "Progression at the company",
+    relatedCases: "More cases from this role",
     skillsCapabilities: "Capabilities",
     skillsTools: "Tools",
     skillsToolsBody: "What I use today. It changes faster than what's on the left.",
