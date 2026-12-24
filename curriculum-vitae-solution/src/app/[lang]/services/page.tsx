@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ClarityTrackedAnchor } from "@/components/clarity-tracked-anchor";
 import { ClarityTrackedLink } from "@/components/clarity-tracked-link";
 import { PageMotion } from "@/providers/page-motion";
+import { BrandStrip } from "@/components/brand-strip";
 import { ServicePackCard } from "@/components/service-pack-card";
 import { FaqList } from "@/components/faq-list";
 import { StickyCta } from "@/components/sticky-cta";
@@ -93,6 +94,8 @@ export default async function ServicesPage({ params }: Props) {
           </dl>
         </div>
       </div>
+
+      <BrandStrip lang={lang} surface="services" />
 
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <ol className="space-y-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)]">

@@ -55,6 +55,11 @@ export const es = {
     work: "Casos",
     blog: "Notas",
   },
+  brands: {
+    builtFor: "He construido producto para",
+    freelanceClients: "Clientes freelance",
+    viewCase: "Ver el caso de {name}",
+  },
   home: {
     featuredEyebrow: "Casos destacados",
     featuredTitle: "Casos que sostienen lo que digo",
