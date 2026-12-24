@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Recreación ilustrativa de un checkout BNPL con evaluación de riesgo.
+     «Quince» y «Casa Nómada» son ficticios; no es la interfaz de Aplazo. -->
+<style>
+  :root { --brand: #5b3df5; --brand-ink: #4327d8; --brand-soft: #efebff; }
+  .q { display: inline-flex; align-items: center; gap: 6px; font: 800 18px var(--display); letter-spacing: -.03em; }
+  .q i { width: 22px; height: 22px; border-radius: 7px; background: var(--brand); color: #fff; font: 800 13px var(--display); font-style: normal; display: grid; place-items: center; }
+  .pay-opt { border: 1.5px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; background: #fff; }
+  .pay-opt.on { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  .sched { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+  .sched > div { border-radius: 12px; background: #f6f5ff; padding: 10px; text-align: center; }
+  .sched > div.now { background: var(--brand); color: #fff; }
+  .prod { width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center; font-size: 32px; flex: none; }
+  .step { display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+  .step .ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; flex: none; }
+  .gauge { height: 12px; border-radius: 6px; background: linear-gradient(90deg,#12a150,#facc15 55%,#dc2b3c); position: relative; }
+  .gauge i { position: absolute; top: -6px; width: 6px; height: 24px; border-radius: 3px; background: #111318; box-shadow: 0 0 0 3px #fff; }
+</style></head>
+<body>
+
+<!-- Escritorio: checkout del comercio -->
+<section data-shot="desktop-checkout" data-device="desktop">
+  <div class="browser"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 casanomada.mx/checkout</div></div>
+  <div style="padding:26px 60px 0;display:flex;align-items:center;justify-content:space-between">
+    <div style="font:700 22px Georgia,serif;letter-spacing:.02em">Casa Nómada</div>
+    <div class="row t-sm mute" style="gap:22px"><span>1 Envío ✓</span><span class="b" style="color:var(--ink)">2 Pago</span><span>3 Confirmación</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding:22px 60px">
+    <div class="col" style="gap:14px">
+      <div class="t-xl bb disp">¿Cómo quieres pagar?</div>
+      <div class="pay-opt"><div class="check"></div><div class="grow"><div class="t-md b">Tarjeta de crédito o débito</div><div class="t-sm mute">Visa, Mastercard, Amex</div></div><span class="t-sm mute2">💳</span></div>
+      <div class="pay-opt on" style="flex-direction:column;align-items:stretch">
+        <div class="row" style="gap:14px"><div class="check on" style="border-color:var(--brand)"></div>
+          <div class="grow"><div class="row" style="gap:8px"><span class="t-md b">Paga en 4 quincenas con</span><span class="q"><i>q</i>quince</span></div>
+            <div class="t-sm mute">Sin intereses · aprobación en segundos</div></div>
+          <span class="pill brand">4 × $412</span></div>
+        <div class="sched" style="margin-top:16px">
+          <div class="now"><div class="t-xs b">Hoy</div><div class="t-md bb">$412</div></div>
+          <div><div class="t-xs mute b">15 ene</div><div class="t-md bb">$412</div></div>
+          <div><div class="t-xs mute b">30 ene</div><div class="t-md bb">$412</div></div>
+          <div><div class="t-xs mute b">14 feb</div><div class="t-md bb">$412</div></div>
+        </div>
+      </div>
+      <div class="pay-opt"><div class="check"></div><div class="grow"><div class="t-md b">Transferencia</div><div class="t-sm mute">Se confirma en 24 h</div></div></div>
+      <div class="btn" style="margin-top:6px">Continuar con quince →</div>
+      <div class="t-xs mute2" style="text-align:center">Al continuar se evalúa tu solicitud. No afecta tu historial.</div>
+      <div class="row t-sm mute" style="justify-content:center;gap:26px;margin-top:10px"><span>🔒 Pago cifrado</span><span>↩︎ Devoluciones 30 días</span><span>🚚 Envío a todo México</span></div>
+    </div>
+    <div class="card" style="padding:22px;align-self:start">
+      <div class="t-lg bb disp">Tu pedido</div>
+      <div class="row" style="margin-top:16px"><div class="prod" style="background:#f3ede4">🪔</div><div class="grow"><div class="t-md b">Lámpara de barro Oaxaca</div><div class="t-sm mute">Cant. 1</div></div><div class="t-md b">$890</div></div>
+      <div class="row" style="margin-top:14px"><div class="prod" style="background:#e8eef3">🧶</div><div class="grow"><div class="t-md b">Tapete de lana 120×180</div><div class="t-sm mute">Cant. 1</div></div><div class="t-md b">$720</div></div>
+      <div class="divider" style="margin:18px 0"></div>
+      <div class="between t-md"><span class="mute">Subtotal</span><span>$1,610</span></div>
+      <div class="between t-md" style="margin-top:8px"><span class="mute">Envío</span><span>$38</span></div>
+      <div class="divider" style="margin:14px 0"></div>
+      <div class="between t-lg bb"><span>Total</span><span>$1,648</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Escritorio: pedido aprobado -->
+<section data-shot="desktop-aprobado" data-device="desktop">
+  <div class="browser"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 casanomada.mx/checkout/gracias</div></div>
+  <div style="padding:26px 60px 0;display:flex;align-items:center;justify-content:space-between">
+    <div style="font:700 22px Georgia,serif;letter-spacing:.02em">Casa Nómada</div>
+    <div class="row t-sm mute" style="gap:22px"><span>1 Envío ✓</span><span>2 Pago ✓</span><span class="b" style="color:var(--ink)">3 Confirmación</span></div>
+  </div>
+  <div style="max-width:760px;margin:40px auto 0;text-align:center">
+    <div style="width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:36px;margin:0 auto">✓</div>
+    <div class="t-2xl bb disp" style="margin-top:16px">¡Gracias, Sofía! Tu pedido está confirmado</div>
+    <div class="t-lg mute" style="margin-top:6px">Pedido CN-58210 · llega el jueves 8 de enero</div>
+    <div class="card" style="margin-top:28px;padding:24px;text-align:left">
+      <div class="between"><div class="row" style="gap:8px"><span class="t-md b">Pagado con</span><span class="q"><i>q</i>quince</span></div><span class="pill ok">Aprobado</span></div>
+      <div class="sched" style="margin-top:16px">
+        <div class="now"><div class="t-xs b">Hoy · pagado</div><div class="t-lg bb">$412</div></div>
+        <div><div class="t-xs mute b">15 ene</div><div class="t-lg bb">$412</div></div>
+        <div><div class="t-xs mute b">30 ene</div><div class="t-lg bb">$412</div></div>
+        <div><div class="t-xs mute b">14 feb</div><div class="t-lg bb">$412</div></div>
+      </div>
+      <div class="t-sm mute" style="margin-top:14px">Te avisaremos dos días antes de cada pago. Puedes adelantar pagos sin costo.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;text-align:left">
+      <div class="card" style="padding:18px"><div style="font-size:22px">📦</div><div class="t-md b" style="margin-top:8px">Preparando tu pedido</div><div class="t-sm mute">Te mandamos la guía por correo.</div></div>
+      <div class="card" style="padding:18px"><div style="font-size:22px">📲</div><div class="t-md b" style="margin-top:8px">Tus pagos en la app</div><div class="t-sm mute">Revisa y adelanta pagos en quince.</div></div>
+      <div class="card" style="padding:18px"><div style="font-size:22px">💬</div><div class="t-md b" style="margin-top:8px">¿Dudas?</div><div class="t-sm mute">Escríbenos, respondemos en minutos.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Teléfono: elegir plan -->
+<section data-shot="phone-plan" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="pad between" style="margin-top:6px"><span class="q" style="font-size:22px"><i style="width:28px;height:28px;font-size:16px">q</i>quince</span><span class="t-sm mute">Casa Nómada · $1,648</span></div>
+  <div class="pad" style="margin-top:26px"><div class="t-2xl bb disp" style="line-height:1.1">Elige cómo pagar</div><div class="t-md mute" style="margin-top:6px">Sin intereses si pagas a tiempo.</div></div>
+  <div class="pad col" style="gap:12px;margin-top:22px">
+    <div class="pay-opt on"><div class="check on" style="border-color:var(--brand)"></div><div class="grow"><div class="t-lg bb">4 quincenas</div><div class="t-sm mute">Hoy $412, luego 3 pagos</div></div><div class="t-lg bb">$412</div></div>
+    <div class="pay-opt"><div class="check"></div><div class="grow"><div class="t-lg bb">2 quincenas</div><div class="t-sm mute">Hoy $824 y en 15 días</div></div><div class="t-lg bb">$824</div></div>
+  </div>
+  <div class="pad" style="margin-top:22px">
+    <div class="card" style="padding:16px">
+      <div class="t-sm mute b">Calendario</div>
+      <div class="col" style="margin-top:8px">
+        <div class="between" style="padding:10px 0"><div class="row" style="gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:var(--brand)"></span><span class="t-md b">Hoy</span></div><span class="t-md b">$412</span></div>
+        <div class="between" style="padding:10px 0;border-top:1px solid var(--line)"><div class="row" style="gap:10px"><span style="width:10px;height:10px;border-radius:50%;border:2px solid #c9cdd6"></span><span class="t-md">15 de enero</span></div><span class="t-md">$412</span></div>
+        <div class="between" style="padding:10px 0;border-top:1px solid var(--line)"><div class="row" style="gap:10px"><span style="width:10px;height:10px;border-radius:50%;border:2px solid #c9cdd6"></span><span class="t-md">30 de enero</span></div><span class="t-md">$412</span></div>
+        <div class="between" style="padding:10px 0;border-top:1px solid var(--line)"><div class="row" style="gap:10px"><span style="width:10px;height:10px;border-radius:50%;border:2px solid #c9cdd6"></span><span class="t-md">14 de febrero</span></div><span class="t-md">$412</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:20px;right:20px;bottom:40px"><div class="btn">Continuar</div></div>
+</section>
+
+<!-- Teléfono: evaluación en curso -->
+<section data-shot="phone-evaluando" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="pad" style="margin-top:40px;text-align:center">
+    <div style="width:84px;height:84px;border-radius:50%;margin:0 auto;border:6px solid var(--brand-soft);border-top-color:var(--brand)"></div>
+    <div class="t-xl bb disp" style="margin-top:22px">Revisando tu solicitud</div>
+    <div class="t-md mute" style="margin-top:6px">Tarda unos segundos. No cierres esta pantalla.</div>
+  </div>
+  <div class="pad" style="margin-top:30px">
+    <div class="card" style="padding:4px 18px">
+      <div class="step"><div class="ic" style="background:var(--ok-soft);color:var(--ok)">✓</div><div class="grow"><div class="t-md b">Identidad verificada</div><div class="t-sm mute">Datos coinciden</div></div></div>
+      <div class="divider"></div>
+      <div class="step"><div class="ic" style="background:var(--ok-soft);color:var(--ok)">✓</div><div class="grow"><div class="t-md b">Dispositivo reconocido</div><div class="t-sm mute">Mismo teléfono de tus compras</div></div></div>
+      <div class="divider"></div>
+      <div class="step"><div class="ic"><span class="spin dark"></span></div><div class="grow"><div class="t-md b">Capacidad de pago</div><div class="t-sm mute">Calculando tu límite…</div></div></div>
+      <div class="divider"></div>
+      <div class="step" style="opacity:.45"><div class="ic" style="border:2px solid #c9cdd6"></div><div class="grow"><div class="t-md b">Plan listo</div><div class="t-sm mute">4 pagos de $412</div></div></div>
+    </div>
+  </div>
+  <div class="pad" style="margin-top:20px"><div class="t-xs mute2" style="text-align:center">🔒 Tus datos se usan solo para esta evaluación.</div></div>
+</section>
+
+<!-- Teléfono: aprobado -->
+<section data-shot="phone-aprobado" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="pad" style="margin-top:36px;text-align:center">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:40px;margin:0 auto">✓</div>
+    <div class="t-2xl bb disp" style="margin-top:18px">¡Aprobado!</div>
+    <div class="t-md mute" style="margin-top:6px">Pagas $412 hoy y el resto en 3 quincenas.</div>
+  </div>
+  <div class="pad" style="margin-top:26px">
+    <div class="card" style="padding:18px">
+      <div class="between"><span class="t-sm mute b">Riesgo de la solicitud</span><span class="pill ok">Bajo</span></div>
+      <div class="gauge" style="margin-top:14px"><i style="left:16%"></i></div>
+      <div class="between t-xs mute2" style="margin-top:8px"><span>Bajo</span><span>Medio</span><span>Alto</span></div>
+    </div>
+    <div class="card" style="padding:18px;margin-top:12px">
+      <div class="sched"><div class="now"><div class="t-xs b">Hoy</div><div class="t-md bb">$412</div></div><div><div class="t-xs mute b">15 ene</div><div class="t-md bb">$412</div></div><div><div class="t-xs mute b">30 ene</div><div class="t-md bb">$412</div></div><div><div class="t-xs mute b">14 feb</div><div class="t-md bb">$412</div></div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:20px;right:20px;bottom:40px"><div class="btn">Pagar $412 y terminar</div></div>
+</section>
+
+<!-- Teléfono: rechazo con reintento -->
+<section data-shot="phone-rechazo" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="pad" style="margin-top:36px;text-align:center">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--warn-soft);color:var(--warn);display:grid;place-items:center;font-size:38px;margin:0 auto">!</div>
+    <div class="t-xl bb disp" style="margin-top:18px">No pudimos aprobar este monto</div>
+    <div class="t-md mute" style="margin-top:6px">Tu pedido sigue guardado. Puedes intentar de otra forma.</div>
+  </div>
+  <div class="pad col" style="gap:12px;margin-top:26px">
+    <div class="pay-opt on"><div style="font-size:22px">½</div><div class="grow"><div class="t-md b">Paga $824 hoy y $824 en 15 días</div><div class="t-sm mute">Monto inicial mayor · aprobación probable</div></div><span class="t-lg" style="color:var(--brand)">›</span></div>
+    <div class="pay-opt"><div style="font-size:22px">💳</div><div class="grow"><div class="t-md b">Pagar con tarjeta</div><div class="t-sm mute">Vuelves al checkout de Casa Nómada</div></div><span class="t-lg mute2">›</span></div>
+    <div class="card row" style="padding:12px 14px;gap:10px;background:#f7f7fb"><span>ⓘ</span><div class="t-sm mute">Puedes reintentar en 24 h. Esta respuesta no afecta tu historial.</div></div>
+  </div>
+  <div style="position:absolute;left:20px;right:20px;bottom:40px"><div class="btn">Reintentar con 2 quincenas</div></div>
+</section>
+
+<script src="kit.js"></script>
+</body></html>

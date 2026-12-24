@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Recreación ilustrativa de un resumen del año en historias.
+     «Bocado», la usuaria y los comercios son ficticios; no es la interfaz de Cheaf. -->
+<style>
+  :root { --brand: #d6245a; --brand-ink: #a8133f; --brand-soft: #fde7ee; }
+  .story { color: #fff; }
+  .bars { display: flex; gap: 4px; padding: 6px 14px 0; }
+  .bars i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.35); }
+  .bars i.done { background: #fff; }
+  .bars i.now { background: linear-gradient(90deg,#fff 60%,rgba(255,255,255,.35) 60%); }
+  .shead { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+  .big { font: 800 120px/0.9 var(--display); letter-spacing: -.05em; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(2px); }
+  .rank { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.14); }
+  .rank b { font: 800 26px var(--display); width: 30px; }
+  .pass { border-radius: 26px; overflow: hidden; color: #fff; position: relative; }
+  .stamp { width: 76px; height: 76px; border-radius: 50%; border: 2.5px dashed rgba(255,255,255,.75); display: grid; place-items: center; text-align: center; font: 700 10px/1.1 var(--sans); transform: rotate(-12deg); }
+  .tile { border-radius: 20px; padding: 20px; color: #fff; position: relative; overflow: hidden; }
+</style></head>
+<body>
+
+<!-- Escritorio: landing del resumen con historias y pasaporte -->
+<section data-shot="desktop-landing" data-device="desktop" style="background:#0f1b3d;color:#fff">
+  <div class="browser" style="background:#0b1430;border-color:#1d2a52"><div class="dots"><i></i><i></i><i></i></div><div class="url" style="background:#16224a;color:#c8d0e6">🔒 bocado.mx/tu-2026</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:40px;padding:110px 70px 0;align-items:center">
+    <div>
+      <span class="pill" style="background:rgba(255,255,255,.12);color:#fff">✨ Solo hasta el 15 de enero</span>
+      <div style="font:800 64px/1 var(--display);letter-spacing:-.04em;margin-top:18px">Tu 2026<br>en Bocado</div>
+      <div class="t-lg" style="opacity:.75;margin-top:16px;max-width:440px">Mira todo lo que rescataste este año, tus comercios favoritos y qué tipo de rescatador eres. Al final, tu pasaporte para compartir.</div>
+      <div class="row" style="gap:12px;margin-top:26px"><div class="btn" style="width:auto;padding:0 26px">Ver mi resumen en la app</div><div class="btn ghost" style="width:auto;padding:0 22px;background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">¿Cómo se calcula?</div></div>
+      <div class="row t-sm" style="gap:18px;margin-top:30px;opacity:.7"><span>🔒 Se calcula con tu actividad, nada se publica</span><span>📲 Imagen 9:16 creada en tu teléfono</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div class="tile" style="height:330px;background:linear-gradient(160deg,#ff6a3d,#d6245a)"><div class="t-sm" style="opacity:.85">Este año rescataste</div><div style="font:800 76px/1 var(--display);margin-top:12px">38</div><div class="t-lg b">bolsas</div><div style="position:absolute;right:-10px;bottom:-6px;font-size:96px">🛍️</div></div>
+      <div class="tile" style="height:330px;background:linear-gradient(160deg,#0fb5a6,#0b6e8a);margin-top:40px"><div class="t-sm" style="opacity:.85">Tu favorito</div><div class="t-xl bb" style="margin-top:12px">Panadería<br>La Espiga</div><div class="t-sm" style="opacity:.85;margin-top:6px">14 visitas</div><div style="position:absolute;right:-6px;bottom:-4px;font-size:96px">🥐</div></div>
+      <div class="tile" style="height:330px;background:linear-gradient(160deg,#ffcf3f,#ff8a3d);color:#3a1d00"><div class="t-sm" style="opacity:.8">Tu personalidad</div><div class="t-xl bb" style="margin-top:12px">Madrugadora<br>dulce</div><div class="t-sm" style="opacity:.8;margin-top:6px">Rescatas antes de las 10 am</div><div style="position:absolute;right:-6px;bottom:-4px;font-size:96px">🌅</div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;bottom:60px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+    <div class="tile" style="padding:14px;background:linear-gradient(160deg,#2a1f6b,#d6245a)"><div class="t-xs" style="opacity:.8">1 · Intro</div><div class="t-sm b">Hola, Camila</div></div>
+    <div class="tile" style="padding:14px;background:linear-gradient(160deg,#ff6a3d,#d6245a)"><div class="t-xs" style="opacity:.8">2 · Rescates</div><div class="t-sm b">38 bolsas</div></div>
+    <div class="tile" style="padding:14px;background:linear-gradient(160deg,#3d8bff,#1f4fd8)"><div class="t-xs" style="opacity:.8">3 · Horario</div><div class="t-sm b">Antes de las 10</div></div>
+    <div class="tile" style="padding:14px;background:linear-gradient(160deg,#0fb5a6,#0b4f74)"><div class="t-xs" style="opacity:.8">4 · Favoritos</div><div class="t-sm b">La Espiga</div></div>
+    <div class="tile" style="padding:14px;background:linear-gradient(160deg,#ffcf3f,#ff8a3d);color:#3a1d00"><div class="t-xs" style="opacity:.8">5 · Personalidad</div><div class="t-sm b">Madrugadora</div></div>
+    <div class="tile" style="padding:14px;background:rgba(255,255,255,.1)"><div class="t-xs" style="opacity:.8">6 · Pasaporte</div><div class="t-sm b">Compartir 9:16</div></div>
+  </div>
+</section>
+
+<!-- Teléfono: intro -->
+<section data-shot="phone-intro" data-device="phone" class="story" style="background:linear-gradient(170deg,#0f1b3d 0%,#2a1f6b 45%,#d6245a 100%);color:#fff">
+  <div class="sb dark"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="bars"><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="shead"><div class="avatar" style="width:32px;height:32px;background:#fff;color:var(--brand)">b</div><span class="t-sm b">Tu 2026</span><div class="grow"></div><span class="t-lg">🔊</span><span class="t-lg">✕</span></div>
+  <div class="blob" style="width:220px;height:220px;background:#ff6a3d;opacity:.55;left:-60px;top:330px"></div>
+  <div class="blob" style="width:180px;height:180px;background:#0fb5a6;opacity:.5;right:-50px;top:200px"></div>
+  <div style="position:relative;padding:0 26px;margin-top:150px">
+    <div class="t-lg" style="opacity:.85">Hola, Camila 👋</div>
+    <div style="font:800 54px/1 var(--display);letter-spacing:-.04em;margin-top:12px">Fue un gran año para rescatar comida.</div>
+    <div class="t-lg" style="opacity:.8;margin-top:16px">Prepárate: esto es lo que lograste.</div>
+  </div>
+  <div class="t-sm" style="position:absolute;bottom:52px;left:0;right:0;text-align:center;opacity:.7">Toca para continuar ›</div>
+</section>
+
+<!-- Teléfono: bolsas rescatadas -->
+<section data-shot="phone-rescates" data-device="phone" class="story" style="background:linear-gradient(170deg,#ff6a3d,#d6245a);color:#fff">
+  <div class="sb dark"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="bars"><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+  <div class="shead"><div class="avatar" style="width:32px;height:32px;background:#fff;color:var(--brand)">b</div><span class="t-sm b">Tu 2026</span><div class="grow"></div><span class="t-lg">🔊</span><span class="t-lg">✕</span></div>
+  <div style="padding:0 26px;margin-top:70px">
+    <div class="t-xl b" style="opacity:.9">Este año rescataste</div>
+    <div class="big" style="margin-top:14px">38</div>
+    <div style="font:800 40px var(--display);letter-spacing:-.03em">bolsas de comida</div>
+    <div class="t-lg" style="opacity:.85;margin-top:14px">Cada bolsa es comida que no terminó en la basura.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:30px 26px 0;font-size:30px;text-align:center">
+    <span>🥐</span><span>🍣</span><span>🥗</span><span>🍕</span><span>🥐</span><span>🍩</span><span>🥖</span><span>🍱</span><span>🥐</span><span>🌮</span><span>🍰</span><span>🥯</span>
+  </div>
+</section>
+
+<!-- Teléfono: favoritos -->
+<section data-shot="phone-favoritos" data-device="phone" class="story" style="background:linear-gradient(170deg,#0fb5a6,#0b4f74);color:#fff">
+  <div class="sb dark"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="bars"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+  <div class="shead"><div class="avatar" style="width:32px;height:32px;background:#fff;color:var(--brand)">b</div><span class="t-sm b">Tu 2026</span><div class="grow"></div><span class="t-lg">🔊</span><span class="t-lg">✕</span></div>
+  <div style="padding:0 22px;margin-top:40px">
+    <div style="font:800 42px/1.02 var(--display);letter-spacing:-.03em">Tus lugares de siempre</div>
+    <div class="t-md" style="opacity:.8;margin-top:8px">Los comercios que más visitaste</div>
+    <div class="col" style="gap:12px;margin-top:26px">
+      <div class="rank" style="background:rgba(255,255,255,.24)"><b>1</b><div class="thumb" style="width:52px;height:52px;background:#ffe2b8"><span class="e" style="font-size:26px">🥐</span></div><div class="grow"><div class="t-lg bb">Panadería La Espiga</div><div class="t-sm" style="opacity:.8">14 visitas</div></div><span style="font-size:24px">👑</span></div>
+      <div class="rank"><b>2</b><div class="thumb" style="width:52px;height:52px;background:#ffd5d0"><span class="e" style="font-size:26px">🍣</span></div><div class="grow"><div class="t-lg bb">Sushi Koi</div><div class="t-sm" style="opacity:.8">9 visitas</div></div></div>
+      <div class="rank"><b>3</b><div class="thumb" style="width:52px;height:52px;background:#dff3c9"><span class="e" style="font-size:26px">🥗</span></div><div class="grow"><div class="t-lg bb">Verde Bowl</div><div class="t-sm" style="opacity:.8">6 visitas</div></div></div>
+      <div class="rank"><b>4</b><div class="thumb" style="width:52px;height:52px;background:#ffe8c6"><span class="e" style="font-size:26px">🍕</span></div><div class="grow"><div class="t-lg bb">Forno Roma</div><div class="t-sm" style="opacity:.8">4 visitas</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Teléfono: pasaporte para compartir -->
+<section data-shot="phone-pasaporte" data-device="phone" style="background:#0f1b3d;color:#fff">
+  <div class="sb dark"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="row" style="padding:8px 18px;justify-content:space-between"><span class="t-lg">✕</span><span class="t-md b">Tu pasaporte 2026</span><span style="width:18px"></span></div>
+  <div class="pass" style="margin:14px 38px 0;height:560px;background:linear-gradient(165deg,#d6245a 0%,#ff6a3d 55%,#ffcf3f 100%)">
+    <div style="padding:22px">
+      <div class="between"><span class="t-sm b" style="letter-spacing:.14em">PASAPORTE · BOCADO</span><span class="t-sm b">2026</span></div>
+      <div class="row" style="gap:14px;margin-top:22px"><div class="avatar" style="width:64px;height:64px;font-size:26px;background:#fff;color:var(--brand)">C</div><div><div class="t-xl bb">Camila R.</div><div class="t-sm" style="opacity:.85">Madrugadora dulce 🌅</div></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px">
+        <div style="background:rgba(255,255,255,.18);border-radius:16px;padding:14px"><div class="t-xs b" style="opacity:.85">BOLSAS</div><div style="font:800 40px var(--display)">38</div></div>
+        <div style="background:rgba(255,255,255,.18);border-radius:16px;padding:14px"><div class="t-xs b" style="opacity:.85">COMERCIOS</div><div style="font:800 40px var(--display)">11</div></div>
+      </div>
+      <div class="t-xs b" style="opacity:.85;margin-top:22px;letter-spacing:.1em">SELLOS</div>
+      <div class="row" style="gap:10px;margin-top:10px;flex-wrap:wrap"><div class="stamp">🥐<br>FAN DEL<br>PAN</div><div class="stamp" style="transform:rotate(8deg)">🌅<br>ANTES<br>DE 10</div><div class="stamp" style="transform:rotate(-4deg)">🔥<br>RACHA<br>6 SEM</div></div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 22px;background:rgba(0,0,0,.18)" class="between t-sm b"><span>bocado.mx/tu-2026</span><span>#Rescaté2026</span></div>
+  </div>
+  <div class="row" style="gap:10px;padding:0 24px;position:absolute;left:0;right:0;bottom:40px"><div class="btn" style="flex:2">Compartir historia</div><div class="btn ghost" style="flex:1;background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Guardar</div></div>
+</section>
+
+<script src="kit.js"></script>
+</body></html>

@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-24 — Portadas con UX real: de esquemas a recreaciones de alta fidelidad
+
+Rama `feat/portadas-ux-real`. Pedido de Jhoan: los prototipos tenían que verse como un caso de uso real, no como cajas grises.
+
+- **Ocho portadas pasan de esquema a pantallas de producto**, con estados de carga, éxito y error:
+  - Marketplace móvil.
+  - Checkout BNPL con riesgo.
+  - Tienda online con entrega programada.
+  - PWA de comercios.
+  - Wrapped 2026.
+  - QR Orders.
+  - MCP de datos.
+  - Sistema multi-agente.
+- **Cada caso suma una galería de 3 o 4 pantallas.**
+- **Confidencialidad:** son recreaciones originales.
+  - Las marcas son ficticias: «Bocado», «Quince», «Casa Nómada» y «Café Altamira».
+  - Las personas y las cifras también son ficticias.
+  - No usan la UI, los logos ni la paleta de Cheaf o Aplazo.
+  - Los textos alternativos dicen «Recreación ilustrativa».
+- **`scripts/covers/mockups.mjs`** captura las pantallas HTML de `scripts/covers/mockups/`. Usa un sistema de diseño común (`base.css`) y QR que no codifican nada (`kit.js`).
+- **`render.mjs`:** las escenas esquemáticas (`schemePhone`, `skel`, `node`, `lines`, `qr`) se van. Esos casos usan `app()` como los productos reales.
+- **README de portadas:** la regla 1 pasa a ser «pantallas reales o recreación ilustrativa de alta fidelidad, sin la UI real».
+
 ## 2026-12-24 — Casos de los últimos años: Cheaf y productos propios
 
 Rama `feat/casos-recientes`. Ocho casos nuevos en ES y EN, sacados de los repos (solo lectura) y confirmados con Jhoan. No hay cifras de uso ni de negocio: no las hay confirmadas.

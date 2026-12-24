@@ -55,6 +55,55 @@ const APPS = {
     ["admin-alerts.png", "alertas", "Alertas: credencial usada en dos puertas, ingresos manuales y scanners sin conexión", "Alerts: a credential used at two gates, manual entries and offline scanners"],
     ["admin-devices.png", "dispositivos", "Dispositivos: scanners enrolados, su zona y su última conexión", "Devices: enrolled scanners, their zone and last connection"],
   ],
+  // Recreaciones ilustrativas de alta fidelidad (scripts/covers/mockups/): marcas, comercios,
+  // personas y cifras ficticios; no son la interfaz real de Cheaf ni de Aplazo.
+  "cheaf-marketplace-mobile": [
+    ["phone-descubrir.png", "descubrir", "Recreación ilustrativa: bolsas sorpresa cerca, con precio, descuento y hora de recogida", "Illustrative recreation: surprise bags nearby, with price, discount and pickup time"],
+    ["phone-pago.png", "pago", "Recreación ilustrativa: pago en dos toques que detecta el toque repetido y no duplica el pedido", "Illustrative recreation: two-tap payment that detects a repeated tap and doesn't duplicate the order"],
+    ["phone-confirmada.png", "recogida", "Recreación ilustrativa: pedido confirmado con el código QR para recoger", "Illustrative recreation: confirmed order with the pickup QR code"],
+    ["desktop-comercio.png", "comercio", "Recreación ilustrativa: el comercio valida el código y entrega la bolsa", "Illustrative recreation: the store validates the code and hands over the bag"],
+  ],
+  "checkout-riesgo-aplazo": [
+    ["desktop-checkout.png", "checkout", "Recreación ilustrativa: checkout de un comercio ficticio con la opción de pagar en 4 quincenas", "Illustrative recreation: checkout at a fictional store with the option to pay in 4 fortnightly installments"],
+    ["phone-evaluando.png", "evaluacion", "Recreación ilustrativa: evaluación de riesgo en curso, paso a paso", "Illustrative recreation: risk evaluation in progress, step by step"],
+    ["phone-aprobado.png", "aprobado", "Recreación ilustrativa: solicitud aprobada con el calendario de pagos", "Illustrative recreation: approved request with the payment schedule"],
+    ["phone-rechazo.png", "rechazo", "Recreación ilustrativa: monto no aprobado con alternativas para reintentar", "Illustrative recreation: amount not approved, with options to retry"],
+  ],
+  "tienda-cheaf-online": [
+    ["desktop-tienda.png", "tienda", "Recreación ilustrativa: tienda con cobertura por código postal y horario de entrega", "Illustrative recreation: store with postal-code coverage and a delivery time slot"],
+    ["desktop-despacho.png", "despacho", "Recreación ilustrativa: tablero de despacho con entregas por horario y ruta en el mapa", "Illustrative recreation: dispatch board with deliveries by time slot and the route on a map"],
+    ["phone-ruta.png", "ruta", "Recreación ilustrativa: cola y ruta del repartidor", "Illustrative recreation: the courier's queue and route"],
+    ["phone-mensaje.png", "avisos", "Recreación ilustrativa: avisos por mensaje del pedido programado, en camino y entregado", "Illustrative recreation: message updates for a scheduled, on-the-way and delivered order"],
+  ],
+  "cheaf-partners-pwa": [
+    ["desktop-pedidos.png", "pedidos", "Recreación ilustrativa: pedidos del día en la PWA instalada, con aviso de pedido nuevo", "Illustrative recreation: today's orders in the installed PWA, with a new-order notice"],
+    ["phone-scanner.png", "scanner", "Recreación ilustrativa: escáner de códigos que valida el pedido", "Illustrative recreation: code scanner that validates the order"],
+    ["desktop-facturacion.png", "facturacion", "Recreación ilustrativa: facturación visible solo para los roles autorizados", "Illustrative recreation: billing visible only to authorized roles"],
+    ["phone-push.png", "push", "Recreación ilustrativa: notificación web push de un pedido nuevo", "Illustrative recreation: web push notification for a new order"],
+  ],
+  "cheaf-wrapped-2026": [
+    ["phone-intro.png", "intro", "Recreación ilustrativa: historia de apertura del resumen del año", "Illustrative recreation: opening story of the year in review"],
+    ["phone-rescates.png", "rescates", "Recreación ilustrativa: historia con las bolsas rescatadas en el año (usuaria ficticia)", "Illustrative recreation: story with the bags rescued during the year (fictional user)"],
+    ["phone-favoritos.png", "favoritos", "Recreación ilustrativa: ranking de comercios favoritos", "Illustrative recreation: ranking of favorite stores"],
+    ["phone-pasaporte.png", "pasaporte", "Recreación ilustrativa: pasaporte 9:16 para compartir", "Illustrative recreation: 9:16 passport to share"],
+  ],
+  "qr-orders": [
+    ["desktop-menu.png", "menu", "Recreación ilustrativa: menú abierto desde el QR de la mesa, con pedido sin registro (negocio ficticio)", "Illustrative recreation: menu opened from the table QR, ordering without sign-up (fictional business)"],
+    ["desktop-qr.png", "qr", "Recreación ilustrativa: QR imprimible por mesa", "Illustrative recreation: printable QR per table"],
+    ["phone-pedidos.png", "pedidos", "Recreación ilustrativa: el dueño recibe y acepta los pedidos en el celular", "Illustrative recreation: the owner receives and accepts orders on the phone"],
+    ["phone-enviado.png", "enviado", "Recreación ilustrativa: confirmación al cliente con los cuatro estados del pedido", "Illustrative recreation: customer confirmation with the four order states"],
+  ],
+  "cheaf-mcp": [
+    ["desktop-chat.png", "editor", "Recreación ilustrativa: un asistente en el editor consulta flags y esquemas de eventos por el MCP, con correos enmascarados", "Illustrative recreation: an assistant in the editor queries flags and event schemas through the MCP, with masked emails"],
+    ["desktop-auditoria.png", "auditoria", "Recreación ilustrativa: auditoría por usuario y políticas de solo lectura", "Illustrative recreation: per-user audit log and read-only policies"],
+    ["phone-chat.png", "chat", "Recreación ilustrativa: el asistente lista experimentos desde el celular", "Illustrative recreation: the assistant lists experiments from a phone"],
+    ["phone-login.png", "login", "Recreación ilustrativa: conexión con la cuenta corporativa y permisos de solo lectura", "Illustrative recreation: connecting with the company account and read-only permissions"],
+  ],
+  "multi-agent-product-system": [
+    ["desktop-traza.png", "traza", "Recreación ilustrativa: traza de una ejecución con el trabajo de cada agente y un reintento de QA", "Illustrative recreation: a run's trace with each agent's work and one QA retry"],
+    ["desktop-revision.png", "revision", "Recreación ilustrativa: revisión de los cambios propuestos antes de aprobar", "Illustrative recreation: reviewing the proposed changes before approval"],
+    ["phone-aprobacion.png", "aprobacion", "Recreación ilustrativa: la única aprobación humana, desde el celular", "Illustrative recreation: the single human approval, from a phone"],
+  ],
   // Perfil ficticio «Luna» inyectado en el navegador (Chispa no tiene cuentas).
   chispa: [
     ["desktop-home.png", "inicio", "Inicio con la misión del día y el progreso en los cinco superpoderes (perfil de demostración)", "Home with today's mission and progress across the five superpowers (demo profile)"],

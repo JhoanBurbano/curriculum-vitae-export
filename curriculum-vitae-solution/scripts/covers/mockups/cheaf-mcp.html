@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Recreación ilustrativa de un asistente que usa un MCP de datos de solo lectura.
+     «Bocado», las personas, los flags y los eventos son ficticios; no es la interfaz ni los datos de Cheaf. -->
+<style>
+  :root { --brand: #d6245a; --brand-ink: #a8133f; --brand-soft: #fde7ee; }
+  .ide { display: grid; grid-template-columns: 220px 1fr 560px; height: 100%; background: #14161b; color: #d7dae0; font-size: 14px; }
+  .ide .files { background: #101216; border-right: 1px solid #23262d; padding: 14px 10px; }
+  .ide .files div { padding: 5px 8px; border-radius: 6px; color: #9aa1ad; font: 13px var(--mono); }
+  .ide .files div.on { background: #1d2028; color: #e6e8ec; }
+  .ide .code { padding: 18px 22px; font: 13.5px/1.75 var(--mono); color: #c8ccd4; white-space: pre; overflow: hidden; }
+  .k { color: #ff7ab2; } .s { color: #a5d6a7; } .f { color: #82aaff; } .c { color: #5c6370; }
+  .chat { background: #191b21; border-left: 1px solid #23262d; display: flex; flex-direction: column; }
+  .chat .hd { padding: 14px 18px; border-bottom: 1px solid #23262d; display: flex; align-items: center; gap: 10px; }
+  .msg { padding: 12px 18px; font-size: 14.5px; line-height: 1.5; }
+  .me { background: #23262e; border-radius: 12px; padding: 10px 14px; color: #eef0f3; }
+  .tool { border: 1px solid #2c3039; background: #15171c; border-radius: 10px; margin-top: 10px; overflow: hidden; }
+  .tool .th { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font: 12.5px var(--mono); color: #aab1bd; border-bottom: 1px solid #23262d; }
+  .tool .tb { padding: 8px 12px; font: 12.5px/1.6 var(--mono); color: #c8ccd4; }
+  .dt { width: 100%; border-collapse: collapse; font: 12.5px var(--mono); }
+  .dt th { text-align: left; color: #7f8794; font-weight: 500; padding: 6px 10px; border-bottom: 1px solid #262a32; background: transparent; text-transform: none; letter-spacing: 0; font-size: 12px; }
+  .dt td { padding: 6px 10px; border-bottom: 1px solid #1f2229; color: #d7dae0; }
+  .ok-dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; display: inline-block; }
+  .gl { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg,#d6245a,#ff6a3d); display: grid; place-items: center; color: #fff; font: 800 12px var(--display); }
+  .bubble-a { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 0 0 1px var(--line); font-size: 15px; line-height: 1.45; }
+  .bubble-u { background: var(--ink); color: #fff; border-radius: 16px; padding: 10px 14px; margin-left: auto; max-width: 80%; font-size: 15px; }
+  .tc { border-radius: 12px; background: #f4f5f8; padding: 10px 12px; font: 12.5px var(--mono); color: #3b4150; }
+</style></head>
+<body>
+
+<!-- Escritorio: editor con asistente que usa el MCP -->
+<section data-shot="desktop-chat" data-device="desktop">
+  <div class="ide">
+    <div class="files">
+      <div class="t-xs" style="color:#6b7280;font-family:var(--sans);font-weight:700;letter-spacing:.08em;padding-bottom:10px">APP-MOBILE</div>
+      <div>▸ assets</div><div>▾ src</div><div style="padding-left:20px">▸ features</div><div style="padding-left:20px" class="on">checkout.ts</div><div style="padding-left:20px">analytics.ts</div><div style="padding-left:20px">flags.ts</div><div>package.json</div>
+      <div class="t-xs" style="color:#6b7280;font-family:var(--sans);font-weight:700;letter-spacing:.08em;padding:18px 8px 8px">MCP</div>
+      <div><span class="ok-dot"></span>&nbsp; bocado-data</div><div style="color:#6b7280">&nbsp;&nbsp; solo lectura</div>
+    </div>
+    <div class="code"><span class="c">// checkout.ts</span>
+<span class="k">import</span> { track } <span class="k">from</span> <span class="s">'./analytics'</span>
+<span class="k">import</span> { isOn } <span class="k">from</span> <span class="s">'./flags'</span>
+
+<span class="k">export async function</span> <span class="f">startCheckout</span>(cart) {
+  <span class="f">track</span>(<span class="s">'checkout_started'</span>, {
+    items: cart.items.length,
+    method: cart.method,
+  })
+  <span class="k">if</span> (<span class="f">isOn</span>(<span class="s">'checkout-one-tap'</span>)) {
+    <span class="k">return</span> <span class="f">oneTapPay</span>(cart)
+  }
+  <span class="k">return</span> <span class="f">classicPay</span>(cart)
+}
+
+<span class="k">export function</span> <span class="f">onPaid</span>(order) {
+  <span class="f">track</span>(<span class="s">'checkout_completed'</span>, {
+    order_id: order.id,
+    method: order.method,
+  })
+}
+
+<span class="k">export function</span> <span class="f">onPayFailed</span>(err) {
+  <span class="f">track</span>(<span class="s">'checkout_failed'</span>, {
+    reason: err.code,
+    retryable: err.retryable,
+  })
+}
+
+<span class="c">// TODO: alinear propiedades con checkout_started</span>
+<span class="k">export const</span> CHECKOUT_EVENTS = [
+  <span class="s">'checkout_started'</span>,
+  <span class="s">'checkout_completed'</span>,
+  <span class="s">'checkout_failed'</span>,
+]</div>
+    <div class="chat">
+      <div class="hd"><div class="gl">✦</div><span class="b" style="color:#eef0f3">Asistente</span><span class="pill" style="background:#1f2a22;color:#7ee2a8;height:22px;font-size:11px">MCP · bocado-data</span><div class="grow"></div><span class="t-xs" style="color:#7f8794">camila@bocado.mx</span></div>
+      <div class="msg"><div class="me">¿El flag <b>checkout-one-tap</b> está activo? ¿Y qué propiedades trae el evento checkout_completed?</div></div>
+      <div class="msg">
+        <div class="tool"><div class="th"><span class="ok-dot"></span> get_feature_flag <span style="color:#6b7280">· key="checkout-one-tap"</span><div class="grow"></div><span style="color:#7ee2a8">✓ 210 ms</span></div>
+          <div class="tb">active: <span class="s">true</span> · rollout: <span class="s">"usuarios internos + beta"</span> · updated: <span class="s">2026-12-18</span></div></div>
+        <div class="tool"><div class="th"><span class="ok-dot"></span> get_event_schema <span style="color:#6b7280">· event="checkout_completed"</span><div class="grow"></div><span style="color:#7ee2a8">✓ 340 ms</span></div>
+          <table class="dt"><tr><th>propiedad</th><th>tipo</th><th>ejemplo</th></tr>
+            <tr><td>order_id</td><td>string</td><td>"BK-20417"</td></tr><tr><td>method</td><td>enum</td><td>"card" · "wallet"</td></tr><tr><td>items</td><td>number</td><td>2</td></tr><tr><td>email</td><td>string</td><td style="color:#f2b36b">l•••@correo.mx</td></tr></table></div>
+        <div style="margin-top:12px;color:#d7dae0">Sí, está activo solo para usuarios internos y beta. El evento <code>checkout_completed</code> no manda <code>items</code> desde <code>onPaid</code>: te propongo agregarlo para que coincida con <code>checkout_started</code>.</div>
+        <div class="row t-xs" style="gap:8px;margin-top:10px;color:#7f8794"><span>🔒 Correos enmascarados</span><span>· Consulta registrada en auditoría</span></div>
+      </div>
+      <div class="grow"></div>
+      <div style="padding:14px 18px;border-top:1px solid #23262d"><div style="background:#14161b;border:1px solid #2c3039;border-radius:10px;padding:10px 12px;color:#6b7280">Pregunta sobre eventos, flags o experimentos…</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Escritorio: auditoría y políticas -->
+<section data-shot="desktop-auditoria" data-device="desktop">
+  <div class="browser"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 mcp.bocado.mx/admin/auditoria</div></div>
+  <div class="desk" style="height:860px">
+    <div class="side">
+      <div class="brand"><span class="logo" style="background:linear-gradient(135deg,#d6245a,#ff6a3d);color:#fff">✦</span>bocado-data</div>
+      <a class="on"><b>▤</b>Auditoría</a><a><b>⚙︎</b>Herramientas</a><a><b>🛡</b>Políticas</a><a><b>👥</b>Accesos</a>
+    </div>
+    <div class="main">
+      <div class="top"><div><h1>Auditoría de consultas</h1><div class="t-md mute" style="margin-top:4px">Cada llamada queda registrada con usuario, herramienta y resultado</div></div><div class="btn sm ghost">Exportar CSV</div></div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table>
+          <tr><th>Hora</th><th>Usuario</th><th>Cliente</th><th>Herramienta</th><th>Resultado</th></tr>
+          <tr><td class="mono">10:42:18</td><td>camila@bocado.mx</td><td>Editor</td><td class="mono">get_event_schema</td><td><span class="pill ok">OK · enmascarado</span></td></tr>
+          <tr><td class="mono">10:42:17</td><td>camila@bocado.mx</td><td>Editor</td><td class="mono">get_feature_flag</td><td><span class="pill ok">OK</span></td></tr>
+          <tr><td class="mono">10:31:02</td><td>diego@bocado.mx</td><td>Chat</td><td class="mono">run_query</td><td><span class="pill ok">OK · LIMIT 100</span></td></tr>
+          <tr><td class="mono">10:30:55</td><td>diego@bocado.mx</td><td>Chat</td><td class="mono">run_query</td><td><span class="pill bad">Bloqueado · DELETE</span></td></tr>
+          <tr><td class="mono">09:58:40</td><td>ana@bocado.mx</td><td>Terminal</td><td class="mono">list_experiments</td><td><span class="pill ok">OK</span></td></tr>
+          <tr><td class="mono">09:12:09</td><td>externo@gmail.com</td><td>—</td><td class="mono">login</td><td><span class="pill bad">Rechazado · dominio</span></td></tr>
+        </table>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px">
+        <div class="card" style="padding:18px"><div class="t-md b">🔐 Login corporativo</div><div class="t-sm mute" style="margin-top:6px">Solo cuentas @bocado.mx con OAuth. Sin claves compartidas.</div></div>
+        <div class="card" style="padding:18px"><div class="t-md b">📖 Solo lectura</div><div class="t-sm mute" style="margin-top:6px">SELECT con LIMIT automático. Escrituras apagadas por defecto.</div></div>
+        <div class="card" style="padding:18px"><div class="t-md b">🙈 Datos personales</div><div class="t-sm mute" style="margin-top:6px">Correos y teléfonos enmascarados antes de llegar al agente.</div></div>
+      </div>
+      <div class="card" style="margin-top:18px;padding:0;overflow:hidden">
+        <table>
+          <tr><th>Herramienta</th><th>Qué hace</th><th>Modo</th></tr>
+          <tr><td class="mono">list_feature_flags · get_feature_flag</td><td>Estado y reglas de los flags</td><td><span class="pill gray">Lectura</span></td></tr>
+          <tr><td class="mono">get_event_schema · list_experiments</td><td>Eventos, propiedades y experimentos</td><td><span class="pill gray">Lectura</span></td></tr>
+          <tr><td class="mono">run_query</td><td>Solo SELECT, en CSV y con LIMIT</td><td><span class="pill gray">Lectura</span></td></tr>
+          <tr><td class="mono">create_annotation · update_flag</td><td>Escrituras detrás de un flag</td><td><span class="pill warn">Apagado</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teléfono: chat del asistente en el celular -->
+<section data-shot="phone-chat" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="row" style="gap:10px;padding:6px 18px 12px;border-bottom:1px solid var(--line)"><div class="gl" style="width:30px;height:30px;border-radius:9px">✦</div><div class="grow"><div class="t-md b">Asistente</div><div class="t-xs mute">Conectado a bocado-data · solo lectura</div></div></div>
+  <div class="col" style="gap:12px;padding:16px">
+    <div class="bubble-u">¿Qué experimentos están corriendo en checkout?</div>
+    <div class="tc">⚙︎ list_experiments(area="checkout") <span style="color:var(--ok)">✓</span></div>
+    <div class="bubble-a">Hay <b>2 experimentos</b> activos:
+      <div class="card" style="margin-top:10px;padding:10px 12px;box-shadow:0 0 0 1px var(--line)"><div class="between"><span class="t-sm b">Pago en un toque</span><span class="pill ok">Corriendo</span></div><div class="t-xs mute">Desde 18 dic · variante A/B</div></div>
+      <div class="card" style="margin-top:8px;padding:10px 12px;box-shadow:0 0 0 1px var(--line)"><div class="between"><span class="t-sm b">Resumen antes de pagar</span><span class="pill ok">Corriendo</span></div><div class="t-xs mute">Desde 9 dic · 3 variantes</div></div>
+      <div style="margin-top:10px">¿Quieres ver el evento que mide cada uno?</div></div>
+    <div class="bubble-u">Sí, el de pago en un toque</div>
+    <div class="tc">⚙︎ get_experiment(key="one-tap") <span class="spin dark" style="width:12px;height:12px;border-width:2px;vertical-align:-2px"></span></div>
+  </div>
+  <div class="row" style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px 34px;gap:10px;background:#fff;border-top:1px solid var(--line)"><div class="input grow" style="height:42px;border-radius:21px">Pregunta algo…</div><div class="avatar" style="background:var(--ink);color:#fff">↑</div></div>
+</section>
+
+<!-- Teléfono: login corporativo -->
+<section data-shot="phone-login" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="pad" style="margin-top:90px;text-align:center">
+    <div class="gl" style="width:72px;height:72px;border-radius:20px;font-size:32px;margin:0 auto">✦</div>
+    <div class="t-2xl bb disp" style="margin-top:20px">Conectar bocado-data</div>
+    <div class="t-md mute" style="margin-top:8px">El asistente pide acceso de solo lectura a eventos, flags y experimentos.</div>
+  </div>
+  <div class="pad" style="margin-top:26px"><div class="card" style="padding:6px 16px">
+    <div class="row" style="gap:12px;padding:12px 0"><span>📖</span><div class="t-md">Leer eventos, insights y experimentos</div></div><div class="divider"></div>
+    <div class="row" style="gap:12px;padding:12px 0"><span>🙈</span><div class="t-md">Correos y teléfonos enmascarados</div></div><div class="divider"></div>
+    <div class="row" style="gap:12px;padding:12px 0;opacity:.5"><span>✏️</span><div class="t-md">Escribir datos · <b>no permitido</b></div></div>
+  </div></div>
+  <div style="position:absolute;left:20px;right:20px;bottom:40px">
+    <div class="btn" style="background:#fff;color:var(--ink);border:1.5px solid var(--line)">Continuar con tu cuenta @bocado.mx</div>
+    <div class="t-xs mute2" style="text-align:center;margin-top:10px">Cada consulta queda registrada a tu nombre.</div>
+  </div>
+</section>
+
+<script src="kit.js"></script>
+</body></html>

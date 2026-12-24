@@ -762,13 +762,33 @@
         "spotlight": true,
         "tier": 1,
         "cover": {
-          "src": "/projects/multi-agent-product-system/cover-768e8aa5.webp",
-          "alt": "An orchestrator routes work to product, design, engineering and QA agents; a person approves before production",
+          "src": "/projects/multi-agent-product-system/cover-dcb42b48.webp",
+          "alt": "Illustrative recreation of the multi-agent system: a run traced by role and the single human approval before production",
           "width": 2560,
           "height": 1600,
-          "video": "/projects/multi-agent-product-system/cover-768e8aa5.mp4",
-          "videoSmall": "/projects/multi-agent-product-system/cover-768e8aa5-sm.mp4"
-        }
+          "video": "/projects/multi-agent-product-system/cover-dcb42b48.mp4",
+          "videoSmall": "/projects/multi-agent-product-system/cover-dcb42b48-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/multi-agent-product-system/shot-traza-28b35e2b.webp",
+            "alt": "Illustrative recreation: a run's trace with each agent's work and one QA retry",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/multi-agent-product-system/shot-revision-72e37579.webp",
+            "alt": "Illustrative recreation: reviewing the proposed changes before approval",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/multi-agent-product-system/shot-aprobacion-68592426.webp",
+            "alt": "Illustrative recreation: the single human approval, from a phone",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
       },
       {
         "slug": "academy-manager",
@@ -1593,13 +1613,39 @@
         ],
         "tier": 2,
         "cover": {
-          "src": "/projects/checkout-riesgo-aplazo/cover-30e4ffbc.webp",
-          "alt": "Sketch of a buy-now-pay-later checkout and the risk decision that approves it",
+          "src": "/projects/checkout-riesgo-aplazo/cover-325f37fd.webp",
+          "alt": "Illustrative recreation of a BNPL checkout: choose 4 installments, risk evaluation, approval with a payment schedule or a decline with retry",
           "width": 2560,
           "height": 1600,
-          "video": "/projects/checkout-riesgo-aplazo/cover-30e4ffbc.mp4",
-          "videoSmall": "/projects/checkout-riesgo-aplazo/cover-30e4ffbc-sm.mp4"
-        }
+          "video": "/projects/checkout-riesgo-aplazo/cover-325f37fd.mp4",
+          "videoSmall": "/projects/checkout-riesgo-aplazo/cover-325f37fd-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/checkout-riesgo-aplazo/shot-checkout-c6738215.webp",
+            "alt": "Illustrative recreation: checkout at a fictional store with the option to pay in 4 fortnightly installments",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/checkout-riesgo-aplazo/shot-evaluacion-d59ac3fe.webp",
+            "alt": "Illustrative recreation: risk evaluation in progress, step by step",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/checkout-riesgo-aplazo/shot-aprobado-406df5c7.webp",
+            "alt": "Illustrative recreation: approved request with the payment schedule",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/checkout-riesgo-aplazo/shot-rechazo-eb5bde98.webp",
+            "alt": "Illustrative recreation: amount not approved, with options to retry",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
       },
       {
         "slug": "portfolio-cv-next",
@@ -1664,7 +1710,7 @@
           "It started as an overlay in the app and grew in milestones, each with its own RFC: first messaging and address, then postal-code zones, and finally delivery operations.",
           "I worked across five repos at once (backend, consumer app, store app and web, operations API), with a contract written before each milestone so front end and back end could move in parallel."
         ],
-        "context": "A production product inside Cheaf (2026). Internal details are confidential: what follows are the decisions and capabilities, with no business data and no real screens.",
+        "context": "A production product inside Cheaf (2026). Internal details are confidential: what follows are the decisions and capabilities, with no business data. The screens are an illustrative recreation with a fictional brand and data, not the real UI.",
         "problem": "A pickup marketplace knows nothing about addresses, coverage or routes. To sell with delivery it needed to know whether an address is covered, close orders in time for the day's route and notify the buyer without exposing their details too early.",
         "users": [
           "Buyers who want delivery at home in a time window.",
@@ -1766,13 +1812,39 @@
         "spotlight": false,
         "webUrl": "https://www.cheaf.com",
         "cover": {
-          "src": "/projects/tienda-cheaf-online/cover-a0a7a38b.webp",
-          "alt": "Diagram of the delivery flow: address, zone coverage, the day's route and delivery",
+          "src": "/projects/tienda-cheaf-online/cover-f1ff206e.webp",
+          "alt": "Illustrative recreation of the store: postal-code coverage, delivery slot, the courier route and message updates",
           "width": 2560,
           "height": 1600,
-          "video": "/projects/tienda-cheaf-online/cover-a0a7a38b.mp4",
-          "videoSmall": "/projects/tienda-cheaf-online/cover-a0a7a38b-sm.mp4"
-        }
+          "video": "/projects/tienda-cheaf-online/cover-f1ff206e.mp4",
+          "videoSmall": "/projects/tienda-cheaf-online/cover-f1ff206e-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/tienda-cheaf-online/shot-tienda-ba02cc36.webp",
+            "alt": "Illustrative recreation: store with postal-code coverage and a delivery time slot",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/tienda-cheaf-online/shot-despacho-11678756.webp",
+            "alt": "Illustrative recreation: dispatch board with deliveries by time slot and the route on a map",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/tienda-cheaf-online/shot-ruta-ab42625c.webp",
+            "alt": "Illustrative recreation: the courier's queue and route",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/tienda-cheaf-online/shot-avisos-0263fe8f.webp",
+            "alt": "Illustrative recreation: message updates for a scheduled, on-the-way and delivered order",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
       },
       {
         "slug": "cheaf-partners-pwa",
@@ -1784,7 +1856,7 @@
           "I was the only author of the repo. I ported the screens one by one at parity: if a store could do it in the native app, it had to be possible here.",
           "The hard part wasn't the UI but what the web doesn't ship by default: scanning barcodes on iPhone, receiving push with the tab closed and working on a bad connection."
         ],
-        "context": "An internal Cheaf project (Aug–Dec 2026). The UI is confidential: only diagrams and capabilities here.",
+        "context": "An internal Cheaf project (Aug–Dec 2026). The UI is confidential: the screens are an illustrative recreation with a fictional brand and data, not the real UI.",
         "problem": "Two products for the same store (native app and web) doubled every change, and every fix in the native app waited on store review.",
         "users": [
           "Store staff who build packages and hand over orders.",
@@ -1880,13 +1952,39 @@
         "tier": 2,
         "spotlight": false,
         "cover": {
-          "src": "/projects/cheaf-partners-pwa/cover-5c8d6041.webp",
-          "alt": "Diagram of the store PWA: role-based modules on top of a service worker",
+          "src": "/projects/cheaf-partners-pwa/cover-244af683.webp",
+          "alt": "Illustrative recreation of the store PWA: orders, code scanner, schedules, role-based billing and push notifications",
           "width": 2560,
           "height": 1600,
-          "video": "/projects/cheaf-partners-pwa/cover-5c8d6041.mp4",
-          "videoSmall": "/projects/cheaf-partners-pwa/cover-5c8d6041-sm.mp4"
-        }
+          "video": "/projects/cheaf-partners-pwa/cover-244af683.mp4",
+          "videoSmall": "/projects/cheaf-partners-pwa/cover-244af683-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/cheaf-partners-pwa/shot-pedidos-f5ec25b3.webp",
+            "alt": "Illustrative recreation: today's orders in the installed PWA, with a new-order notice",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/cheaf-partners-pwa/shot-scanner-0ffa070b.webp",
+            "alt": "Illustrative recreation: code scanner that validates the order",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/cheaf-partners-pwa/shot-facturacion-ce307dd4.webp",
+            "alt": "Illustrative recreation: billing visible only to authorized roles",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/cheaf-partners-pwa/shot-push-b4a5704e.webp",
+            "alt": "Illustrative recreation: web push notification for a new order",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
       },
       {
         "slug": "cheaf-mcp",
@@ -1995,13 +2093,39 @@
         "tier": 2,
         "spotlight": false,
         "cover": {
-          "src": "/projects/cheaf-mcp/cover-0a560553.webp",
-          "alt": "Diagram of the MCP: agents with corporate login reach data and analytics through masking and auditing",
+          "src": "/projects/cheaf-mcp/cover-d5abe332.webp",
+          "alt": "Illustrative recreation of the MCP: an assistant queries flags and events read-only, with masked emails and a per-user audit log",
           "width": 2560,
           "height": 1600,
-          "video": "/projects/cheaf-mcp/cover-0a560553.mp4",
-          "videoSmall": "/projects/cheaf-mcp/cover-0a560553-sm.mp4"
-        }
+          "video": "/projects/cheaf-mcp/cover-d5abe332.mp4",
+          "videoSmall": "/projects/cheaf-mcp/cover-d5abe332-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/cheaf-mcp/shot-editor-2b87bafd.webp",
+            "alt": "Illustrative recreation: an assistant in the editor queries flags and event schemas through the MCP, with masked emails",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/cheaf-mcp/shot-auditoria-c5b950aa.webp",
+            "alt": "Illustrative recreation: per-user audit log and read-only policies",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/cheaf-mcp/shot-chat-f7868128.webp",
+            "alt": "Illustrative recreation: the assistant lists experiments from a phone",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/cheaf-mcp/shot-login-09343bf3.webp",
+            "alt": "Illustrative recreation: connecting with the company account and read-only permissions",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
       },
       {
         "slug": "chispa",
@@ -2515,13 +2639,39 @@
         ],
         "tier": 1,
         "cover": {
-          "src": "/projects/cheaf-marketplace-mobile/cover-99b9ba1c.webp",
-          "alt": "Sketch of the marketplace app and its critical path, with the idempotent payment highlighted",
+          "src": "/projects/cheaf-marketplace-mobile/cover-60f643a7.webp",
+          "alt": "Illustrative recreation of the marketplace: discover discounted bags, pay in two taps with no duplicate orders and pick up with a QR",
           "width": 2560,
           "height": 1600,
-          "video": "/projects/cheaf-marketplace-mobile/cover-99b9ba1c.mp4",
-          "videoSmall": "/projects/cheaf-marketplace-mobile/cover-99b9ba1c-sm.mp4"
-        }
+          "video": "/projects/cheaf-marketplace-mobile/cover-60f643a7.mp4",
+          "videoSmall": "/projects/cheaf-marketplace-mobile/cover-60f643a7-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/cheaf-marketplace-mobile/shot-descubrir-bb1ca763.webp",
+            "alt": "Illustrative recreation: surprise bags nearby, with price, discount and pickup time",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/cheaf-marketplace-mobile/shot-pago-2c8069ba.webp",
+            "alt": "Illustrative recreation: two-tap payment that detects a repeated tap and doesn't duplicate the order",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/cheaf-marketplace-mobile/shot-recogida-e7312a26.webp",
+            "alt": "Illustrative recreation: confirmed order with the pickup QR code",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/cheaf-marketplace-mobile/shot-comercio-8c156c25.webp",
+            "alt": "Illustrative recreation: the store validates the code and hands over the bag",
+            "width": 2400,
+            "height": 1500
+          }
+        ]
       },
       {
         "slug": "operaciones-data-driven",
@@ -2562,7 +2712,7 @@
           "The computation runs in the back end per country, with documented rules for each metric in the recap, and the app only renders. A rule can be fixed without shipping a new version.",
           "In the app I built a reusable story engine: animation, sound, tap to advance, Reduce Motion and a final 9:16 passport to share on social media."
         ],
-        "context": "A Cheaf campaign in production (Dec 2026). No figures or real screenshots: a diagram of the flow and the decisions.",
+        "context": "A Cheaf campaign in production (Dec 2026). No real figures: the screens are an illustrative recreation with a fictional user and stores, not the real UI.",
         "problem": "A personalized year in review has to be ready in days, work for someone who bought once and someone who bought a hundred times, and publish nothing the user doesn't want to share.",
         "users": [
           "App users who want to see and share their year.",
@@ -2647,13 +2797,39 @@
         "tier": 2,
         "spotlight": false,
         "cover": {
-          "src": "/projects/cheaf-wrapped-2026/cover-0ee55cd5.webp",
-          "alt": "Diagram of year-in-review stories on a phone, with the final share passport",
+          "src": "/projects/cheaf-wrapped-2026/cover-3aebf6a3.webp",
+          "alt": "Illustrative recreation of the year in review: stories with what was rescued, favorites and personality, and a passport to share",
           "width": 2560,
           "height": 1600,
-          "video": "/projects/cheaf-wrapped-2026/cover-0ee55cd5.mp4",
-          "videoSmall": "/projects/cheaf-wrapped-2026/cover-0ee55cd5-sm.mp4"
-        }
+          "video": "/projects/cheaf-wrapped-2026/cover-3aebf6a3.mp4",
+          "videoSmall": "/projects/cheaf-wrapped-2026/cover-3aebf6a3-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/cheaf-wrapped-2026/shot-intro-286b8297.webp",
+            "alt": "Illustrative recreation: opening story of the year in review",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/cheaf-wrapped-2026/shot-rescates-321c4bcb.webp",
+            "alt": "Illustrative recreation: story with the bags rescued during the year (fictional user)",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/cheaf-wrapped-2026/shot-favoritos-c0bff5bd.webp",
+            "alt": "Illustrative recreation: ranking of favorite stores",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/cheaf-wrapped-2026/shot-pasaporte-6a182f2c.webp",
+            "alt": "Illustrative recreation: 9:16 passport to share",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
       },
       {
         "slug": "qr-orders",
@@ -2749,13 +2925,39 @@
         "tier": 3,
         "spotlight": false,
         "cover": {
-          "src": "/projects/qr-orders/cover-bc273d8b.webp",
-          "alt": "Diagram of QR Orders: a QR opens the menu and the order reaches the owner's phone",
+          "src": "/projects/qr-orders/cover-c6f65e7e.webp",
+          "alt": "Illustrative recreation of QR Orders: the customer orders from the table QR without signing up and the owner gets the order on the phone",
           "width": 2560,
           "height": 1600,
-          "video": "/projects/qr-orders/cover-bc273d8b.mp4",
-          "videoSmall": "/projects/qr-orders/cover-bc273d8b-sm.mp4"
-        }
+          "video": "/projects/qr-orders/cover-c6f65e7e.mp4",
+          "videoSmall": "/projects/qr-orders/cover-c6f65e7e-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/qr-orders/shot-menu-ce28c6a2.webp",
+            "alt": "Illustrative recreation: menu opened from the table QR, ordering without sign-up (fictional business)",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/qr-orders/shot-qr-2d6fa5c1.webp",
+            "alt": "Illustrative recreation: printable QR per table",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/qr-orders/shot-pedidos-68ece543.webp",
+            "alt": "Illustrative recreation: the owner receives and accepts orders on the phone",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/qr-orders/shot-enviado-9bb602f8.webp",
+            "alt": "Illustrative recreation: customer confirmation with the four order states",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
       }
     ]
   },
