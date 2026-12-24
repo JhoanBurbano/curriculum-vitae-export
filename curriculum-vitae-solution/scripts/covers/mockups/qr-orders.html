@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Recreación ilustrativa de QR Orders con un negocio ficticio («Café Altamira»). -->
+<style>
+  :root { --brand: #1f7a5a; --brand-ink: #145c43; --brand-soft: #e3f3ec; }
+  .item { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .item .thumb { width: 76px; height: 76px; }
+  .qty { display: inline-flex; align-items: center; gap: 12px; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--brand); color: #fff; font: 700 15px var(--sans); }
+  .add { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--brand); color: var(--brand); display: grid; place-items: center; font: 600 20px var(--sans); }
+  .ord { padding: 16px; }
+  .steps4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+  .steps4 i { height: 5px; border-radius: 3px; background: #dfe3e8; }
+  .steps4 i.on { background: var(--brand); }
+  .poster { border-radius: 22px; background: #fdf8f1; box-shadow: 0 30px 60px rgba(16,24,40,.18), 0 0 0 1px #eadfcd; text-align: center; padding: 34px; }
+</style></head>
+<body>
+
+<!-- Escritorio: menú web del cliente (abierto desde el QR) -->
+<section data-shot="desktop-menu" data-device="desktop">
+  <div class="browser"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 qrorders.app/m/cafe-altamira</div></div>
+  <div style="height:200px;background:linear-gradient(120deg,#3b2a1e,#7a5236 60%,#c08a5a);position:relative;color:#fff;padding:40px 70px">
+    <div style="position:absolute;right:90px;top:30px;font-size:120px">☕</div>
+    <div class="t-sm b" style="opacity:.8;letter-spacing:.12em">MESA 4 · PIDE DESDE AQUÍ</div>
+    <div style="font:800 46px var(--display);letter-spacing:-.03em;margin-top:8px">Café Altamira</div>
+    <div class="row t-md" style="gap:16px;margin-top:8px;opacity:.9"><span>🟢 Abierto hasta 20:00</span><span>· Sin app, sin registro</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 380px;gap:28px;padding:24px 70px">
+    <div>
+      <div class="row" style="gap:8px"><span class="chip on">Cafés</span><span class="chip">Bebidas frías</span><span class="chip">Panadería</span><span class="chip">Desayunos</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:10px">
+        <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#f3e2cc,#d9b38a)"><span class="e" style="font-size:36px">☕</span></div><div class="grow"><div class="t-md b">Latte de la casa</div><div class="t-sm mute">Espresso doble y leche texturizada</div><div class="between" style="margin-top:8px"><span class="t-md b">$58</span><span class="qty">−&nbsp;&nbsp;2&nbsp;&nbsp;＋</span></div></div></div>
+        <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#e9f2df,#b5d39a)"><span class="e" style="font-size:36px">🍵</span></div><div class="grow"><div class="t-md b">Matcha latte</div><div class="t-sm mute">Matcha ceremonial, leche de avena</div><div class="between" style="margin-top:8px"><span class="t-md b">$65</span><span class="add">＋</span></div></div></div>
+        <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#ffe8c6,#f6c27e)"><span class="e" style="font-size:36px">🥐</span></div><div class="grow"><div class="t-md b">Croissant de mantequilla</div><div class="t-sm mute">Horneado esta mañana</div><div class="between" style="margin-top:8px"><span class="t-md b">$42</span><span class="qty">−&nbsp;&nbsp;1&nbsp;&nbsp;＋</span></div></div></div>
+        <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#ffe0d0,#f2a27a)"><span class="e" style="font-size:36px">🥤</span></div><div class="grow"><div class="t-md b">Cold brew naranja</div><div class="t-sm mute">Infusión en frío 18 h</div><div class="between" style="margin-top:8px"><span class="t-md b">$62</span><span class="add">＋</span></div></div></div>
+        <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#fff1cf,#f3d27a)"><span class="e" style="font-size:36px">🍳</span></div><div class="grow"><div class="t-md b">Molletes Altamira</div><div class="t-sm mute">Frijol, queso y pico de gallo</div><div class="between" style="margin-top:8px"><span class="t-md b">$78</span><span class="add">＋</span></div></div></div>
+        <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#f3dccf,#d39a7a)"><span class="e" style="font-size:36px">🍰</span></div><div class="grow"><div class="t-md b">Pay de queso</div><div class="t-sm mute">Con frutos rojos</div><div class="between" style="margin-top:8px"><span class="t-md b">$55</span><span class="add">＋</span></div></div></div>
+        <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#f1e4d6,#c99d74)"><span class="e" style="font-size:36px">🫖</span></div><div class="grow"><div class="t-md b">Chai especiado</div><div class="t-sm mute">Con leche de almendra</div><div class="between" style="margin-top:8px"><span class="t-md b">$60</span><span class="add">＋</span></div></div></div>
+        <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#f6ead7,#ddbb8c)"><span class="e" style="font-size:36px">🥯</span></div><div class="grow"><div class="t-md b">Bagel de salmón</div><div class="t-sm mute">Queso crema y alcaparras</div><div class="between" style="margin-top:8px"><span class="t-md b">$92</span><span class="add">＋</span></div></div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:22px;align-self:start">
+      <div class="t-lg bb disp">Tu pedido · Mesa 4</div>
+      <div class="col t-md" style="gap:10px;margin-top:14px"><div class="between"><span>2 × Latte de la casa</span><span class="b">$116</span></div><div class="between"><span>1 × Croissant</span><span class="b">$42</span></div></div>
+      <div class="divider" style="margin:16px 0"></div>
+      <div class="t-sm mute b">Para avisarte cuando esté listo</div>
+      <div class="input" style="margin-top:8px">Mariana</div>
+      <div class="input" style="margin-top:8px">55 •••• 2210</div>
+      <div class="between t-lg bb" style="margin-top:16px"><span>Total</span><span>$158</span></div>
+      <div class="btn" style="margin-top:14px">Enviar pedido</div>
+      <div class="t-xs mute2" style="text-align:center;margin-top:8px">Pagas en caja al recoger.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Escritorio: QR imprimible -->
+<section data-shot="desktop-qr" data-device="desktop" style="background:linear-gradient(135deg,#efe6da,#f8f4ee)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;height:100%;padding:0 110px;gap:60px">
+    <div>
+      <span class="pill" style="background:var(--brand-soft);color:var(--brand-ink)">QR Orders · plan gratis</span>
+      <div style="font:800 54px/1.02 var(--display);letter-spacing:-.04em;margin-top:16px">Imprime tu QR y empieza a recibir pedidos hoy</div>
+      <div class="t-lg mute" style="margin-top:14px;max-width:470px">Tus clientes escanean, eligen y piden con su nombre y teléfono. Tú recibes el pedido en el celular.</div>
+      <div class="col t-md" style="gap:10px;margin-top:22px"><span>✓ Hasta 30 productos y 100 pedidos al mes</span><span>✓ Un QR por mesa o uno general</span><span>✓ Notificación por cada pedido nuevo</span></div>
+    </div>
+    <div class="poster" style="width:440px;justify-self:center;transform:rotate(-2deg)">
+      <div style="font:700 30px Georgia,serif">Café Altamira</div>
+      <div class="t-md mute" style="margin-top:4px">Escanea y pide desde tu mesa</div>
+      <div style="margin:22px auto 0;width:260px;height:260px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 0 0 1px #eadfcd"><div data-qr="224" data-seed="cafe-altamira-4"></div></div>
+      <div style="font:800 40px var(--display);margin-top:18px">MESA 4</div>
+      <div class="t-sm mute">Sin descargar nada · qrorders.app</div>
+    </div>
+  </div>
+</section>
+
+<!-- Teléfono: pedidos del dueño -->
+<section data-shot="phone-pedidos" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="pad between" style="margin-top:6px"><div><div class="t-sm mute">Café Altamira</div><div class="t-2xl bb disp">Pedidos</div></div><span class="pill ok">● Recibiendo</span></div>
+  <div class="pad row" style="gap:8px;margin-top:14px"><span class="chip on">Activos · 3</span><span class="chip">Listos</span><span class="chip">Entregados</span></div>
+  <div class="pad col" style="gap:12px;margin-top:14px">
+    <div class="card ord" style="box-shadow:0 0 0 2px var(--brand)">
+      <div class="between"><div class="t-lg bb">Mesa 4 · Mariana</div><span class="pill brand">Nuevo</span></div>
+      <div class="t-sm mute" style="margin-top:4px">hace 1 min · 55 •••• 2210</div>
+      <div class="t-md" style="margin-top:10px">2 × Latte de la casa<br>1 × Croissant</div>
+      <div class="between" style="margin-top:12px"><span class="t-lg bb">$158</span><div class="btn sm" style="width:auto;padding:0 18px">Aceptar</div></div>
+    </div>
+    <div class="card ord">
+      <div class="between"><div class="t-lg bb">Mesa 2 · Jorge</div><span class="pill warn">Preparando</span></div>
+      <div class="t-md" style="margin-top:8px">1 × Molletes · 1 × Cold brew</div>
+      <div class="steps4" style="margin-top:12px"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="card ord">
+      <div class="between"><div class="t-lg bb">Para llevar · Ana</div><span class="pill ok">Listo</span></div>
+      <div class="t-md" style="margin-top:8px">2 × Matcha latte</div>
+      <div class="steps4" style="margin-top:12px"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="on"><b>☰</b>Pedidos</div><div><b>▦</b>Menú</div><div><b>⌗</b>Mi QR</div><div><b>⚙︎</b>Ajustes</div></div>
+</section>
+
+<!-- Teléfono: menú del cliente -->
+<section data-shot="phone-menu" data-device="phone">
+  <div class="sb dark" style="position:absolute;z-index:2;left:0;right:0"><span>9:41</span><i>●●● ▮</i></div>
+  <div style="height:210px;background:linear-gradient(120deg,#3b2a1e,#7a5236 60%,#c08a5a);color:#fff;padding:70px 20px 0;position:relative">
+    <div style="position:absolute;right:20px;top:60px;font-size:76px">☕</div>
+    <div class="t-xs b" style="opacity:.8;letter-spacing:.12em">MESA 4</div>
+    <div style="font:800 32px var(--display);letter-spacing:-.03em">Café Altamira</div>
+    <div class="t-sm" style="opacity:.85">Pide sin app ni registro</div>
+  </div>
+  <div class="pad row" style="gap:8px;margin-top:14px"><span class="chip on">Cafés</span><span class="chip">Frías</span><span class="chip">Panadería</span></div>
+  <div class="pad" style="margin-top:6px">
+    <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#f3e2cc,#d9b38a)"><span class="e" style="font-size:34px">☕</span></div><div class="grow"><div class="t-md b">Latte de la casa</div><div class="t-sm mute">Espresso doble</div><div class="between" style="margin-top:6px"><span class="t-md b">$58</span><span class="qty">−&nbsp;2&nbsp;＋</span></div></div></div>
+    <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#e9f2df,#b5d39a)"><span class="e" style="font-size:34px">🍵</span></div><div class="grow"><div class="t-md b">Matcha latte</div><div class="t-sm mute">Leche de avena</div><div class="between" style="margin-top:6px"><span class="t-md b">$65</span><span class="add">＋</span></div></div></div>
+    <div class="item"><div class="thumb" style="background:linear-gradient(135deg,#ffe8c6,#f6c27e)"><span class="e" style="font-size:34px">🥐</span></div><div class="grow"><div class="t-md b">Croissant</div><div class="t-sm mute">Horneado hoy</div><div class="between" style="margin-top:6px"><span class="t-md b">$42</span><span class="qty">−&nbsp;1&nbsp;＋</span></div></div></div>
+  </div>
+  <div style="position:absolute;left:20px;right:20px;bottom:40px"><div class="btn between" style="padding:0 20px"><span>Ver pedido · 3</span><span>$158</span></div></div>
+</section>
+
+<!-- Teléfono: confirmación al cliente -->
+<section data-shot="phone-enviado" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="pad" style="margin-top:60px;text-align:center">
+    <div style="width:84px;height:84px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:40px;margin:0 auto">✓</div>
+    <div class="t-2xl bb disp" style="margin-top:18px">¡Pedido enviado!</div>
+    <div class="t-md mute" style="margin-top:6px">Café Altamira ya lo recibió. Te avisamos al 55 •••• 2210 cuando esté listo.</div>
+  </div>
+  <div class="pad" style="margin-top:28px"><div class="card" style="padding:18px">
+    <div class="between"><span class="t-md b">Pedido #A-0412 · Mesa 4</span><span class="pill warn">Preparando</span></div>
+    <div class="steps4" style="margin-top:14px"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <div class="between t-xs mute" style="margin-top:8px"><span>Recibido</span><span>Preparando</span><span>Listo</span><span>Entregado</span></div>
+    <div class="divider" style="margin:16px 0"></div>
+    <div class="col t-md" style="gap:8px"><div class="between"><span>2 × Latte de la casa</span><span>$116</span></div><div class="between"><span>1 × Croissant</span><span>$42</span></div><div class="between b"><span>Total · pagas en caja</span><span>$158</span></div></div>
+  </div></div>
+</section>
+
+<script src="kit.js"></script>
+</body></html>

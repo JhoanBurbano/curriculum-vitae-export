@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Recreación ilustrativa del sistema multi-agente: traza de una ejecución y aprobación humana.
+     La intención, el producto y los datos son de ejemplo. -->
+<style>
+  :root { --brand: #3b5bdb; --brand-ink: #2f49b5; --brand-soft: #e9edff; }
+  .lane { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .ag { display: flex; align-items: center; gap: 10px; font: 600 14px var(--sans); }
+  .ag i { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-size: 15px; }
+  .track { position: relative; height: 34px; }
+  .seg { position: absolute; top: 4px; height: 26px; border-radius: 7px; display: flex; align-items: center; padding: 0 10px; font: 600 12px var(--sans); color: #fff; white-space: nowrap; overflow: hidden; }
+  .json { font: 12.5px/1.6 var(--mono); background: #0f1220; color: #c9d1e8; border-radius: 12px; padding: 14px 16px; white-space: pre; }
+  .json .k { color: #82aaff; } .json .s { color: #a5d6a7; } .json .n { color: #f78c6c; }
+  .diff { font: 12.5px/1.7 var(--mono); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .diff div { padding: 0 12px; }
+  .diff .a { background: #e8f7ee; color: #146c3c; } .diff .d { background: #fdecee; color: #a4202f; }
+</style></head>
+<body>
+
+<!-- Escritorio: traza de una ejecución -->
+<section data-shot="desktop-traza" data-device="desktop">
+  <div class="desk">
+    <div class="side">
+      <div class="brand"><span class="logo" style="background:var(--brand);color:#fff">◆</span>Orquestador</div>
+      <a class="on"><b>▤</b>Ejecuciones</a><a><b>◎</b>Agentes</a><a><b>✓</b>Aprobaciones · 1</a><a><b>⚙︎</b>Políticas</a>
+      <div class="sep">Hoy</div><a><b>●</b>run-0418 · en revisión</a><a><b>○</b>run-0417 · desplegada</a><a><b>○</b>run-0416 · descartada</a>
+    </div>
+    <div class="main">
+      <div class="top"><div><div class="t-sm mute mono">run-0418</div><h1>«Agregar filtro por horario en el buscador»</h1></div><span class="pill warn" style="height:30px;padding:0 14px">⏸ Esperando aprobación humana</span></div>
+      <div class="card" style="padding:6px 20px 10px">
+        <div class="between t-xs mute" style="padding:10px 0 4px 164px"><span>0 min</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+        <div class="lane"><div class="ag"><i style="background:#e9edff;color:#3b5bdb">◆</i>Orquestador</div><div class="track"><div class="seg" style="left:0;width:9%;background:#3b5bdb">plan</div><div class="seg" style="left:88%;width:12%;background:#3b5bdb">revisión</div></div></div>
+        <div class="lane"><div class="ag"><i style="background:#fff1e6;color:#d9480f">✎</i>Producto</div><div class="track"><div class="seg" style="left:9%;width:16%;background:#e8590c">criterios de aceptación</div></div></div>
+        <div class="lane"><div class="ag"><i style="background:#f3e8ff;color:#7c3aed">◐</i>Diseño</div><div class="track"><div class="seg" style="left:25%;width:14%;background:#7c3aed">estados y copy</div></div></div>
+        <div class="lane"><div class="ag"><i style="background:#e6fcf5;color:#0ca678">⌘</i>Ingeniería</div><div class="track"><div class="seg" style="left:39%;width:30%;background:#0ca678">implementación · 6 archivos</div></div></div>
+        <div class="lane"><div class="ag"><i style="background:#fff9db;color:#e67700">✓</i>QA</div><div class="track"><div class="seg" style="left:69%;width:10%;background:#f08c00">tests</div><div class="seg" style="left:79%;width:9%;background:#c92a2a">reintento 1/2</div></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px">
+        <div><div class="t-sm b mute" style="margin-bottom:8px">Salida estructurada · QA → Orquestador</div>
+<div class="json">{
+  <span class="k">"agent"</span>: <span class="s">"qa"</span>,
+  <span class="k">"status"</span>: <span class="s">"pass"</span>,
+  <span class="k">"tests"</span>: { <span class="k">"run"</span>: <span class="n">42</span>, <span class="k">"failed"</span>: <span class="n">0</span> },
+  <span class="k">"retries"</span>: <span class="n">1</span>,
+  <span class="k">"risks"</span>: [<span class="s">"zona horaria en filtros"</span>],
+  <span class="k">"needs_human"</span>: <span class="n">true</span>
+}</div></div>
+        <div class="card" style="padding:18px">
+          <div class="t-lg bb">Listo para producción</div>
+          <div class="col t-md" style="gap:8px;margin-top:12px"><span>✓ Criterios de aceptación cubiertos (4/4)</span><span>✓ 42 tests en verde tras 1 reintento</span><span>✓ Estados vacío, carga y error diseñados</span><span style="color:var(--warn)">⚠ Revisar zona horaria en filtros</span></div>
+          <div class="row" style="gap:10px;margin-top:16px"><div class="btn sm ghost grow">Pedir cambios</div><div class="btn sm grow">Aprobar y desplegar</div></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px">
+        <div class="card" style="padding:16px 18px"><div class="t-sm mute b">Routing</div><div class="t-md" style="margin-top:6px">Intención mediana → 4 roles. Una petición chica salta Diseño.</div></div>
+        <div class="card" style="padding:16px 18px"><div class="t-sm mute b">Reintentos</div><div class="t-md" style="margin-top:6px">Máximo 2 por agente. Al tercer fallo vuelve al humano.</div></div>
+        <div class="card" style="padding:16px 18px"><div class="t-sm mute b">Contexto</div><div class="t-md" style="margin-top:6px">Se arma por tarea; nada se arrastra de otras ejecuciones.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Escritorio: revisión del cambio -->
+<section data-shot="desktop-revision" data-device="desktop">
+  <div class="desk">
+    <div class="side">
+      <div class="brand"><span class="logo" style="background:var(--brand);color:#fff">◆</span>Orquestador</div>
+      <a><b>▤</b>Ejecuciones</a><a><b>◎</b>Agentes</a><a class="on"><b>✓</b>Aprobaciones</a><a><b>⚙︎</b>Políticas</a>
+    </div>
+    <div class="main">
+      <div class="top"><div><div class="t-sm mute mono">run-0418 · revisión</div><h1>Cambios propuestos</h1></div><div class="row" style="gap:10px"><div class="btn sm ghost">Pedir cambios</div><div class="btn sm">Aprobar y desplegar</div></div></div>
+      <div style="display:grid;grid-template-columns:240px 1fr;gap:18px">
+        <div class="card" style="padding:12px">
+          <div class="t-xs mute b" style="padding:4px 6px 8px">6 ARCHIVOS</div>
+          <div class="col t-sm mono" style="gap:2px"><div style="padding:6px;border-radius:6px;background:var(--brand-soft)">search/filters.ts <span style="color:var(--ok)">+38</span></div><div style="padding:6px">search/SearchBar.tsx <span style="color:var(--ok)">+21</span></div><div style="padding:6px">search/useResults.ts <span style="color:var(--ok)">+9</span> <span style="color:var(--bad)">−4</span></div><div style="padding:6px">i18n/es.json <span style="color:var(--ok)">+3</span></div><div style="padding:6px">filters.test.ts <span style="color:var(--ok)">+64</span></div><div style="padding:6px">CHANGELOG.md <span style="color:var(--ok)">+2</span></div></div>
+        </div>
+        <div class="col" style="gap:14px">
+          <div class="diff"><div style="background:#f6f7f9;color:#5b6170;padding:6px 12px">search/filters.ts</div>
+            <div>export function byPickupWindow(items, window) {</div>
+            <div class="d">-  return items</div>
+            <div class="a">+  if (!window) return items</div>
+            <div class="a">+  const tz = window.timeZone ?? 'America/Mexico_City'</div>
+            <div class="a">+  return items.filter((it) =&gt;</div>
+            <div class="a">+    overlaps(toZone(it.pickup, tz), window.range))</div>
+            <div>}</div></div>
+          <div class="card row" style="padding:14px 16px;gap:12px"><div class="avatar" style="background:#fff9db;color:#e67700">✓</div><div class="grow"><div class="t-md b">QA</div><div class="t-sm mute">El primer intento falló con horarios que cruzan medianoche. Se agregó el caso y ahora pasa.</div></div></div>
+          <div class="card row" style="padding:14px 16px;gap:12px"><div class="avatar" style="background:#f3e8ff;color:#7c3aed">◐</div><div class="grow"><div class="t-md b">Diseño</div><div class="t-sm mute">Chip «Recoger ahora» primero; el selector de horario se abre como hoja inferior.</div></div></div>
+          <div class="card" style="padding:16px 18px"><div class="t-md b">Criterios de aceptación · Producto</div>
+            <div class="col t-sm" style="gap:8px;margin-top:10px"><span>✓ Filtrar por «ahora», «hoy en la tarde» y «mañana»</span><span>✓ El filtro se mantiene al volver a la búsqueda</span><span>✓ Sin resultados: sugerir el horario más cercano</span><span>✓ Horarios que cruzan medianoche se muestran bien</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teléfono: aprobación humana -->
+<section data-shot="phone-aprobacion" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="nav"><div class="back">‹</div><h1>Aprobación</h1></div>
+  <div class="pad"><div class="t-sm mute mono">run-0418</div><div class="t-xl bb disp" style="margin-top:4px;line-height:1.15">Agregar filtro por horario en el buscador</div></div>
+  <div class="pad" style="margin-top:16px"><div class="card" style="padding:6px 16px">
+    <div class="between" style="padding:12px 0"><span class="t-md">✎ Producto</span><span class="pill ok">4/4 criterios</span></div><div class="divider"></div>
+    <div class="between" style="padding:12px 0"><span class="t-md">◐ Diseño</span><span class="pill ok">3 estados</span></div><div class="divider"></div>
+    <div class="between" style="padding:12px 0"><span class="t-md">⌘ Ingeniería</span><span class="pill ok">6 archivos</span></div><div class="divider"></div>
+    <div class="between" style="padding:12px 0"><span class="t-md">✓ QA</span><span class="pill ok">42 tests · 1 reintento</span></div>
+  </div></div>
+  <div class="pad" style="margin-top:12px"><div class="card row" style="padding:12px 14px;gap:10px;background:var(--warn-soft);box-shadow:none"><span>⚠</span><div class="t-sm">Riesgo marcado: <b>zona horaria en filtros</b>. Cubierto con un test nuevo.</div></div></div>
+  <div style="position:absolute;left:20px;right:20px;bottom:40px" class="col"><div class="btn">Aprobar y desplegar</div><div class="btn ghost" style="margin-top:10px">Pedir cambios</div></div>
+</section>
+
+<!-- Teléfono: notificación y estado tras aprobar -->
+<section data-shot="phone-desplegado" data-device="phone">
+  <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+  <div class="pad" style="margin-top:70px;text-align:center">
+    <div style="width:84px;height:84px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:40px;margin:0 auto">✓</div>
+    <div class="t-2xl bb disp" style="margin-top:18px">Aprobado y desplegado</div>
+    <div class="t-md mute" style="margin-top:6px">run-0418 llegó a producción a las 10:58.</div>
+  </div>
+  <div class="pad" style="margin-top:26px"><div class="card" style="padding:16px 18px">
+    <div class="t-sm b mute">Registro</div>
+    <div class="col t-sm" style="gap:10px;margin-top:12px">
+      <div class="between"><span>◆ Plan del orquestador</span><span class="mute">10:31</span></div>
+      <div class="between"><span>⌘ Implementación lista</span><span class="mute">10:44</span></div>
+      <div class="between"><span>✓ QA en verde (1 reintento)</span><span class="mute">10:52</span></div>
+      <div class="between"><span>👤 Aprobado por Jhoan</span><span class="mute">10:57</span></div>
+      <div class="between b" style="color:var(--ok)"><span>🚀 En producción</span><span>10:58</span></div>
+    </div>
+  </div></div>
+</section>
+
+<script src="kit.js"></script>
+</body></html>
