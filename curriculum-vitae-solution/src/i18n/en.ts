@@ -50,6 +50,11 @@ export const en: Dictionary = {
     work: "Work",
     blog: "Notes",
   },
+  brands: {
+    builtFor: "I've built product for",
+    freelanceClients: "Freelance clients",
+    viewCase: "See the {name} case",
+  },
   home: {
     featuredEyebrow: "Featured work",
     featuredTitle: "Case studies that back up what I say",

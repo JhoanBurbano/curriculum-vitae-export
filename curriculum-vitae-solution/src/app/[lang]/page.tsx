@@ -7,6 +7,7 @@ import { FinalCta } from "@/components/final-cta";
 import { PostCard } from "@/components/blog/post-card";
 import { Testimonials } from "@/components/testimonials";
 import { CareerStats } from "@/components/career-stats";
+import { BrandStrip } from "@/components/brand-strip";
 import { getCv } from "@/lib/cv";
 import { assertLocale, getDictionary, localizePath } from "@/lib/i18n";
 import { getAllProjects, getFlagshipProjects } from "@/lib/projects";
@@ -51,6 +52,8 @@ export default async function HomePage({ params }: Props) {
           projectCount: getAllProjects(c).length,
         }}
       />
+
+      <BrandStrip lang={lang} surface="home" />
 
       <CareerStats cv={c} lang={lang} />
 

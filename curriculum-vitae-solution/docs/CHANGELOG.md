@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-24 — Franja de marcas en la home y en servicios
+
+Rama `feat/franja-marcas`. Pedido de Jhoan: mostrar las marcas con las que ha trabajado como prueba social.
+
+- **Dos grupos honestos, no un "confían en mí":**
+  - "He construido producto para": Cheaf, Aplazo, Teamcore, Somos Inmobiliarios y LingoQuesto. Fueron empleos, así que no se presentan como clientes.
+  - "Clientes freelance": Donde Blanca, Academia Caucana de Taekwondo y el Campeonato Nacional ITF 2026.
+- **Nombres en texto monocromo, sin logos:** un logo puede leerse como respaldo de la marca, y la UI de Cheaf y Aplazo ya se trata como confidencial. Un logo real entra solo con permiso de su dueño.
+- **Dónde:** en la home justo debajo del hero y en `/services` debajo de su cabecera, en español e inglés (`brands` en los diccionarios).
+- **Enlaces y medición:** cada nombre con caso lleva a ese caso y dispara `brand_clicked` en Clarity con `brand_id` y `brand_surface` (`home` o `services`). Somos Inmobiliarios no tiene caso y va sin enlace.
+- Fuera de la franja quedan SIA, e-volution, Henry e Iuvity: siguen en la experiencia.
+- Componente: `src/components/brand-strip.tsx`.
+
 ## 2026-12-24 — Portadas con UX real: de esquemas a recreaciones de alta fidelidad
 
 Rama `feat/portadas-ux-real`. Pedido de Jhoan: los prototipos tenían que verse como un caso de uso real, no como cajas grises.
