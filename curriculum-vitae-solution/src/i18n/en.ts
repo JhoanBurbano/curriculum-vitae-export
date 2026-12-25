@@ -54,6 +54,8 @@ export const en: Dictionary = {
     builtFor: "I've built product for",
     freelanceClients: "Freelance clients",
     viewCase: "See the {name} case",
+    pause: "Pause the brand carousel",
+    play: "Play the brand carousel",
   },
   home: {
     featuredEyebrow: "Featured work",
