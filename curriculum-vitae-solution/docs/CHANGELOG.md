@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-25 — Auditoría de movimiento: un solo sistema de tiempos y curvas
+
+Se revisaron todas las animaciones, transiciones y efectos del sitio contra la regla del design system ("nada se mueve más de 16 px ni dura más de 0.5 s").
+
+**Hallazgos y cambios**
+- **Tokens que no existían en CSS.** `src/lib/motion.ts` decía tener espejo en CSS, pero no lo había. Ahora `globals.css` define `--dur-micro` (150 ms), `--dur-short` (250 ms), `--dur-fast` (350 ms), `--dur-base` (450 ms), y Tailwind expone las curvas `ease-out-expo` y `ease-inout-quint`.
+- **Duraciones sueltas (300, 500, 520, 700, 850 ms).** Hover de las cards, brillo de borde, zoom de portadas y transición de portada entre páginas pasan a 450 ms con `ease-out-expo`. La barra fija de móvil, a 350 ms. El contador del chip del hero, a 450 ms.
+- **Animaciones sin curva ni duración.** El hero y el chip usaban los valores por defecto de Framer Motion con retardos escritos a mano. Ahora entran escalonados con `STAGGER`, `DUR_FAST`/`DUR_BASE` y `EASE_OUT_EXPO`, igual que el resto del sitio.
+- **Desplazamientos de más de 16 px.** Las cards de casos entraban desde 28 px y los enlaces del menú móvil desde 40 px. Ambos usan ahora `SHIFT` (16 px).
+- **Tres resortes distintos** (400/30, 380/32, 400/22). Queda uno solo, `SPRING`, en las píldoras del menú y de los filtros.
+- **Código muerto.** La flecha "Ver caso" tenía un resorte sin animación: ahora se desplaza 4 px al pasar el mouse. Dos párrafos del hero animaban de opacidad 1 a 1: ya no son `motion.p`.
+- **Huecos en "reducir movimiento".** El scroll suave, el zoom del video de portada, la barra fija de móvil, el contador del chip y el texto que rota ignoraban la preferencia. Ahora no se mueven: el contador muestra el número final y el chip deja su primera línea.
+- **Excepciones documentadas**, porque no mueven contenido: el brillo de las portadas (1.1 s), el fondo ambiental (30 s) y el carrusel de marcas.
+
+**Pruebas:** tipos, lint, 45 tests y build. En local, con y sin "reducir movimiento": scroll `smooth`/`auto`, cards a 0.45 s con la curva del sistema, y el chip rota tres líneas o se queda en una.
+
 ## 2026-12-25 — La franja de marcas pasa a carrusel
 
 - **Qué cambia:** cada grupo ("He construido producto para" y "Clientes freelance") es ahora un carrusel horizontal en bucle, lento (44 s y 36 s por vuelta) y en sentidos opuestos, con bordes que se desvanecen. Lo hace `src/components/brand-marquee.tsx`; los datos siguen en `brand-strip.tsx`.

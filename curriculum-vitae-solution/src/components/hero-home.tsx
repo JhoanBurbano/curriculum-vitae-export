@@ -3,6 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { DUR_BASE, DUR_FAST, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
+
+/** Entrada escalonada del hero: mismos tiempos y curva que el resto del sitio. */
+const enter = (step: number, duration = DUR_FAST) => ({ delay: step * STAGGER, duration, ease: EASE_OUT_EXPO });
 import type { CvCopy } from "@/types/cv";
 import { HeroAsideAccent } from "@/components/hero-aside-accent";
 import { clarityEvent } from "@/lib/analytics/clarity";
@@ -45,7 +49,7 @@ export function HeroHome({ data }: { data: HeroHomeData }) {
           <motion.p
             initial={{ y: 8 }}
             animate={{ y: 0 }}
-            transition={{ delay: 0.05 }}
+            transition={enter(1)}
             className="font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-label text-[var(--muted)]"
           >
             <span className="text-[var(--accent-ink)]">{role}</span>
@@ -58,25 +62,22 @@ export function HeroHome({ data }: { data: HeroHomeData }) {
           <motion.h1
             initial={{ y: 16 }}
             animate={{ y: 0 }}
-            transition={{ delay: 0.1, duration: 0.45 }}
+            transition={enter(2, DUR_BASE)}
             className="mt-4 text-balance font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.02] tracking-tight text-[var(--fg)] sm:text-5xl md:text-6xl"
           >
             {h.promise ?? role}
           </motion.h1>
 
-          <motion.p
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.24 }}
+          <p
             className="mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg"
           >
             {h.subtitle}
-          </motion.p>
+          </p>
 
           <motion.div
             initial={{ y: 8 }}
             animate={{ y: 0 }}
-            transition={{ delay: 0.28 }}
+            transition={enter(4)}
             className="mt-8 flex flex-wrap gap-3"
           >
             {/* La marca habla primero a clientes freelance (docs/BRAND.md): el CTA
@@ -98,21 +99,18 @@ export function HeroHome({ data }: { data: HeroHomeData }) {
           </motion.div>
 
           {h.proofLine && (
-            <motion.p
-              initial={false}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.34 }}
+            <p
               className="mt-6 text-xs font-semibold uppercase tracking-field text-[var(--muted)]"
             >
               {h.proofLine}
-            </motion.p>
+            </p>
           )}
         </div>
 
         <motion.div
           initial={{ scale: 0.97 }}
           animate={{ scale: 1 }}
-          transition={{ delay: 0.15, duration: 0.5 }}
+          transition={enter(3, DUR_BASE)}
           className="relative mx-auto w-full max-w-sm"
         >
           <div className="relative aspect-square overflow-hidden rounded-3xl ring-1 ring-[var(--border)] ring-offset-4 ring-offset-[var(--bg)]">

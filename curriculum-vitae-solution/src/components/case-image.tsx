@@ -46,7 +46,7 @@ export function CaseImageFrame({
           sizes={sizes}
           priority={priority}
           quality={90}
-          className="h-auto w-full transition duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="h-auto w-full transition duration-450 ease-out-expo group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         {image.video && (
           <CoverVideo src={(videoSize === "small" && image.videoSmall) || image.video} eager={priority} label={image.alt} />

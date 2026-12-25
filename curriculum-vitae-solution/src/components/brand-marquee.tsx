@@ -68,7 +68,7 @@ function BrandItem({
     </span>
   );
 
-  const tone = "text-[var(--muted)] transition-colors duration-300";
+  const tone = "text-[var(--muted)] transition-colors";
 
   if (!brand.caseSlug) return <span className={tone}>{body}</span>;
 

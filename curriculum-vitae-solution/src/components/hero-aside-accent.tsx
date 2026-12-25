@@ -10,7 +10,11 @@
  */
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { DUR_BASE, DUR_FAST, DUR_SHORT, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
+
+/** El chip entra después del hero (6 pasos del escalonado). */
+const CHIP_ENTER = { delay: 6 * STAGGER, duration: DUR_FAST, ease: EASE_OUT_EXPO };
 import type { HeroAsideConfig } from "@/types/cv";
 import { fmt } from "@/lib/i18n";
 import { useDictionary } from "@/providers/locale-provider";
@@ -37,13 +41,15 @@ const shellClass =
 function YearsBlock({ professionalSummary }: { professionalSummary: string }) {
   const target = parseExperienceYears(professionalSummary);
   const t = useDictionary().hero;
+  const reduce = useReducedMotion();
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     if (target <= 0) return;
+    if (reduce) return; // se muestra el número final sin contar
     let cancelled = false;
     let raf = 0;
-    const duration = 850;
+    const duration = DUR_BASE * 1000;
     const t0 = performance.now();
     const step = (now: number) => {
       if (cancelled) return;
@@ -57,19 +63,19 @@ function YearsBlock({ professionalSummary }: { professionalSummary: string }) {
       cancelled = true;
       cancelAnimationFrame(raf);
     };
-  }, [target]);
+  }, [target, reduce]);
 
   return (
     <motion.aside
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.45, duration: 0.35 }}
+      transition={CHIP_ENTER}
       aria-label={fmt(t.yearsAria, { n: target })}
       className={shellClass}
     >
       <div aria-hidden className="flex flex-col items-center justify-center">
         <span className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-none tracking-tight text-[var(--accent-ink)] tabular-nums dark:[text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
-          {display}+
+          {reduce ? target : display}+
         </span>
         <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-[var(--muted)] dark:text-[#c8f090]/90">{t.years}</span>
       </div>
@@ -82,7 +88,7 @@ function StatBlock({ primary, secondary }: { primary: string; secondary: string 
     <motion.aside
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.45, duration: 0.35 }}
+      transition={CHIP_ENTER}
       aria-label={`${primary}, ${secondary}`}
       className={shellClass}
     >
@@ -98,13 +104,15 @@ function StatBlock({ primary, secondary }: { primary: string; secondary: string 
 
 function RotateBlock({ lines, intervalMs }: { lines: string[]; intervalMs: number }) {
   const safe = lines.filter(Boolean);
+  const reduce = useReducedMotion();
   const [idx, setIdx] = useState(0);
 
+  // Con "reducir movimiento" el texto no rota: queda la primera línea.
   useEffect(() => {
-    if (safe.length < 2) return;
+    if (safe.length < 2 || reduce) return;
     const t = window.setInterval(() => setIdx((i) => (i + 1) % safe.length), intervalMs);
     return () => window.clearInterval(t);
-  }, [safe.length, intervalMs]);
+  }, [safe.length, intervalMs, reduce]);
 
   if (safe.length === 0) return null;
   const line = safe[Math.min(idx, safe.length - 1)];
@@ -113,7 +121,7 @@ function RotateBlock({ lines, intervalMs }: { lines: string[]; intervalMs: numbe
     <motion.aside
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.45, duration: 0.35 }}
+      transition={CHIP_ENTER}
       aria-live="polite"
       aria-label={line}
       className={shellClass}
@@ -125,7 +133,7 @@ function RotateBlock({ lines, intervalMs }: { lines: string[]; intervalMs: numbe
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: DUR_SHORT, ease: EASE_OUT_EXPO }}
             className="line-clamp-2 max-h-[3.4rem] px-0.5 text-[11px] font-semibold leading-[1.25] tracking-tight text-[var(--fg)] dark:text-[#ecfccb] dark:[text-shadow:0_1px_14px_rgba(0,0,0,0.75)]"
           >
             {line}
@@ -173,7 +181,7 @@ function ProjectsBlock({ count }: { count: number }) {
     <motion.aside
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.45, duration: 0.35 }}
+      transition={CHIP_ENTER}
       aria-label={fmt(t.projectsAria, { n: count })}
       className={shellClass}
     >

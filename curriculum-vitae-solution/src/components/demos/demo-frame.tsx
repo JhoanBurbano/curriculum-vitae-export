@@ -85,7 +85,7 @@ export function DemoSwitch({
         className={`relative h-4 w-7 rounded-full transition ${checked ? "bg-[var(--accent)]" : "bg-[var(--border)]"}`}
       >
         <span
-          className={`absolute top-0.5 h-3 w-3 rounded-full bg-[var(--fg)] transition-all ${checked ? "left-3.5" : "left-0.5"}`}
+          className={`absolute top-0.5 h-3 w-3 rounded-full bg-[var(--fg)] transition-[left] duration-250 ease-out-expo ${checked ? "left-3.5" : "left-0.5"}`}
         />
       </span>
       {label}

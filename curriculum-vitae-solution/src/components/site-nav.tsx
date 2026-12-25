@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { clarityEvent } from "@/lib/analytics/clarity";
-import { DUR_BASE, DUR_FAST, EASE_INOUT_QUINT, STAGGER } from "@/lib/motion";
+import { DUR_BASE, DUR_FAST, EASE_INOUT_QUINT, EASE_OUT_EXPO, SHIFT, SPRING, STAGGER } from "@/lib/motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { IconButton } from "@/components/ui/icon-button";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -98,7 +98,7 @@ export function SiteNav() {
                     <motion.span
                       layoutId="nav-pill"
                       className="absolute inset-0 -z-10 rounded-full bg-[var(--surface)] ring-1 ring-[var(--border)]"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      transition={SPRING}
                     />
                   )}
                   <motion.span whileHover={{ y: -1 }} className="inline-block">
@@ -149,9 +149,9 @@ export function SiteNav() {
               {links.map((l, i) => (
                 <motion.div
                   key={l.href}
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: SHIFT }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: STAGGER * i, duration: DUR_FAST }}
+                  transition={{ delay: STAGGER * i, duration: DUR_FAST, ease: EASE_OUT_EXPO }}
                 >
                   <Link
                     href={localizePath(locale, l.href)}
