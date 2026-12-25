@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — La franja de marcas pasa a carrusel
+
+- **Qué cambia:** cada grupo ("He construido producto para" y "Clientes freelance") es ahora un carrusel horizontal en bucle, lento (44 s y 36 s por vuelta) y en sentidos opuestos, con bordes que se desvanecen. Lo hace `src/components/brand-marquee.tsx`; los datos siguen en `brand-strip.tsx`.
+- **Accesibilidad:** se pausa al pasar el mouse, al enfocarlo con teclado y con un botón de pausa (WCAG 2.2.2). Las copias del bucle son decorativas: no se leen ni reciben foco, así que cada marca se enfoca una sola vez. Con "reducir movimiento" no se mueve y queda una lista fija.
+- **Logos:** monocromos, pintados con el color del texto mediante máscara. Por ahora solo LingoQuesto (`public/brands/lingoquesto.svg`, sacado de su propio repo). Cheaf (empleo actual) y Aplazo (caso confidencial) siguen en texto; Teamcore y Somos Inmobiliarios, en texto hasta tener su SVG; los clientes freelance, en texto hasta que den permiso. Para añadir uno basta un SVG de una tinta en `public/brands/<id>.svg` y el campo `logo` de la marca.
+- **Medición:** sin cambios, cada clic sigue disparando `brand_clicked`.
+
 ## 2026-12-24 — Franja de marcas en la home y en servicios
 
 Rama `feat/franja-marcas`. Pedido de Jhoan: mostrar las marcas con las que ha trabajado como prueba social.

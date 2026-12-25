@@ -59,6 +59,8 @@ export const es = {
     builtFor: "He construido producto para",
     freelanceClients: "Clientes freelance",
     viewCase: "Ver el caso de {name}",
+    pause: "Pausar el carrusel de marcas",
+    play: "Reanudar el carrusel de marcas",
   },
   home: {
     featuredEyebrow: "Casos destacados",
