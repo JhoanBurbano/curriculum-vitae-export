@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ProjectWithKind } from "@/lib/projects";
-import { DUR_BASE, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
+import { DUR_BASE, EASE_OUT_EXPO, SHIFT, SPRING, STAGGER } from "@/lib/motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Chip } from "@/components/ui/chip";
 import { Badge } from "@/components/ui/badge";
@@ -41,21 +41,21 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: SHIFT }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: DUR_BASE, delay: Math.min(index * STAGGER, 0.35), ease }}
-      className={`group relative flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-[translate,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-[var(--accent)]/30 hover:shadow-pack motion-reduce:hover:translate-y-0 ${
+      className={`group relative flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-[translate,box-shadow,border-color] duration-450 ease-out-expo hover:-translate-y-1 hover:border-[var(--accent)]/30 hover:shadow-pack motion-reduce:hover:translate-y-0 ${
         project.featured && index === 0 ? "sm:col-span-2" : ""
       }`}
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 opacity-0 transition duration-450 ease-out-expo group-hover:opacity-100"
         style={{ background: SPOTLIGHT_GRADIENT }}
         aria-hidden
       />
       <span
-        className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-0 transition duration-700 group-hover:opacity-70"
+        className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-0 transition duration-450 ease-out-expo group-hover:opacity-70"
         aria-hidden
       />
       <Link
@@ -119,9 +119,12 @@ function ProjectShowcaseCard({ project, index }: { project: ProjectWithKind; ind
 
         <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[var(--fg)]">
           <span className="underline-offset-4 group-hover:underline">{t.viewCase}</span>
-          <motion.span aria-hidden className="inline-block" transition={{ type: "spring", stiffness: 400, damping: 22 }}>
+          <span
+            aria-hidden
+            className="inline-block transition-transform duration-250 ease-out-expo group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+          >
             →
-          </motion.span>
+          </span>
         </div>
       </Link>
     </motion.article>
@@ -176,7 +179,7 @@ export function ProjectsShowcase({ projects }: { projects: ProjectWithKind[] }) 
                 <motion.span
                   layoutId="projects-filter-pill"
                   className="absolute inset-0 -z-10 rounded-full bg-[var(--accent)]"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  transition={SPRING}
                 />
               )}
               {f.label}

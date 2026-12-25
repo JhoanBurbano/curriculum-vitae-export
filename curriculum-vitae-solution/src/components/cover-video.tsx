@@ -52,7 +52,7 @@ export function CoverVideo({ src, eager = false, label }: { src: string; eager?:
       preload={eager ? "auto" : "none"}
       aria-label={label}
       onPlaying={() => setPlaying(true)}
-      className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out group-hover:scale-[1.025] ${playing ? "opacity-100" : "opacity-0"}`}
+      className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-450 ease-out-expo group-hover:scale-[1.025] motion-reduce:group-hover:scale-100 ${playing ? "opacity-100" : "opacity-0"}`}
     />
   );
 }

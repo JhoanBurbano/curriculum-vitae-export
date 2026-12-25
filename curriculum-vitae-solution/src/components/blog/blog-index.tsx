@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PostCard } from "@/components/blog/post-card";
 import { clarityEvent } from "@/lib/analytics/clarity";
-import { DUR_BASE, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
+import { DUR_BASE, EASE_OUT_EXPO, SHIFT, SPRING, STAGGER } from "@/lib/motion";
 import type { BlogPost, BlogTopic } from "@/types/blog";
 import { useDictionary } from "@/providers/locale-provider";
 
@@ -48,7 +48,7 @@ export function BlogIndex({ posts, topics }: { posts: BlogPost[]; topics: { topi
                   <motion.span
                     layoutId="blog-filter-pill"
                     className="absolute inset-0 -z-10 rounded-full bg-[var(--accent)]"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    transition={SPRING}
                   />
                 )}
                 {f.label}
@@ -63,7 +63,7 @@ export function BlogIndex({ posts, topics }: { posts: BlogPost[]; topics: { topi
             <motion.div
               key={post.slug}
               layout
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: SHIFT }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: DUR_BASE, delay: Math.min(i * STAGGER, 0.3), ease: EASE_OUT_EXPO }}

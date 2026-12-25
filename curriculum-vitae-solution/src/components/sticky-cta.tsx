@@ -52,7 +52,7 @@ export function StickyCta({
   return (
     <div
       aria-hidden={!visible}
-      className={`no-print fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--bg)]/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-300 md:hidden ${
+      className={`no-print fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--bg)]/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-350 ease-out-expo motion-reduce:transition-none md:hidden ${
         visible ? "translate-y-0" : "pointer-events-none translate-y-full"
       }`}
     >
