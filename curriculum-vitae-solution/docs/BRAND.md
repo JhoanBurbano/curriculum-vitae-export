@@ -12,7 +12,7 @@ Guía de marca para el sitio, LinkedIn, GitHub, el CV y cualquier canal nuevo. S
 
 No usar: "JSBURBANO", "JS Burbano", "Jhoan S. Burbano" ni "folio".
 
-Handles: `jsburbano.dev` · `linkedin.com/in/jsburbano` · `github.com/JhoanBurbano` (el login de GitHub no cambia, para no romper URLs de repos) · `calendly.com/jsburbano`.
+Handles: `jsburbano.dev` · `linkedin.com/in/jsburbano` · `github.com/JhoanBurbano` (el login de GitHub no cambia, para no romper URLs de repos) · `cal.com/jsburbano`.
 
 ## 2. Posicionamiento
 
@@ -72,12 +72,12 @@ Español nativo · Inglés B2 (EF SET, certificado) · Portugués B1. En LinkedI
 | LinkedIn | Jhoan Sebastian Burbano | ✅ titular y Acerca de (ES y EN) | Destacado → jsburbano.dev | ✅ |
 | GitHub | Jhoan Burbano (`JhoanBurbano`) | ✅ bio | jsburbano.dev | ✅ |
 | CV (PDF) | Jhoan Burbano | ✅ | jsburbano.dev | Regenerar con cada cambio de contenido |
-| Calendly | jsburbano | — | — | Revisar nombre visible y foto |
+| Cal.com | Jhoan Burbano (`cal.com/jsburbano`) | ✅ bio del perfil | jsburbano.dev, LinkedIn, GitHub | ✅ foto B/N, tema oscuro, evento "Hablemos de tu producto · 30 min" |
 | Correo | joans.burbano@gmail.com (contacto) · `leads@jsburbano.dev` (correos automáticos vía Resend) | — | — | ⚠️ Deuda: buzón propio, plan en [EMAIL-PLAN.md](EMAIL-PLAN.md) |
 
 ## 9. Deuda de marca
 
-1. **Correo con dominio propio:** crear `hola@jsburbano.dev` con una solución open source justo después de este trabajo, y reemplazar el Gmail en el sitio, el CV, LinkedIn y Calendly.
+1. **Correo con dominio propio:** crear `hola@jsburbano.dev` con una solución open source justo después de este trabajo, y reemplazar el Gmail en el sitio, el CV, LinkedIn y Cal.com.
 2. **Sitio bilingüe (ES/EN):** la decisión es bilingüe completo. Hoy el sitio está en español y el CV en inglés. Falta i18n con selector de idioma.
 3. **Cifras de Tatami Pass:** el respaldo del host tiene 309 credenciales emitidas, pero solo 58 escaneos sincronizados. Confirmar los datos de puerta del evento (escaneos totales, tiempo de fila) antes de publicarlos.
 4. **Cifras actualizadas de Mesa Lista:** las cifras publicadas son la línea base del piloto (8–10 oct). Exportar el CSV de *Admin → Uso y flujo* del local para actualizarlas.

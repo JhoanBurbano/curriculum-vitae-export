@@ -1,7 +1,7 @@
 /**
- * Enlace a Calendly con la superficie en `utm_content`.
+ * Enlace a la agenda (Cal.com) con la superficie en `utm_content`.
  *
- * Calendly no devuelve la conversión al sitio, así que la única forma de saber
+ * La agenda no devuelve la conversión al sitio, así que la única forma de saber
  * qué botón trajo una reserva es que la superficie viaje en la URL (auditoría
  * 2026-12, §E "Reserva"). El resto de UTM ya va en `header.bookingUrl`.
  */

@@ -33,7 +33,7 @@ export function JsonLdPerson({ lang }: { lang: Locale }) {
         url: `${getSiteUrl()}${localizePath(lang, "/")}`.replace(/\/$/, ""),
         image: `${getSiteUrl()}${c.header.image}`,
         email,
-        // Sin autorreferencia (el sitio no es "otro perfil" de sí mismo) y con Calendly.
+        // Sin autorreferencia (el sitio no es "otro perfil" de sí mismo) y con la agenda (Cal.com).
         sameAs: externalProfiles(c),
         // Temas, no frases de búsqueda: `knowsAbout` describe qué sabe, y Google
         // ignora la meta keywords de la que salían antes.
@@ -66,7 +66,7 @@ const KNOWS_ABOUT: Record<Locale, string[]> = {
   ],
 };
 
-/** Perfiles externos: footer sin el propio sitio, más Calendly sin UTM. */
+/** Perfiles externos: footer sin el propio sitio, más la agenda (Cal.com) sin UTM. */
 function externalProfiles(c: CvCopy): string[] {
   const site = new URL(getSiteUrl()).hostname.replace(/^www\./, "");
   const links = c.footerLinks.map((f) => f.url).filter((u) => !u.includes(site));

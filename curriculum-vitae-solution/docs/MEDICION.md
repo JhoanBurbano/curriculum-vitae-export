@@ -35,5 +35,5 @@ Las visitas anteriores a la marca siguen en los datos: en Clarity se reconocen p
 2. **Reunión agendada.** En la herramienta de agenda, redirigir al confirmar la reserva a:
    - `https://www.jsburbano.dev/booking-confirmed` (español)
    - `https://www.jsburbano.dev/en/booking-confirmed` (inglés)
-   Cal.com lo permite por tipo de evento; en Calendly es una función de los planes de pago. La página no se indexa y no envía a la analítica nada que no sean las UTM.
+   En Cal.com, *Redirigir al reservar* (evento → Confirmación) ahora es del plan Teams: en el plan gratis no se puede, así que `booking_completed` queda sin datos hasta que se pague el plan o se integre la agenda embebida, que avisa al sitio al confirmar. Mientras tanto, las reservas se cuentan en Cal.com (*Bookings*). La página no se indexa y no envía a la analítica nada que no sean las UTM.
 3. **Search Console.** Ya está verificado. Conviene confirmar que el sitemap aparece enviado en *Sitemaps* y revisar *Rendimiento* una vez al mes.

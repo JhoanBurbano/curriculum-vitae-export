@@ -9,7 +9,7 @@
 - **Recomendación:** **Forward Email** (código abierto, sin servidor propio) con el plan *Enhanced Protection* (~3 USD/mes). Recibe `hola@jsburbano.dev` y lo reenvía a tu Gmail. Desde Gmail respondes *como* `hola@jsburbano.dev` usando el SMTP de Forward Email. Si algún día quieres salir de Gmail, el mismo plan ya trae IMAP y webmail.
 - **Variante a 0 USD:** Forward Email gratis para recibir y el **SMTP de Resend** para "Enviar como" en Gmail. Funciona, pero el plan gratis publica tu Gmail en un registro TXT del DNS y mezcla tu correo personal con la cuota de Resend de los leads. Úsala solo como puente.
 - **Self-hosting (Stalwart, Mailcow…):** no por ahora. Necesita un VPS con el puerto 25 abierto, de 2 a 4 h al mes de mantenimiento y lucha constante por la reputación de la IP. Un freelance solo no gana nada con eso.
-- **Medición "tipo Clarity":** mide lo que pasa **en tu sitio** después del correo (UTM en firma, propuestas y Calendly, más eventos de Clarity en `mailto:` y en el formulario). No uses píxeles de apertura en correos 1 a 1: Apple Mail Privacy Protection los falsea y en la UE necesitan consentimiento.
+- **Medición "tipo Clarity":** mide lo que pasa **en tu sitio** después del correo (UTM en firma, propuestas y Cal.com, más eventos de Clarity en `mailto:` y en el formulario). No uses píxeles de apertura en correos 1 a 1: Apple Mail Privacy Protection los falsea y en la UE necesitan consentimiento.
 - **Ojo con Gmail:** Gmail eliminó en 2026 la opción "Consultar correo de otras cuentas" (POP) y Gmailify. Ya no puedes "traer" un buzón externo a Gmail. Las opciones viables son **reenvío + Enviar como** o usar otro cliente (IMAP).
 
 ---
@@ -112,7 +112,7 @@ Clarity mide comportamiento **en el sitio**. El correo no es una página: lo que
 | Métrica | Cómo | Herramienta | Ética / fiabilidad |
 |---|---|---|---|
 | **Clics desde tus correos a tu sitio** | Enlaces con UTM: firma `?utm_source=email&utm_medium=firma&utm_campaign=hola`, propuestas `utm_medium=propuesta&utm_campaign=<cliente>`, seguimiento `utm_medium=seguimiento` | **Clarity** ya filtra por fuente, medio y campaña, y las grabaciones muestran qué hicieron | ✅ Alta. Solo registra a quien hace clic y llega a tu sitio, donde ya rige tu aviso de cookies. |
-| **Reservas originadas en correo** | Enlace de Calendly con UTM (`calendly.com/jsburbano/...?utm_source=email&utm_medium=firma`). Calendly guarda los UTM en cada reserva. | Calendly (reporte o export) | ✅ Alta |
+| **Reservas originadas en correo** | Enlace de Cal.com con UTM (`cal.com/jsburbano/30min?utm_source=email&utm_medium=firma`). Revisa si Cal.com conserva las UTM en cada reserva. | Cal.com (Bookings) | ✅ Alta |
 | **Clics en `mailto:` y envíos del formulario** | Eventos personalizados de Clarity: `clarity("event", "mailto_click")`, `clarity("event", "lead_submit")`, y una etiqueta con el servicio pedido | Clarity (filtros por evento, embudos, grabaciones) | ✅ Alta. Es la métrica "tipo Clarity" más directa. *(Requiere tocar código: tarea aparte.)* |
 | **Leads entrantes y tiempo de respuesta** | Filtro en Gmail: `to:hola@jsburbano.dev` → etiqueta `jsburbano/leads`. Conteo semanal manual o con una hoja. | Gmail + logs de Forward Email (plan de pago) | ✅ Alta, y es la métrica de negocio real. |
 | **Entrega del correo del formulario** | Webhooks de Resend: `email.delivered`, `email.bounced`, `email.complained` | Resend | ✅ Útil para detectar si los leads dejan de llegar. |
@@ -157,9 +157,9 @@ Clarity mide comportamiento **en el sitio**. El correo no es una página: lo que
 6. **Generar la contraseña SMTP** del alias en Forward Email.
 7. **En Gmail:** *Configuración → Cuentas → Enviar como → Añadir otra dirección*: nombre `Jhoan Burbano`, correo `hola@jsburbano.dev`, desmarca "Tratar como alias", SMTP `smtp.forwardemail.net`, puerto 465 (SSL), usuario `hola@jsburbano.dev` y la contraseña del paso 6. Confirma con el código que llega reenviado. Marca "Responder desde la misma dirección a la que se envió el mensaje".
 8. **Probar:** envía de una cuenta externa a `hola@` y responde. En el mensaje recibido, *Mostrar original* debe decir `SPF: PASS`, `DKIM: PASS (jsburbano.dev)` y `DMARC: PASS`. Repite con un Outlook/Hotmail. Comprueba también un correo del formulario (Resend) para confirmar que sigue pasando DMARC.
-9. **Gmail:** filtro `to:hola@jsburbano.dev` → etiqueta `jsburbano/leads`. Firma con enlace UTM al sitio y a Calendly.
+9. **Gmail:** filtro `to:hola@jsburbano.dev` → etiqueta `jsburbano/leads`. Firma con enlace UTM al sitio y a Cal.com.
 10. **DMARC:** cambia `_dmarc` a `v=DMARC1; p=none; rua=mailto:dmarc@jsburbano.dev; adkim=r; aspf=r; fo=1` y sigue el calendario de la sección 2.3 hasta `p=reject`.
-11. **Medición:** UTM en la firma, las propuestas y Calendly (sección 3.1). Como tarea de código aparte: eventos de Clarity en el `mailto:` y en el envío del formulario. Deja el open tracking de Resend **desactivado** para la notificación de leads.
+11. **Medición:** UTM en la firma, las propuestas y Cal.com (sección 3.1). Como tarea de código aparte: eventos de Clarity en el `mailto:` y en el envío del formulario. Deja el open tracking de Resend **desactivado** para la notificación de leads.
 12. **Restaurar el TTL** a 3600 s.
 
 ### 4.2 Qué actualizar después (cuando `hola@` ya reciba y envíe bien)
@@ -171,7 +171,7 @@ Clarity mide comportamiento **en el sitio**. El correo no es una página: lo que
 | CV (PDF) | Regenerar con el nuevo correo (sale de `cv-copy.json`). |
 | `docs/BRAND.md` | Tabla de la sección 8 (fila "Correo") y marcar como resuelta la deuda 1 de la sección 9. |
 | LinkedIn | *Información de contacto → Correo*: añadir `hola@jsburbano.dev` y hacerlo visible. Puedes dejar el Gmail como correo de inicio de sesión. |
-| Calendly | Correo de la cuenta o de notificaciones/"responder a" → `hola@jsburbano.dev`; revisa también el texto de los eventos y de las confirmaciones. Añade UTM a los enlaces que compartas. |
+| Cal.com | Correo de la cuenta o de notificaciones/"responder a" → `hola@jsburbano.dev`; revisa también el texto de los eventos y de las confirmaciones. Añade UTM a los enlaces que compartas. |
 | Opcional | GitHub (correo público del perfil), firmas, facturas, perfiles en plataformas freelance. |
 
 Mantén el Gmail como cuenta de recuperación y no lo publiques más.

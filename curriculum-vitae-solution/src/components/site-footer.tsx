@@ -10,7 +10,7 @@ import { getDictionary, localizePath, type Locale } from "@/lib/i18n";
  * Footer.
  *
  * Auditoría 2026-12 (producto A1 / P2 #19): quien llega al final no tenía
- * contacto directo. Ahora lleva correo y Calendly, sin el enlace "Portfolio"
+ * contacto directo. Ahora lleva correo y la agenda (Cal.com), sin el enlace "Portfolio"
  * (abría este mismo sitio en otra pestaña), y cada enlace tiene 44 px de área
  * táctil.
  */
