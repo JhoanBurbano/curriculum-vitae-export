@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *
  * Auditoría 2026-12: el H1 repetía el de la home; ahora dice qué es la página.
  * Se añade lo práctico (dónde, zona horaria, idiomas, cómo se trabaja) y el CTA
- * final va freelance primero: "Hablemos" y Calendly antes que CV y trayectoria.
+ * final va freelance primero: "Hablemos" y la agenda (Cal.com) antes que CV y trayectoria.
  */
 export default async function AboutPage({ params }: Props) {
   const lang = assertLocale((await params).lang);

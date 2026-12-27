@@ -48,7 +48,7 @@
       }
     ],
     "promise": "Llevo tu producto del problema a producción: AI, pagos y mobile.",
-    "bookingUrl": "https://calendly.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar",
+    "bookingUrl": "https://cal.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar",
     "role": "AI Product Engineer",
     "specialties": [
       "Agentic Systems",
@@ -3270,7 +3270,7 @@
         }
       ],
       "ctaLabel": "Agendar 30 min",
-      "ctaHref": "https://calendly.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar",
+      "ctaHref": "https://cal.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar",
       "ctaExternal": true
     },
     {

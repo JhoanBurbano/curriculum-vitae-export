@@ -10,7 +10,7 @@ import type { Locale } from "@/lib/i18n";
  * Correos de marca jsburbano (docs/BRAND.md).
  *
  * Se arman en el código y no con Templates de Resend: quedan versionados con el
- * sitio, se prueban con Vitest y toman la marca, la frase y Calendly de
+ * sitio, se prueban con Vitest y toman la marca, la frase y la agenda (Cal.com) de
  * `cv-copy.json`, así que no hay dos fuentes de verdad.
  *
  * HTML de email: tablas y estilos en línea, porque Gmail y Outlook ignoran

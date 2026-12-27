@@ -7,7 +7,7 @@ import { clarityUpgrade, trackEvent } from "@/lib/analytics/clarity";
  * `booking_completed`: la reunión de verdad quedó agendada.
  *
  * `booking_clicked` solo dice que alguien abrió la agenda. La herramienta de
- * agenda (Cal.com o Calendly de pago) redirige aquí al confirmar la reserva.
+ * agenda redirige aquí (en Cal.com, "Redirigir al reservar" es del plan Teams) al confirmar la reserva.
  * Solo se leen las UTM: la agenda puede añadir nombre o email a la URL y esos
  * datos no se envían a la analítica.
  */

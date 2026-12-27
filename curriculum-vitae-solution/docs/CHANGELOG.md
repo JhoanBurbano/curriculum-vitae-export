@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 — Agenda en Cal.com
+
+- **Enlace de agenda.** Todos los botones "Agendar 30 min" del sitio (ES/EN), el JSON-LD y el correo de confirmación del lead apuntan a `https://cal.com/jsburbano/30min` en vez de Calendly. Se conservan las UTM (`utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar`) y `utm_content` con la superficie del clic.
+- **Cal.com con la marca.** Usuario `jsburbano`, foto en blanco y negro del sitio, bio con la frase de marca, Popayán (Colombia), enlaces al sitio, LinkedIn y GitHub, y página de reservas en tema oscuro. El evento de 30 min se llama "Hablemos de tu producto · 30 min".
+- **Firma de Gmail** (`jsburbano`): enlace "Agenda 30 min" a Cal.com con `utm_medium=firma`, UTM en el enlace al sitio y GitHub corregido a `github.com/JhoanBurbano`.
+- **Pendiente:** en el plan gratis de Cal.com no se puede redirigir a `/booking-confirmed` al reservar (ver `docs/MEDICION.md`), y el calendario de Google conectado a Cal.com tiene el permiso vencido: hay que reinstalarlo en Cal.com para que respete tu disponibilidad real.
+
 ## 2026-12-27 — Medición completa: tráfico interno, eventos sin cookies y reunión agendada
 
 Clarity solo mide a quien acepta cookies, y de ~30 sesiones de diciembre 22 eran del dueño del sitio. Detalle y pasos pendientes en `docs/MEDICION.md`.

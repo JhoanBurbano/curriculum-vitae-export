@@ -26,9 +26,9 @@
 | WhatsApp / referidos | `https://www.jsburbano.dev/?utm_source=whatsapp&utm_medium=dm&utm_campaign=referido` |
 | Plataformas freelance (Workana, Upwork, Malt…) | `https://www.jsburbano.dev/?utm_source=<plataforma>&utm_medium=perfil&utm_campaign=perfil` |
 | **CV en PDF** (ya aplicado en `cv-copy.json`) | `https://www.jsburbano.dev/?utm_source=cv&utm_medium=pdf&utm_campaign=cv` |
-| **Calendly desde el sitio** (ya aplicado) | `https://calendly.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar` |
+| **Cal.com desde el sitio** (ya aplicado) | `https://cal.com/jsburbano/30min?utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar` |
 
-Calendly guarda los UTM en cada reserva (*Meetings → detalle* o export CSV). Así ves qué reservas vinieron del sitio y cuáles de un enlace directo.
+Revisa en Cal.com (*Bookings → detalle*) si la reserva conserva las UTM del enlace. Así ves qué reservas vinieron del sitio y cuáles de un enlace directo.
 
 Tras cambiar `cv-copy.json`, **regenera el PDF del CV** para que el enlace nuevo quede en el archivo que envías.
 
@@ -46,15 +46,15 @@ Eventos personalizados que dispara el sitio (Clarity → *Filtros → Eventos pe
 | 6a. Enviado | `service_request_success` / `contact_submitted` | Respuesta 200 |
 | 6b. Falló | `service_request_error` (+ etiqueta del código HTTP, sesión marcada como prioritaria) | Respuesta ≠ 200 o error de red |
 | 6c. Usó el correo de respaldo | `service_request_mailto_fallback` | Clic en el `mailto` |
-| Reserva | `final_cta_booking_clicked`, `calendar_clicked` | Clic hacia Calendly |
+| Reserva | `final_cta_booking_clicked`, `calendar_clicked` | Clic hacia Cal.com |
 
 #### Eventos añadidos en diciembre 2026
 
 | Evento | Dónde |
 |---|---|
 | `case_cta_request_clicked` | CTA final del caso → formulario (`?service=…&ref=case_<slug>`) |
-| `booking_clicked` | Cualquier clic a Calendly desde caso, post o éxito del formulario |
-| `services_booking_clicked` · `request_page_booking_clicked` · `success_booking_clicked` | Calendly en /services, en /request-service y en el panel de éxito |
+| `booking_clicked` | Cualquier clic a Cal.com desde caso, post o éxito del formulario |
+| `services_booking_clicked` · `request_page_booking_clicked` · `success_booking_clicked` | Cal.com en /services, en /request-service y en el panel de éxito |
 | `service_cta_clicked` | "Solicitar" de cada servicio (home y /services) |
 | `post_cta_request_clicked` · `about_cta_clicked` | CTA del final de cada post y de /about |
 | `service_request_invalid` (+ etiqueta `invalid_field`) | El formulario rechaza un campo |
@@ -71,7 +71,7 @@ Hitos de cada demo: Mesa Lista `order_sent`, `order_sent_offline`, `went_offline
 
 | Evento | Etiquetas | Dónde |
 |---|---|---|
-| `booking_clicked` | `booking_surface`: `final_cta`, `route_build`, `services_hero`, `case`, `case_sticky`, `sticky`, `post`, `about`, `request_page`, `success`, `footer` | Todo clic a Calendly. La misma superficie viaja en la URL como `utm_content` (`src/lib/booking.ts`), así que las reservas de Calendly se pueden cruzar por botón |
+| `booking_clicked` | `booking_surface`: `final_cta`, `route_build`, `services_hero`, `case`, `case_sticky`, `sticky`, `post`, `about`, `request_page`, `success`, `footer` | Todo clic a Cal.com. La misma superficie viaja en la URL como `utm_content` (`src/lib/booking.ts`), así que las reservas de Cal.com se pueden cruzar por botón |
 | `case_viewed` | `case_slug`, `case_tier` | Al abrir un caso |
 | `case_impact_viewed` · `case_outcomes_viewed` | `case_slug` | La franja de cifras y la sección de resultados entran en pantalla |
 | `case_external_opened` | `link_type` (`product`, `store`, `repo`…), `case_slug` | Enlaces externos del caso (antes `project_detail_*`, que siguen como legacy) |
@@ -102,7 +102,7 @@ Clarity solo permite usar en un embudo los eventos que ya recibió al menos una 
 2. **Caso → lead:** URL `/projects/*` → `case_cta_request_clicked` → `service_request_started` → `service_request_success`.
 3. **Demo → lead:** `demo_*_started` → `demo_*_cta_clicked` → `service_request_success` (segmentar por `demo_used`).
 4. **Servicios → lead:** URL `/services` → `service_cta_clicked` → `service_request_started` → `service_request_success`.
-5. **Reserva:** `booking_clicked`, segmentado por `booking_surface` (Calendly no devuelve la conversión: crúzalo con sus reservas por `utm_content`).
+5. **Reserva:** `booking_clicked`, segmentado por `booking_surface` (Cal.com no devuelve la conversión: crúzalo con sus reservas por `utm_content`).
 6. **Caso leído → lead:** `case_viewed` → `case_outcomes_viewed` → `case_cta_request_clicked` → `service_request_success`.
 7. **Post → lead:** `post_viewed` → `post_read_75` → `post_cta_request_clicked` o `subscribe_started`.
 
@@ -118,5 +118,5 @@ Para contar todas las visitas está **Vercel Web Analytics** (activo desde el 20
 
 1. En Clarity, revisa las sesiones del mes por **Fuente** y **Campaña** (UTM): ¿qué canal trae gente que pasa de la home?
 2. Revisa el embudo de la sección 3: visitas a `/request-service` → `service_request_started` → `service_request_submitted` → `service_request_success`.
-3. Cruza con Calendly (reservas por UTM) y con los leads reales que llegaron al correo.
+3. Cruza con Cal.com (reservas por UTM) y con los leads reales que llegaron al correo.
 4. Excluye tus propias visitas: Clarity → *Settings → IP blocking*.
