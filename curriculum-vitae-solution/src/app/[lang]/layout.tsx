@@ -4,11 +4,11 @@ import "../globals.css";
 import { fontVariables } from "../fonts";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { ClarityProvider } from "@/providers/clarity-provider";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { MotionProvider } from "@/providers/motion-provider";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLdPerson } from "@/components/json-ld";
-import { Analytics } from "@vercel/analytics/next";
 import { getCv, getSiteUrl } from "@/lib/cv";
 import { assertLocale, getDictionary, localeAlternates, locales, ogLocales, localizePath } from "@/lib/i18n";
 import { LocaleProvider } from "@/providers/locale-provider";
@@ -93,9 +93,9 @@ export default async function RootLayout({
             </MotionProvider>
           </ThemeProvider>
         </LocaleProvider>
-        {/* Vercel Web Analytics: sin cookies ni datos personales, así que cuenta
-            todas las visitas (con UTM) aunque el visitante rechace Clarity. */}
-        <Analytics />
+        {/* Sin cookies, así que no dependen del aviso: Vercel Web Analytics cuenta
+            todas las visitas (con UTM) y PostHog los eventos. Ver SiteAnalytics. */}
+        <SiteAnalytics />
       </body>
     </html>
   );

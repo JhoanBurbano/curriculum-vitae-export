@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-27 — Medición completa: tráfico interno, eventos sin cookies y reunión agendada
+
+Clarity solo mide a quien acepta cookies, y de ~30 sesiones de diciembre 22 eran del dueño del sitio. Detalle y pasos pendientes en `docs/MEDICION.md`.
+
+- **Tráfico interno.** `?interno=1` marca el navegador y desde ahí no se mide en Clarity, Vercel Web Analytics ni PostHog (`src/lib/analytics/internal.ts`). `?interno=0` lo desmarca.
+- **PostHog sin cookies.** `trackEvent()` envía ahora cada evento también a PostHog en `cookieless_mode: "always"`: sin cookies ni almacenamiento, sin grabaciones ni autocapture. Así se ven las conversiones de quien no acepta cookies. Queda inactivo hasta configurar `NEXT_PUBLIC_POSTHOG_KEY`. La CSP permite `*.i.posthog.com`.
+- **Decisión de cookies.** Nuevo `consent_decided` con `consent_choice`; antes solo se registraba la aceptación.
+- **Clics hacia afuera.** Un escuchador registra `outbound_clicked` con el dominio de destino para cualquier enlace externo.
+- **Reunión agendada.** Nueva página `/booking-confirmed` (ES/EN, `noindex`) que registra `booking_completed`. La agenda tiene que redirigir ahí al confirmar.
+- **Privacidad.** El aviso menciona PostHog en ES y EN.
+- **Search Console.** Ya estaba verificado por DNS y el sitemap se publica en `/sitemap.xml`: sin cambios.
+
 ## 2026-12-25 — Auditoría de movimiento: un solo sistema de tiempos y curvas
 
 Se revisaron todas las animaciones, transiciones y efectos del sitio contra la regla del design system ("nada se mueve más de 16 px ni dura más de 0.5 s").

@@ -10,8 +10,9 @@ const isDev = process.env.NODE_ENV === "development";
  * Next (scripts de hidratación y el JSON-LD). Lo que sí se cierra: orígenes de
  * terceros, frames, `object`, `base-uri` y destinos de formularios.
  *
- * Clarity es el único tercero: carga su script desde clarity.ms y envía los
- * eventos a *.clarity.ms y c.bing.com.
+ * Terceros: Clarity carga su script desde clarity.ms y envía los eventos a
+ * *.clarity.ms y c.bing.com. PostHog va empaquetado con el sitio y solo envía
+ * eventos a su host de ingesta (*.i.posthog.com).
  */
 const csp = [
   "default-src 'self'",
@@ -19,7 +20,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com",
   "font-src 'self'",
-  `connect-src 'self' https://*.clarity.ms https://c.bing.com${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://*.clarity.ms https://c.bing.com https://*.i.posthog.com${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' mailto:",
