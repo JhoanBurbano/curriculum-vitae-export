@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 — 8 notas nuevas en el blog
+
+- 4 noticias de la industria, cada una con fuentes: asistentes de IA fuera de la API de WhatsApp Business, el primer año de Bre-B, la carta por estándares abiertos de agentes y Expo SDK 58.
+- 4 notas de trabajo propio: Mesa Lista, Tatami Pass, Tarjetero (en pruebas, no está a la venta) y el MCP gobernado de Cheaf. Solo cifras ya publicadas en los casos.
+- Español e inglés, con CTA a un servicio en cada nota. Nuevo tema "Fintech".
+- Las cifras que no se pudieron verificar en la fuente quedaron fuera.
+
 ## 2026-12-27 — CV listo para enviar, en español e inglés
 
 - **Dos CV completos.** `/cv` es la hoja de vida en español (`/jhoan-burbano-cv-es.pdf`) y `/en/cv` el CV en inglés (`/jhoan-burbano-cv.pdf`, misma URL de siempre). Cada página ofrece también el PDF del otro idioma.

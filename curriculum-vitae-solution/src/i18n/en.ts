@@ -382,6 +382,7 @@ export const en: Dictionary = {
       ios: "iOS",
       android: "Android",
       producto: "Product",
+      fintech: "Fintech",
     },
   },
   post: {
