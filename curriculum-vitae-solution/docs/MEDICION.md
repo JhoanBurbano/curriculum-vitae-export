@@ -11,6 +11,19 @@ Qué mide jsburbano.dev, con qué y qué falta configurar.
 
 `trackEvent()` (`src/lib/analytics/clarity.ts`) envía cada evento a Clarity, si la visita aceptó cookies, y a PostHog siempre.
 
+## Dashboards en PostHog
+
+Proyecto `jsburbano.dev` (848624, región US), organización `jsburbano`:
+
+- [jsburbano · Conversiones](https://us.posthog.com/project/848624/dashboard/2564797): conversiones por día (lead, agenda, CV, suscripción), embudos caso → agenda, formulario de servicio y visita → lead, y decisión de cookies.
+- [jsburbano · Tráfico y canales](https://us.posthog.com/project/848624/dashboard/2564798): visitas por día, por `utm_source` y por dominio de referencia, páginas y casos más vistos, y clics hacia afuera por destino.
+
+Las primeras visitas, con `utm_campaign=posthog-check`, fueron pruebas del 2026-12-27.
+
+## MCP de PostHog en Claude Code
+
+`personal-posthog` (alcance de usuario) apunta al MCP oficial `https://mcp.posthog.com/mcp` y se autentica con OAuth: no guarda ninguna clave en la configuración. La primera vez hay que autorizarlo con `/mcp` en Claude Code, entrando con la cuenta personal (no la de Cheaf). Es distinto de `posthog-cheaf`, que apunta al PostHog de Cheaf.
+
 ## Tus propias visitas no cuentan
 
 Entra una vez a `https://www.jsburbano.dev/?interno=1` en cada navegador y dispositivo que uses (computador, celular). Desde ahí ese navegador no se mide en Clarity, Vercel ni PostHog. Para volver a medirlo: `?interno=0`.
