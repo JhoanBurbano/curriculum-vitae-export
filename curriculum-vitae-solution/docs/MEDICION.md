@@ -6,7 +6,7 @@ Qué mide jsburbano.dev, con qué y qué falta configurar.
 |---|---|---|---|
 | Vercel Web Analytics | Visitas, páginas, UTM, país, dispositivo | No (sin cookies) | Activo |
 | Microsoft Clarity | Grabaciones, mapas de calor, ~35 eventos y embudos | Sí (cookies) | Activo |
-| PostHog (modo sin cookies) | Los mismos eventos, de todas las visitas | No | Listo en el código; falta la clave |
+| PostHog (modo sin cookies) | Los mismos eventos, de todas las visitas | No | Activo desde 2026-12-27 (organización `jsburbano`, proyecto 848624, región US) |
 | Google Search Console | Búsquedas que traen visitas y posición en Google | — | Verificado por DNS; sitemap en `/sitemap.xml` |
 
 `trackEvent()` (`src/lib/analytics/clarity.ts`) envía cada evento a Clarity, si la visita aceptó cookies, y a PostHog siempre.
@@ -29,9 +29,7 @@ Las visitas anteriores a la marca siguen en los datos: en Clarity se reconocen p
 
 ## Pendiente de configurar (lo hace el dueño de las cuentas)
 
-1. **PostHog.** Crear un proyecto propio (no el de Cheaf) en posthog.com, plan gratis.
-   - En *Project settings → Web analytics / Cookieless*, activar el modo sin cookies. Sin esto PostHog descarta los eventos.
-   - En Vercel, añadir `NEXT_PUBLIC_POSTHOG_KEY` (la *Project API key*, es pública) y, si el proyecto está en la región de la UE, `NEXT_PUBLIC_POSTHOG_HOST=https://eu.i.posthog.com`. Volver a desplegar.
+1. **PostHog.** Hecho el 2026-12-27: proyecto propio (no el de Cheaf), modo sin cookies activado en *Settings → Web analytics → Cookieless tracking* y `NEXT_PUBLIC_POSTHOG_KEY` en Vercel (Production). PostHog descarta por diseño las visitas de navegadores automatizados, así que las pruebas con Playwright no aparecen.
 2. **Reunión agendada.** En la herramienta de agenda, redirigir al confirmar la reserva a:
    - `https://www.jsburbano.dev/booking-confirmed` (español)
    - `https://www.jsburbano.dev/en/booking-confirmed` (inglés)
