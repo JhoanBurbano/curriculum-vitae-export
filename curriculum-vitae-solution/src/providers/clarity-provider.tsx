@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   CONSENT_REOPEN_EVENT,
   clarityEvent,
+  trackEvent,
   claritySetTag,
   initClarityIfNeeded,
   readConsent,
@@ -62,11 +63,13 @@ export function ClarityProvider({ children }: { children: React.ReactNode }) {
   function choose(value: Consent) {
     writeConsent(value);
     // Proporción de visitas que aceptan: sirve para escalar lo que ve Clarity
-    // frente al total de Vercel Analytics. El rechazo no se puede medir aquí.
+    // frente al total. Clarity solo ve el «sí»; PostHog (sin cookies) ve
+    // también el «no», con `consent_decided`.
     if (value === "granted") {
       initClarityIfNeeded(projectId);
       clarityEvent("consent_granted");
     }
+    trackEvent("consent_decided", { consent_choice: value });
     setReopened(false);
     window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
   }

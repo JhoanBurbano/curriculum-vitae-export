@@ -1,4 +1,6 @@
 import Clarity from "@microsoft/clarity";
+import { isInternal } from "@/lib/analytics/internal";
+import { posthogCapture } from "@/lib/analytics/posthog";
 
 let initializedProjectId: string | null = null;
 
@@ -51,6 +53,8 @@ export function initClarityIfNeeded(projectId: string | undefined): void {
   // Las pruebas locales ensuciaban el proyecto real ("http://localhost/" en
   // Páginas principales). En desarrollo o preview local no se graba nada.
   if (isLocalHost(window.location.hostname)) return;
+  // Visitas del dueño del sitio (`?interno=1`): no se graban.
+  if (isInternal()) return;
   const id = projectId.trim();
   if (initializedProjectId === id) return;
   Clarity.init(id);
@@ -66,7 +70,7 @@ export function initClarityIfNeeded(projectId: string | undefined): void {
   initializedProjectId = id;
 }
 
-export function clarityEvent(eventName: string): void {
+function sendClarityEvent(eventName: string): void {
   if (typeof window === "undefined" || !initializedProjectId) return;
   try {
     Clarity.event(eventName);
@@ -75,14 +79,23 @@ export function clarityEvent(eventName: string): void {
   }
 }
 
+/** Evento sin etiquetas. Va a Clarity (con consentimiento) y a PostHog (sin cookies). */
+export function clarityEvent(eventName: string): void {
+  trackEvent(eventName);
+}
+
 /**
  * Evento con etiquetas. Nombre fijo en snake_case y la variable en etiquetas
  * (auditoría 2026-12, §D): Clarity no agrupa por prefijo, así que
  * `pack_cta_<id>` fragmentaba el embudo y `pack_cta_clicked` + `service_id` no.
+ *
+ * Cada evento va a dos sitios: a Clarity, solo si la visita aceptó cookies, y
+ * a PostHog en modo sin cookies, para toda visita (ver `posthog.ts`).
  */
 export function trackEvent(eventName: string, tags?: Record<string, string>): void {
   if (tags) for (const [k, v] of Object.entries(tags)) claritySetTag(k, v);
-  clarityEvent(eventName);
+  sendClarityEvent(eventName);
+  posthogCapture(eventName, tags);
 }
 
 export function claritySetTag(key: string, value: string | string[]): void {

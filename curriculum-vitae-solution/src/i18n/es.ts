@@ -418,12 +418,27 @@ export const es = {
     generic: "No se pudo suscribir. Intenta de nuevo.",
     network: "No pudimos conectar. Revisa tu conexión e inténtalo de nuevo.",
   },
+  bookingConfirmed: {
+    metaTitle: "Reunión agendada",
+    metaDescription: "Tu reunión con jsburbano quedó agendada.",
+    eyebrow: "Reunión agendada",
+    title: "Listo, nos vemos pronto.",
+    lead: "Tu reunión quedó agendada. Te llega una confirmación por correo con el enlace de la videollamada.",
+    nextTitle: "Qué sigue",
+    nextSteps: [
+      "Revisa el correo de confirmación y agrega la reunión a tu calendario.",
+      "Si quieres, respóndelo con el contexto del proyecto: qué problema quieres resolver y para cuándo.",
+      "En la llamada vemos tu caso y te digo con honestidad si encaja y cómo lo abordaría.",
+    ],
+    casesCta: "Ver casos mientras tanto",
+    homeCta: "Volver al inicio",
+  },
   privacy: {
     metaTitle: "Privacidad",
     metaDescription: "Qué datos recoge jsburbano.dev, para qué los uso y cómo ejercer tus derechos (Ley 1581 de 2012).",
     eyebrow: "Tus datos",
     title: "Cómo uso tus datos",
-    updated: "Actualizado el 23 de diciembre de 2026.",
+    updated: "Actualizado el 27 de diciembre de 2026.",
     sections: [
       {
         title: "Quién es responsable",
@@ -442,6 +457,7 @@ export const es = {
         title: "Analítica",
         body: [
           "Vercel Web Analytics cuenta visitas de forma agregada y sin cookies: no te identifica ni te sigue entre sitios.",
+          "PostHog registra, también sin cookies ni almacenamiento en tu navegador, qué acciones se hacen en el sitio: abrir un caso, descargar el CV, enviar el formulario, agendar o hacer clic en un enlace externo. No graba la sesión ni guarda lo que escribes, y en vez de identificarte usa un código anónimo que cambia cada día.",
           "Microsoft Clarity registra clics, scroll y grabaciones anónimas de la sesión para entender cómo se navega el sitio. Solo se activa si lo aceptas en el aviso, usa cookies y enmascara los campos de los formularios. Puedes cambiar tu decisión en cualquier momento con el botón «Cookies» del pie de página.",
           "Tu elección sobre Clarity se guarda en tu propio navegador (localStorage), no en un servidor.",
         ],

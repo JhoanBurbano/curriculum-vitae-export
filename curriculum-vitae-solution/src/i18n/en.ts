@@ -413,12 +413,27 @@ export const en: Dictionary = {
     generic: "Couldn't subscribe. Please try again.",
     network: "We couldn't connect. Check your connection and try again.",
   },
+  bookingConfirmed: {
+    metaTitle: "Meeting booked",
+    metaDescription: "Your meeting with jsburbano is booked.",
+    eyebrow: "Meeting booked",
+    title: "Done, talk soon.",
+    lead: "Your meeting is booked. A confirmation with the video call link is on its way to your inbox.",
+    nextTitle: "What happens next",
+    nextSteps: [
+      "Check the confirmation email and add the meeting to your calendar.",
+      "If you like, reply with some context: the problem you want to solve and your timeline.",
+      "On the call we go through your case and I tell you honestly whether it's a fit and how I'd approach it.",
+    ],
+    casesCta: "Browse cases meanwhile",
+    homeCta: "Back to home",
+  },
   privacy: {
     metaTitle: "Privacy",
     metaDescription: "What data jsburbano.dev collects, what I use it for and how to exercise your rights (Colombian Law 1581 of 2012).",
     eyebrow: "Your data",
     title: "How I use your data",
-    updated: "Last updated December 23, 2026.",
+    updated: "Last updated December 27, 2026.",
     sections: [
       {
         title: "Who is responsible",
@@ -437,6 +452,7 @@ export const en: Dictionary = {
         title: "Analytics",
         body: [
           "Vercel Web Analytics counts visits in aggregate and without cookies: it doesn't identify you or follow you across sites.",
+          "PostHog records, also without cookies or storage in your browser, which actions happen on the site: opening a case, downloading the CV, sending the form, booking a call or clicking an external link. It doesn't record the session or what you type, and instead of identifying you it uses an anonymous code that changes every day.",
           "Microsoft Clarity records clicks, scrolling and anonymous session recordings to understand how people use the site. It only turns on if you accept it in the notice, it uses cookies and it masks form fields. You can change your choice at any time with the “Cookies” button in the footer.",
           "Your Clarity choice is stored in your own browser (localStorage), not on a server.",
         ],
