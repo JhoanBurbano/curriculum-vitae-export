@@ -16,11 +16,13 @@ const isDev = process.env.NODE_ENV === "development";
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms https://app.cal.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com",
   "font-src 'self'",
-  `connect-src 'self' https://*.clarity.ms https://c.bing.com https://*.i.posthog.com${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://*.clarity.ms https://c.bing.com https://*.i.posthog.com https://app.cal.com${isDev ? " ws:" : ""}`,
+  // La agenda de Cal.com se abre en un iframe (modal) dentro del sitio.
+  "frame-src https://app.cal.com https://cal.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' mailto:",

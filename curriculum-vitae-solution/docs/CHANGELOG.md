@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 — Agenda dentro del sitio y reunión agendada medida
+
+- **Modal de Cal.com.** Los botones "Agendar 30 min" abren la agenda en un modal dentro del sitio, en tema oscuro, con las mismas UTM y `utm_content` (`src/components/cal-embed.tsx`, `src/lib/booking-embed.ts`). Los enlaces no cambian: sin JS, con un bloqueador o con Ctrl/Cmd + clic abren `cal.com` como antes.
+- **`booking_completed` con datos.** Al confirmar la reserva, Cal.com avisa al sitio (`bookingSuccessfulV2`) y la visita llega a `/booking-confirmed` con las UTM del botón. La página registra `booking_completed`, ahora también con `booking_utm_content`.
+- **CSP:** `script-src` y `connect-src` permiten `https://app.cal.com`, y `frame-src` permite `app.cal.com` y `cal.com` para el iframe del modal.
+- **Pruebas:** 3 tests nuevos para convertir el enlace en `calLink` + UTM y para que a `/booking-confirmed` solo viajen las UTM.
+
 ## 2026-12-27 — Agenda en Cal.com
 
 - **Enlace de agenda.** Todos los botones "Agendar 30 min" del sitio (ES/EN), el JSON-LD y el correo de confirmación del lead apuntan a `https://cal.com/jsburbano/30min` en vez de Calendly. Se conservan las UTM (`utm_source=jsburbano.dev&utm_medium=web&utm_campaign=agendar`) y `utm_content` con la superficie del clic.

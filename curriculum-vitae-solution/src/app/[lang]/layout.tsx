@@ -5,6 +5,7 @@ import { fontVariables } from "../fonts";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { ClarityProvider } from "@/providers/clarity-provider";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { CalEmbed } from "@/components/cal-embed";
 import { MotionProvider } from "@/providers/motion-provider";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -89,6 +90,8 @@ export default async function RootLayout({
                   <main className="flex flex-1 flex-col">{children}</main>
                 </ViewTransition>
                 <SiteFooter lang={lang} />
+                {/* Los botones de agenda abren Cal.com en un modal dentro del sitio. */}
+                <CalEmbed />
               </ClarityProvider>
             </MotionProvider>
           </ThemeProvider>
