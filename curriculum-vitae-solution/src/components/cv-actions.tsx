@@ -24,10 +24,33 @@ function withNocache(base: string): string {
  * desajuste de hidratación. Resolverlo en el click da además un valor más fresco:
  * uno por descarga en vez de uno por montaje.
  */
-export function CvActions({ pdfBaseUrl }: { pdfBaseUrl: string }) {
+export function CvActions({
+  pdfBaseUrl,
+  otherPdfUrl,
+  otherPdfLabel,
+}: {
+  pdfBaseUrl: string;
+  otherPdfUrl?: string;
+  otherPdfLabel?: string;
+}) {
   const t = useDictionary().cv;
   return (
-    <div className="no-print fixed bottom-6 right-6 z-[200] flex flex-wrap items-center gap-2">
+    <div className="no-print fixed bottom-6 right-6 z-[200] flex flex-wrap items-center justify-end gap-2">
+      {otherPdfUrl && otherPdfLabel ? (
+        <a
+          href={otherPdfUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          download
+          onClick={(e) => {
+            clarityEvent("cv_downloaded");
+            e.currentTarget.href = withNocache(otherPdfUrl);
+          }}
+          className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--muted)] shadow-lg transition hover:border-[var(--accent)] hover:text-[var(--fg)]"
+        >
+          {otherPdfLabel}
+        </a>
+      ) : null}
       <button
         type="button"
         onClick={() => {

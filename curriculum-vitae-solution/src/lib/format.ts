@@ -3,10 +3,9 @@ import type { Locale } from "@/lib/i18n";
 /**
  * Periodos en las páginas del sitio.
  *
- * Los datos guardan "Present" y "launch" porque `/cv` (que está en inglés) y el
- * filtro de `getCvExperienceForPrint` los leen tal cual. Las páginas en español
- * los traducen al mostrarlos, para no mezclar idiomas en la misma línea; en
- * inglés solo se normaliza el guion.
+ * Los datos guardan "Present" y "launch" en inglés, y cada página los muestra en
+ * su idioma, incluido el CV de `/cv` (español) y `/en/cv` (inglés), para no
+ * mezclar idiomas en la misma línea; en inglés solo se normaliza el guion.
  */
 export function formatPeriod(period: string | undefined, lang: Locale = "es"): string {
   if (!period) return "";

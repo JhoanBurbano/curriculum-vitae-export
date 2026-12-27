@@ -1,28 +1,20 @@
-/* CV imprimible, acotado a .cv-print-scope.
+/* CV en documento, acotado a .cv-print-scope.
  *
- * Capa de impresión del design system JSB. El CV es otro medio — fondo oscuro
- * fijo, una sola página, denso — pero es la misma marca, así que el acento y las
- * tipografías salen de los tokens del sistema y no de valores propios.
- *
- * Antes esta capa era una marca paralela: lima #e0f11f en vez del lima de marca,
- * Big Shoulders Display en vez de Syne e Inter en vez de Geist. Venía de una
- * iteración anterior al sistema actual.
+ * Hoja clara a propósito: es lo que se envía a empresas y clientes, se imprime
+ * sin gastar tinta y los ATS la leen como texto. La marca está en la tipografía
+ * (Syne para el nombre, Geist para el cuerpo), en la tinta casi negra y en un
+ * acento lima usado solo como marca bajo los títulos: el lima no se lee como
+ * texto sobre blanco, así que nunca es color de letra.
  */
 
 :root {
-  /* Superficie oscura del sistema. El CV no invierte con el tema: siempre oscuro. */
-  --cv-bg: #0f0f0f;
-  /* Lima de marca en su variante para fondos oscuros. */
-  --cv-accent: #ccff00;
-  /* Neutros derivados: alfas sobre la superficie oscura, equivalentes a --fg y
-   * --muted del sistema pero en rgba, porque aquí se superponen a cards. */
-  --cv-text: rgba(240, 240, 240, 0.9);
-  --cv-text-muted: rgba(240, 240, 240, 0.6);
-  --cv-card-bg: rgba(240, 240, 240, 0.1);
-  --cv-card-border: rgba(240, 240, 240, 0.2);
-  --cv-line: rgba(240, 240, 240, 0.3);
-  /* Display de marca (Syne), ya cargada por next/font en el layout raíz. */
-  --font-hero: var(--font-display), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cvd-paper: #ffffff;
+  --cvd-ink: #111111;
+  --cvd-text: #2b2b2b;
+  --cvd-muted: #5f5f5f;
+  --cvd-line: #e3e3e3;
+  --cvd-accent: #ccff00;
+  --cvd-link: #111111;
 }
 
 .cv-print-scope,
@@ -32,330 +24,314 @@
   box-sizing: border-box;
 }
 
+/* En pantalla la hoja se presenta sobre el fondo del sitio, como un papel. */
+.cv-screen-stage {
+  padding: 32px 16px 112px;
+}
+
 .cv-print-scope {
-  margin: 0;
   font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 12px;
+  font-size: 10.5px;
   line-height: 1.5;
-  color: var(--cv-text);
-  background: radial-gradient(ellipse at top, #0b0b0b 0%, var(--cv-bg) 60%, #0a0a0a 100%);
-  min-height: 100vh;
+  color: var(--cvd-text);
 }
 
-.cv-print-scope .cv-page-wrap {
-  max-width: 780px;
+.cv-print-scope .cvd-page {
+  max-width: 816px; /* Carta a 96 dpi */
   margin: 0 auto;
-  padding: 26px 28px 32px;
+  padding: 44px 52px;
+  background: var(--cvd-paper);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
-.cv-print-scope .cv-header {
-  text-align: center;
-  margin-bottom: 20px;
+.cv-print-scope a {
+  color: var(--cvd-link);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.25);
 }
 
-.cv-print-scope .cv-header-subtitle {
-  margin: 0 0 8px;
-  font-size: 11px;
-  color: var(--cv-text-muted);
-  letter-spacing: 0.02em;
+.cv-print-scope a:hover {
+  border-bottom-color: var(--cvd-ink);
 }
 
-.cv-print-scope .cv-header-name-block {
-  /* Tamaño del nombre como variable: la foto se deriva de él. La relación entre
-   * los dos ES el gesto de la cabecera —el retrato perforando el apellido— y con
-   * dos tamaños independientes se rompía en cuanto uno de los dos cambiaba. */
-  --cv-name-size: clamp(2.2rem, 9.5vw, 5rem);
-  position: relative;
-  display: inline-block;
-  margin-bottom: 12px;
+/* Encabezado ---------------------------------------------------------------- */
+
+.cv-print-scope .cvd-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--cvd-ink);
 }
 
-/* El nombre es el elemento de display del CV, pero su tamaño está atado al ancho
- * del documento (780px), no al del viewport. A 7.4rem "BURBANO" medía 1048px
- * dentro de una caja de 724 y se salía de la página por la derecha — en pantalla
- * y en el PDF. 5rem es el máximo que cabe; el mínimo del clamp cubre el móvil. */
-.cv-print-scope .cv-header-name {
+.cv-print-scope .cvd-name {
   margin: 0;
-  font-size: var(--cv-name-size);
-  font-family: var(--font-hero);
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  line-height: 0.86;
-  color: var(--cv-accent);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
+  color: var(--cvd-ink);
 }
 
-.cv-print-scope .cv-header-name-line1,
-.cv-print-scope .cv-header-name-line2 {
-  display: block;
-  letter-spacing: inherit;
+.cv-print-scope .cvd-role-line {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--cvd-muted);
 }
 
-.cv-print-scope .cv-header-photo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  /* Pill vertical proporcional al nombre: 108/118.4 y 140/118.4 del diseño
-   * original. Con tamaños fijos, bajar el nombre para que cupiera en la página
-   * dejaba la foto tapando las letras en vez de perforarlas. */
-  width: calc(var(--cv-name-size) * 0.91);
-  height: calc(var(--cv-name-size) * 1.18);
-  border-radius: 9999px;
+.cv-print-scope .cvd-role-line strong {
+  color: var(--cvd-ink);
+  font-weight: 700;
+  box-shadow: inset 0 -0.45em 0 var(--cvd-accent);
+}
+
+.cv-print-scope .cvd-promise {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cvd-ink);
+}
+
+.cv-print-scope .cvd-contact {
+  margin: 8px 0 0;
+  font-size: 9.5px;
+  color: var(--cvd-muted);
+  line-height: 1.6;
+}
+
+.cv-print-scope .cvd-sep {
+  color: #b5b5b5;
+}
+
+.cv-print-scope .cvd-photo {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
   overflow: hidden;
-  z-index: 1;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--cvd-ink);
 }
 
-.cv-print-scope .cv-header-photo img {
+.cv-print-scope .cvd-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 18%;
-  transform: scale(1.28);
-  transform-origin: 50% 25%;
 }
 
-.cv-print-scope .cv-header-contact {
-  margin: 0;
+/* Secciones ----------------------------------------------------------------- */
+
+.cv-print-scope .cvd-section {
+  margin-top: 14px;
+}
+
+.cv-print-scope .cvd-h2 {
+  display: inline-block;
+  margin: 0 0 7px;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 11px;
-  color: var(--cv-text-muted);
-}
-
-.cv-print-scope .cv-header-contact a {
-  font-family: var(--font-hero);
-  color: var(--cv-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  letter-spacing: 0.04em;
-}
-
-.cv-print-scope .cv-header-contact a:hover {
-  text-decoration: underline;
-}
-
-.cv-print-scope .cv-section {
-  margin-bottom: 20px;
-}
-
-.cv-print-scope .cv-section-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 10px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--cv-accent);
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--cvd-ink);
+  border-bottom: 3px solid var(--cvd-accent);
+  padding-bottom: 1px;
 }
 
-.cv-print-scope .cv-section-title-line {
-  flex: 1;
-  max-width: 180px;
-  height: 2px;
-  background: var(--cv-line);
-}
-
-.cv-print-scope .cv-summary-text {
+.cv-print-scope .cvd-summary {
   margin: 0;
-  font-size: 13px;
-  color: var(--cv-text-muted);
+  font-size: 11px;
   line-height: 1.55;
 }
 
-.cv-print-scope .cv-skills-grid {
+/* Resultados seleccionados -------------------------------------------------- */
+
+.cv-print-scope .cvd-cases {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px 18px;
 }
 
-.cv-print-scope .cv-skill-box {
-  background: var(--cv-card-bg);
-  border: 1px solid var(--cv-card-border);
-  padding: 12px 14px;
-  border-radius: 12px;
+.cv-print-scope .cvd-case {
+  break-inside: avoid;
+  padding-left: 9px;
+  border-left: 2px solid var(--cvd-line);
 }
 
-.cv-print-scope .cv-skill-box-full {
-  grid-column: 1 / -1;
-}
-
-.cv-print-scope .cv-skill-box-title {
-  display: block;
+.cv-print-scope .cvd-case-title {
+  margin: 0 0 3px;
+  font-size: 10.5px;
   font-weight: 700;
-  font-size: 12px;
-  color: rgba(240, 240, 240, 0.92);
-  margin-bottom: 6px;
+  color: var(--cvd-ink);
 }
 
-.cv-print-scope .cv-skill-box-items {
-  font-size: 11px;
-  color: var(--cv-text-muted);
-  line-height: 1.4;
+.cv-print-scope .cvd-tag {
+  margin-left: 6px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cvd-muted);
 }
 
-.cv-print-scope .cv-experience-list {
-  list-style: none;
+.cv-print-scope .cvd-metrics {
   margin: 0;
   padding: 0;
+  list-style: none;
+  font-size: 9.5px;
 }
 
-.cv-print-scope .cv-experience-item {
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+.cv-print-scope .cvd-metrics strong {
+  color: var(--cvd-ink);
 }
 
-.cv-print-scope .cv-experience-item:last-child {
-  border-bottom: none;
+.cv-print-scope .cvd-case-desc {
+  margin: 0;
+  font-size: 9.5px;
 }
 
-.cv-print-scope .cv-experience-head {
+/* Experiencia --------------------------------------------------------------- */
+
+.cv-print-scope .cvd-role {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+
+.cv-print-scope .cvd-role-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 4px;
 }
 
-.cv-print-scope .cv-experience-role {
-  font-weight: 700;
-  font-size: 13px;
-  color: rgba(240, 240, 240, 0.92);
-}
-
-.cv-print-scope .cv-experience-role a {
-  color: var(--cv-accent);
-  text-decoration: none;
-}
-
-.cv-print-scope .cv-experience-role a:hover {
-  text-decoration: underline;
-}
-
-.cv-print-scope .cv-experience-period {
-  font-size: 12px;
-  color: var(--cv-text-muted);
-  white-space: nowrap;
-}
-
-.cv-print-scope .cv-experience-desc {
+.cv-print-scope .cvd-role-title {
   margin: 0;
-  font-size: 12px;
-  color: var(--cv-text-muted);
-  line-height: 1.5;
-}
-
-.cv-print-scope .cv-footer {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--cv-line);
-}
-
-.cv-print-scope .cv-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 18px;
-  margin-bottom: 20px;
-}
-
-.cv-print-scope .cv-footer-link-wrap {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 18px;
-  max-width: 100%;
-  word-break: break-word;
-}
-
-.cv-print-scope .cv-footer-link {
-  font-family: var(--font-hero);
-  color: var(--cv-accent);
+  font-size: 11px;
   font-weight: 700;
-  font-size: clamp(15px, 3.6vw, 28px);
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  text-transform: uppercase;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+  color: var(--cvd-ink);
 }
 
-.cv-print-scope .cv-footer-link:hover {
-  filter: brightness(1.15);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+.cv-print-scope .cvd-role-company {
+  font-weight: 600;
+  color: var(--cvd-text);
 }
 
-.cv-print-scope .cv-footer-sep {
-  color: var(--cv-accent);
-  font-size: 14px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
+.cv-print-scope .cvd-role-period {
+  flex: none;
+  font-size: 9.5px;
+  color: var(--cvd-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.cv-print-scope .cv-footer-bottom {
+.cv-print-scope .cvd-bullets {
+  margin: 3px 0 0;
+  padding-left: 14px;
+}
+
+.cv-print-scope .cvd-bullets li {
+  margin: 1px 0;
+}
+
+.cv-print-scope .cvd-bullets li::marker {
+  color: var(--cvd-muted);
+}
+
+.cv-print-scope .cvd-role-desc {
+  margin: 2px 0 0;
+}
+
+.cv-print-scope .cvd-earlier {
+  margin: 4px 0 0;
+  font-size: 9.5px;
+  color: var(--cvd-muted);
+}
+
+.cv-print-scope .cvd-earlier strong {
+  color: var(--cvd-ink);
+}
+
+/* Capacidades --------------------------------------------------------------- */
+
+.cv-print-scope .cvd-skills {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 3px 18px;
+  margin: 0;
 }
 
-.cv-print-scope .cv-footer-subtitle {
-  display: block;
+.cv-print-scope .cvd-skill-row {
+  break-inside: avoid;
+  font-size: 9.5px;
+}
+
+.cv-print-scope .cvd-skill-row dt {
+  display: inline;
   font-weight: 700;
-  font-size: 11px;
-  color: #fff;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--cvd-ink);
 }
 
-.cv-print-scope .cv-footer-list {
-  list-style: none;
+.cv-print-scope .cvd-skill-row dt::after {
+  content: ": ";
+}
+
+.cv-print-scope .cvd-skill-row dd {
+  display: inline;
+  margin: 0;
+}
+
+/* Educación e idiomas ------------------------------------------------------- */
+
+.cv-print-scope .cvd-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+.cv-print-scope .cvd-plain {
   margin: 0;
   padding: 0;
-  font-size: 12px;
-  color: var(--cv-text);
+  list-style: none;
 }
 
-.cv-print-scope .cv-footer-list li {
-  margin-bottom: 2px;
+@media (max-width: 640px) {
+  .cv-print-scope .cvd-page {
+    padding: 28px 20px;
+  }
+
+  .cv-print-scope .cvd-header {
+    flex-direction: column-reverse;
+  }
+
+  .cv-print-scope .cvd-cases,
+  .cv-print-scope .cvd-skills,
+  .cv-print-scope .cvd-two {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media print {
   body {
-    background: var(--cv-bg) !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    background: #ffffff !important;
   }
 
-  .no-print {
-    display: none !important;
+  .cv-screen-stage {
+    padding: 0;
   }
 
-  .cv-print-scope .cv-page-wrap {
-    padding: 10mm 12mm;
+  .cv-print-scope .cvd-page {
     max-width: none;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
   }
 
-  .cv-print-scope .cv-page-wrap,
-  .cv-print-scope .cv-page-wrap * {
+  .cv-print-scope .cvd-page,
+  .cv-print-scope .cvd-page * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-
-  .cv-print-scope a[href] {
-    text-decoration: underline;
-  }
-}
-
-/* Especialidades en la línea de rol del encabezado (§3): subordinadas a la
- * identidad principal, no al mismo peso. */
-.cv-print-scope .cv-header-specialties {
-  opacity: 0.72;
 }

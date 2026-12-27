@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — CV listo para enviar, en español e inglés
+
+- **Dos CV completos.** `/cv` es la hoja de vida en español (`/jhoan-burbano-cv-es.pdf`) y `/en/cv` el CV en inglés (`/jhoan-burbano-cv.pdf`, misma URL de siempre). Cada página ofrece también el PDF del otro idioma.
+- **Hoja clara de 2 páginas.** Se imprime sin gastar tinta y los ATS la leen como texto. La marca va en la tipografía (Syne y Geist) y en el lima como subrayado de títulos, nunca como color de texto.
+- **Evidencia primero.** Perfil reescrito con la frase de marca, "Resultados seleccionados" con cifras reales de los casos (Mesa Lista, Tatami Pass, Cheaf, sistema multi-agente), viñetas de logro por rol, roles antiguos en una línea, y Agenda 30 min y GitHub en el contacto.
+- **Se actualiza con el sitio.** Roles, casos, cifras y capacidades salen de `cv-copy*.json`; solo el perfil, la ubicación y la lista de casos destacados viven en `cvDocument`. Los periodos se muestran en el idioma del CV (`formatPeriod`).
+- **`npm run cv:pdf`** regenera los dos PDF desde las páginas (ver `docs/CV.md`).
+
 ## 2026-12-27 — Agenda dentro del sitio y reunión agendada medida
 
 - **Modal de Cal.com.** Los botones "Agendar 30 min" abren la agenda en un modal dentro del sitio, en tema oscuro, con las mismas UTM y `utm_content` (`src/components/cal-embed.tsx`, `src/lib/booking-embed.ts`). Los enlaces no cambian: sin JS, con un bloqueador o con Ctrl/Cmd + clic abren `cal.com` como antes.

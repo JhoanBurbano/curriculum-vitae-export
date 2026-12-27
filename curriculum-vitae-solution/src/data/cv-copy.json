@@ -3186,22 +3186,22 @@
     }
   ],
   "education": [
-    "Systems Engineering — Universidad ICESI",
+    "Ingeniería de Sistemas — Universidad Icesi",
     "Full Stack Developer — Henry",
-    "Public Accounting (in progress) — UNAD"
+    "Contaduría Pública (en curso) — UNAD"
   ],
   "languages": [
     {
-      "name": "Spanish",
-      "level": "Native"
+      "name": "Español",
+      "level": "nativo"
     },
     {
-      "name": "English",
-      "level": "B2 Upper Intermediate, EF SET certified"
+      "name": "Inglés",
+      "level": "B2, certificado EF SET"
     },
     {
-      "name": "Portuguese",
-      "level": "B1 Intermediate"
+      "name": "Portugués",
+      "level": "B1"
     }
   ],
   "footerLinks": [
@@ -3219,7 +3219,7 @@
     }
   ],
   "cvPdf": {
-    "url": "/jhoan-burbano-cv.pdf"
+    "url": "/jhoan-burbano-cv-es.pdf"
   },
   "testimonials": [],
   "professionalSummaryEs": "AI Product Engineer con 8+ años construyendo software. Trabajo en la intersección de producto, ingeniería y AI: tomo un problema real, decido qué se construye y qué no, diseño la arquitectura, escribo el código y lo opero en producción. Mi base es fintech — pagos, checkout y flujos transaccionales —, lo que define cómo construyo también fuera de ella: asumiendo que los estados de fallo son parte del producto.",
@@ -3379,5 +3379,15 @@
       "question": "¿Y si no sé qué servicio necesito?",
       "answer": "Elige “No estoy seguro” en el formulario o agenda 30 min. En esa llamada decidimos qué tiene sentido construir primero y el rango."
     }
-  ]
+  ],
+  "cvDocument": {
+    "location": "Popayán, Colombia · UTC−5 · Remoto",
+    "summary": "AI Product Engineer con 8+ años llevando productos del problema a producción. Diseño y construyo sistemas de AI, pagos y apps mobile de punta a punta: del RFC y la arquitectura al release y su medición. Hoy en Cheaf, un marketplace con dinero real en tres países, y como jsburbano para clientes freelance: un POS offline-first que opera a diario en un restaurante y la acreditación con QR firmado de un campeonato nacional. Trabajo en español e inglés, en tu zona horaria.",
+    "selectedCases": [
+      "mesa-lista",
+      "tatami-pass",
+      "cheaf-marketplace-mobile",
+      "multi-agent-product-system"
+    ]
+  }
 }

@@ -3186,22 +3186,22 @@
     }
   ],
   "education": [
-    "Systems Engineering — Universidad ICESI",
+    "Systems Engineering — Universidad Icesi",
     "Full Stack Developer — Henry",
     "Public Accounting (in progress) — UNAD"
   ],
   "languages": [
     {
       "name": "Spanish",
-      "level": "Native"
+      "level": "native"
     },
     {
       "name": "English",
-      "level": "B2 Upper Intermediate, EF SET certified"
+      "level": "B2, EF SET certified"
     },
     {
       "name": "Portuguese",
-      "level": "B1 Intermediate"
+      "level": "B1"
     }
   ],
   "footerLinks": [
@@ -3379,5 +3379,15 @@
       "question": "What if I don't know which service I need?",
       "answer": "Choose “I'm not sure” in the form or book 30 minutes. On that call we decide what makes sense to build first and the range."
     }
-  ]
+  ],
+  "cvDocument": {
+    "location": "Popayán, Colombia · UTC−5 · Remote",
+    "summary": "AI Product Engineer with 8+ years taking products from problem to production. I design and build AI systems, payments and mobile apps end to end: from the RFC and architecture to the release and how it is measured. Currently at Cheaf, a marketplace moving real money in three countries, and as jsburbano for freelance clients: an offline-first POS in daily service at a restaurant and signed-QR accreditation for a national championship. I work in English and Spanish, in your time zone.",
+    "selectedCases": [
+      "mesa-lista",
+      "tatami-pass",
+      "cheaf-marketplace-mobile",
+      "multi-agent-product-system"
+    ]
+  }
 }
