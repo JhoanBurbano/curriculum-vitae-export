@@ -352,4 +352,16 @@ export interface CvCopy {
   languages: Array<{ name: string; level: string }>;
   /** PDF oficial (FAB Descargar en /cv); se añade nocache=timestamp en cliente */
   cvPdf: { url: string };
+  /**
+   * Contenido propio del CV descargable (/cv y su PDF). El resto sale de los
+   * mismos campos del sitio, así el CV se actualiza solo cuando cambia el sitio.
+   */
+  cvDocument?: {
+    /** Ubicación y modalidad para la línea de contacto. */
+    location: string;
+    /** Resumen de CV: más corto y con evidencia, en el idioma del archivo. */
+    summary: string;
+    /** Casos de /projects que van en "Resultados seleccionados", en orden. */
+    selectedCases: string[];
+  };
 }

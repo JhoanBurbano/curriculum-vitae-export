@@ -476,11 +476,25 @@ export const es = {
       "CV de Jhoan Burbano, AI Product Engineer: experiencia, capacidades y productos propios. Se lee en pantalla, se imprime y se descarga en PDF.",
     eyebrow: "Curriculum vitae",
     introSuffix:
-      " El CV está en inglés, para procesos de selección: puedes leerlo aquí abajo, imprimirlo o descargar el PDF.",
+      " Puedes leerlo aquí abajo, imprimirlo o descargarlo en PDF, en español o en inglés.",
     detailed: "Trayectoria detallada",
     cases: "Casos",
     print: "Imprimir",
     download: "Descargar PDF",
+    otherPdf: "PDF en inglés",
+    otherPdfUrl: "/jhoan-burbano-cv.pdf",
+    doc: {
+      summary: "Perfil",
+      selected: "Resultados seleccionados",
+      experience: "Experiencia",
+      independent: "Producto propio e I+D",
+      earlier: "Antes",
+      skills: "Capacidades y stack",
+      education: "Educación",
+      languages: "Idiomas",
+      viewCase: "Ver caso",
+      bookCall: "Agenda 30 min",
+    },
   },
 };
 
