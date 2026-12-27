@@ -267,3 +267,61 @@ body::after {
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
+
+/* Entradas de primer pintado (hero y página).
+ * Son CSS y no Framer Motion a propósito: una animación de Framer arranca al
+ * hidratar, así que el contenido se pintaba desplazado y saltaba cuando llegaba
+ * el JS (el hero "cortado" del primer ingreso). Una animación CSS arranca con el
+ * HTML, corre en el compositor y funciona sin JS. `--i` es el paso del
+ * escalonado (60 ms, igual que STAGGER). */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+@keyframes enter-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes enter-page {
+  from {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+.enter-up,
+.enter-pop {
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-out-expo);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.enter-up {
+  animation-name: enter-up;
+}
+.enter-pop {
+  animation-name: enter-pop;
+}
+.enter-page {
+  animation: enter-page var(--dur-fast) var(--ease-out-expo) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter-up,
+  .enter-pop,
+  .enter-page {
+    animation: none;
+  }
+}
+
+/* Mientras el aviso de cookies está abierto, el FAB "volver arriba" sube por
+ * encima de él en vez de quedar tapado. */
+body:has([data-consent-banner]) .back-to-top {
+  bottom: 11rem;
+}
+@media (min-width: 640px) {
+  body:has([data-consent-banner]) .back-to-top {
+    bottom: 12rem;
+  }
+}

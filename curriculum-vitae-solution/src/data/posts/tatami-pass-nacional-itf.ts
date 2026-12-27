@@ -4,7 +4,7 @@ export const tatamiPassNacionalItf: BlogPost = {
   "slug": "tatami-pass-nacional-itf",
   "title": "Tatami Pass: 309 credenciales con QR firmado en el Campeonato Nacional de Taekwon-Do ITF",
   "summary": "La acreditación de un nacional se hacía en papel y de memoria. En noviembre, en Popayán, cada puerta validó credenciales firmadas aunque no hubiera red.",
-  "date": "2026-12-27",
+  "date": "2026-11-25",
   "topics": [
     "producto"
   ],

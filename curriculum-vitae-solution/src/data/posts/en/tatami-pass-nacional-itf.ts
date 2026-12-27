@@ -4,7 +4,7 @@ export const tatamiPassNacionalItf: BlogPost = {
   "slug": "tatami-pass-nacional-itf",
   "title": "Tatami Pass: 309 signed-QR credentials at Colombia's national ITF Taekwon-Do championship",
   "summary": "Accreditation at a national championship used to be paper and memory. In November, in Popayán, every gate validated signed credentials even with no network.",
-  "date": "2026-12-27",
+  "date": "2026-11-25",
   "topics": [
     "producto"
   ],

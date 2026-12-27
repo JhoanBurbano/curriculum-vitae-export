@@ -4,7 +4,7 @@ export const estandaresAbiertosAgentes: BlogPost = {
   "slug": "estandares-abiertos-agentes",
   "title": "OpenAI, Microsoft, NVIDIA and Notion sign on to open agent standards",
   "summary": "A December 7 letter names four standards: MCP, AGENTS.md, Agent Skills and Agent Plugins. If you build with agents, it's a signal of where to bet.",
-  "date": "2026-12-27",
+  "date": "2026-12-17",
   "topics": [
     "agentic"
   ],

@@ -4,7 +4,7 @@ export const whatsappApiAsistentesIa: BlogPost = {
   "slug": "whatsapp-api-asistentes-ia",
   "title": "Meta removes general-purpose AI assistants from the WhatsApp Business API",
   "summary": "Since December 14, a general-purpose assistant can no longer run on the WhatsApp Business API. A customer-support bot still can.",
-  "date": "2026-12-27",
+  "date": "2026-12-26",
   "topics": [
     "agentic",
     "producto"

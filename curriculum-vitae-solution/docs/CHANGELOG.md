@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — Navegación, hero y tema
+
+- Las 8 notas nuevas del blog tienen fechas escalonadas entre octubre y diciembre, según cuándo pasó cada cosa.
+- El logo del nav sube al inicio cuando ya estás en la home.
+- Nuevo FAB "Volver arriba": aparece tras el primer pantallazo, sube por encima del aviso de cookies y en móvil queda sobre la barra fija.
+- Hero y entrada de página con animaciones CSS en vez de Framer Motion: arrancan con el HTML, no esperan a hidratar, así que ya no se ven cortadas ni saltan.
+- Cambiar de idioma en modo oscuro ya no pasa un segundo por el tema claro: el selector hace una carga completa porque `[lang]` es el layout raíz.
+
 ## 2026-12-27 — 8 notas nuevas en el blog
 
 - 4 noticias de la industria, cada una con fuentes: asistentes de IA fuera de la API de WhatsApp Business, el primer año de Bre-B, la carta por estándares abiertos de agentes y Expo SDK 58.

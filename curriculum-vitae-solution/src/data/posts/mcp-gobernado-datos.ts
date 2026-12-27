@@ -4,7 +4,7 @@ export const mcpGobernadoDatos: BlogPost = {
   "slug": "mcp-gobernado-datos",
   "title": "Un MCP propio para que los agentes consulten los datos de una empresa sin riesgos",
   "summary": "Cómo reemplacé un MCP de terceros sin versión fija por uno propio: login corporativo, solo lectura, datos enmascarados y registro por usuario.",
-  "date": "2026-12-27",
+  "date": "2026-12-12",
   "topics": [
     "agentic",
     "producto"

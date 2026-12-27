@@ -4,7 +4,7 @@ export const mcpGobernadoDatos: BlogPost = {
   "slug": "mcp-gobernado-datos",
   "title": "A company's own MCP so agents can query its data safely",
   "summary": "How I replaced an unpinned third-party MCP with an in-house one: corporate login, read-only, masked data and a per-user audit log.",
-  "date": "2026-12-27",
+  "date": "2026-12-12",
   "topics": [
     "agentic",
     "producto"

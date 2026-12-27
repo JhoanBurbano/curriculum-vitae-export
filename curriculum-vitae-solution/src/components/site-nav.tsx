@@ -72,7 +72,14 @@ export function SiteNav() {
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
           <Link
             href={localizePath(locale, "/")}
-            onClick={() => onNavigate("/")}
+            onClick={(e) => {
+              onNavigate("/");
+              // Ya en la home, Next no navega y el clic no hacía nada: sube al inicio.
+              if (pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0 });
+              }
+            }}
             className="group inline-flex items-center gap-2 rounded-lg outline-none ring-[var(--accent-ink)] ring-offset-2 ring-offset-[var(--bg)] focus-visible:ring-2"
           >
             <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/15 transition group-hover:ring-[var(--accent-ink)]/50 sm:h-10 sm:w-10">

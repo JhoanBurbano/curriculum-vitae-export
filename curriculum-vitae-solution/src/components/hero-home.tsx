@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { DUR_BASE, DUR_FAST, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
+import type { CSSProperties } from "react";
 
-/** Entrada escalonada del hero: mismos tiempos y curva que el resto del sitio. */
-const enter = (step: number, duration = DUR_FAST) => ({ delay: step * STAGGER, duration, ease: EASE_OUT_EXPO });
+/** Paso del escalonado de entrada (`.enter-up` en globals.css, 60 ms por paso). */
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
 import type { CvCopy } from "@/types/cv";
 import { HeroAsideAccent } from "@/components/hero-aside-accent";
 import { clarityEvent } from "@/lib/analytics/clarity";
@@ -46,39 +45,33 @@ export function HeroHome({ data }: { data: HeroHomeData }) {
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:grid-cols-[1.1fr_0.9fr] sm:items-center sm:gap-12 sm:px-6 sm:py-24">
         <div>
-          <motion.p
-            initial={{ y: 8 }}
-            animate={{ y: 0 }}
-            transition={enter(1)}
-            className="font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-label text-[var(--muted)]"
+          <p
+            style={step(0)}
+            className="enter-up font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-label text-[var(--muted)]"
           >
             <span className="text-[var(--accent-ink)]">{role}</span>
             <span aria-hidden> · </span>
             {h.nameLine1} {h.nameLine2}
-          </motion.p>
+          </p>
 
-          {/* El h1 es el LCP: entra solo con desplazamiento, nunca desde opacity 0,
-              para que se pinte con el HTML y no espere a hidratar. */}
-          <motion.h1
-            initial={{ y: 16 }}
-            animate={{ y: 0 }}
-            transition={enter(2, DUR_BASE)}
-            className="mt-4 text-balance font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.02] tracking-tight text-[var(--fg)] sm:text-5xl md:text-6xl"
+          {/* Entrada en CSS: arranca con el HTML, sin esperar a hidratar (es el LCP). */}
+          <h1
+            style={step(1)}
+            className="enter-up mt-4 text-balance font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.02] tracking-tight text-[var(--fg)] sm:text-5xl md:text-6xl"
           >
             {h.promise ?? role}
-          </motion.h1>
+          </h1>
 
           <p
-            className="mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg"
+            style={step(2)}
+            className="enter-up mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg"
           >
             {h.subtitle}
           </p>
 
-          <motion.div
-            initial={{ y: 8 }}
-            animate={{ y: 0 }}
-            transition={enter(4)}
-            className="mt-8 flex flex-wrap gap-3"
+          <div
+            style={step(3)}
+            className="enter-up mt-8 flex flex-wrap gap-3"
           >
             {/* La marca habla primero a clientes freelance (docs/BRAND.md): el CTA
                 principal es empezar un proyecto; los casos son la prueba. */}
@@ -96,22 +89,21 @@ export function HeroHome({ data }: { data: HeroHomeData }) {
             >
               {t.viewWork}
             </Link>
-          </motion.div>
+          </div>
 
           {h.proofLine && (
             <p
-              className="mt-6 text-xs font-semibold uppercase tracking-field text-[var(--muted)]"
+              style={step(4)}
+              className="enter-up mt-6 text-xs font-semibold uppercase tracking-field text-[var(--muted)]"
             >
               {h.proofLine}
             </p>
           )}
         </div>
 
-        <motion.div
-          initial={{ scale: 0.97 }}
-          animate={{ scale: 1 }}
-          transition={enter(3, DUR_BASE)}
-          className="relative mx-auto w-full max-w-sm"
+        <div
+          style={step(2)}
+          className="enter-pop relative mx-auto w-full max-w-sm"
         >
           <div className="relative aspect-square overflow-hidden rounded-3xl ring-1 ring-[var(--border)] ring-offset-4 ring-offset-[var(--bg)]">
             <Image
@@ -130,7 +122,7 @@ export function HeroHome({ data }: { data: HeroHomeData }) {
             professionalSummary={data.professionalSummary}
             projectCount={data.projectCount}
           />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

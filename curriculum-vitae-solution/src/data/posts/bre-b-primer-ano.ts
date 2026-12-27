@@ -4,7 +4,7 @@ export const breBPrimerAno: BlogPost = {
   "slug": "bre-b-primer-ano",
   "title": "Bre-B cumple un año: qué significa para un negocio que cobra en pesos",
   "summary": "Más de 36 millones de personas con llave y 245 entidades conectadas. Bre-B ya no es una novedad: es como paga tu cliente.",
-  "date": "2026-12-27",
+  "date": "2026-12-11",
   "topics": [
     "fintech",
     "producto"

@@ -4,7 +4,7 @@ export const whatsappApiAsistentesIa: BlogPost = {
   "slug": "whatsapp-api-asistentes-ia",
   "title": "Meta saca a los asistentes de IA generales de la API de WhatsApp Business",
   "summary": "Desde el 14 de diciembre, un asistente de propósito general ya no puede operar por la API de WhatsApp Business. Un bot de atención al cliente sí.",
-  "date": "2026-12-27",
+  "date": "2026-12-26",
   "topics": [
     "agentic",
     "producto"

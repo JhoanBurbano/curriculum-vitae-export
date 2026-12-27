@@ -1,20 +1,11 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { DUR_FAST, EASE_OUT_EXPO } from "@/lib/motion";
-
 /**
  * Entrada de página.
  *
- * Solo desplaza, no parte de `opacity: 0`: el HTML del servidor tiene que ser
- * visible tal cual llega. Antes toda la página salía con `opacity:0` inline y el
- * LCP esperaba a que hidratara React; sin JS (crawlers, lectores de AI, redes
- * lentas) se veía en blanco.
+ * CSS (`.enter-page` en globals.css), no Framer Motion: arranca con el HTML en
+ * vez de esperar a hidratar, así que la página no se pinta desplazada y luego
+ * salta. Solo desplaza, nunca parte de `opacity: 0`, para que el HTML del
+ * servidor sea visible tal cual llega (LCP, crawlers, sin JS).
  */
 export function PageMotion({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: DUR_FAST, ease: EASE_OUT_EXPO }}>
-      {children}
-    </motion.div>
-  );
+  return <div className="enter-page">{children}</div>;
 }

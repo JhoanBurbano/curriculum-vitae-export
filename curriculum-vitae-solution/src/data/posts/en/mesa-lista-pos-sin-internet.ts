@@ -4,7 +4,7 @@ export const mesaListaPosSinInternet: BlogPost = {
   "slug": "mesa-lista-pos-sin-internet",
   "title": "Mesa Lista: a restaurant POS that keeps selling without internet",
   "summary": "Since October it has run a lunch restaurant in Popayán, Colombia: 30 to 38 orders a day, tickets ready in 11 minutes and a till that balances to the peso.",
-  "date": "2026-12-27",
+  "date": "2026-11-04",
   "topics": [
     "producto",
     "fintech"

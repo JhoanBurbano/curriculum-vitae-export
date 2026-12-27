@@ -15,6 +15,7 @@ export const en: Dictionary = {
     closeMenu: "Close menu",
     navigation: "Navigation",
     homeAlt: "jsburbano — home",
+    backToTop: "Back to top",
     themeToggle: "Toggle theme",
     langSwitcher: "Language",
     switchTo: "View in {lang}",

@@ -4,7 +4,7 @@ export const mesaListaPosSinInternet: BlogPost = {
   "slug": "mesa-lista-pos-sin-internet",
   "title": "Mesa Lista: un POS para restaurantes que sigue vendiendo sin internet",
   "summary": "Desde octubre corre en un restaurante de almuerzo en Popayán: 30 a 38 pedidos por día, comanda en 11 minutos y caja cuadrada al peso.",
-  "date": "2026-12-27",
+  "date": "2026-11-04",
   "topics": [
     "producto",
     "fintech"
