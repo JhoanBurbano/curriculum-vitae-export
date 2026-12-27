@@ -387,6 +387,7 @@ export const es = {
       ios: "iOS",
       android: "Android",
       producto: "Producto",
+      fintech: "Fintech",
     },
   },
   post: {

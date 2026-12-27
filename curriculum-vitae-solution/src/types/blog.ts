@@ -13,7 +13,7 @@
  * nota lleve a quien la lee hacia algo que puede contratar.
  */
 
-export type BlogTopic = "agentic" | "mobile" | "ios" | "android" | "producto";
+export type BlogTopic = "agentic" | "mobile" | "ios" | "android" | "producto" | "fintech";
 
 export const TOPIC_LABELS: Record<BlogTopic, string> = {
   agentic: "Agentic",
@@ -21,6 +21,7 @@ export const TOPIC_LABELS: Record<BlogTopic, string> = {
   ios: "iOS",
   android: "Android",
   producto: "Producto",
+  fintech: "Fintech",
 };
 
 export type BlogBlock =
