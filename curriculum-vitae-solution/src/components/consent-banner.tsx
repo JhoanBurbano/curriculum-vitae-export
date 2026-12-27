@@ -21,6 +21,7 @@ export function ConsentBanner({ onChoose }: { onChoose: (v: Consent) => void }) 
   return (
     <div
       role="dialog"
+      data-consent-banner
       aria-live="polite"
       aria-label={t.consent.ariaLabel}
       className="no-print fixed inset-x-2 bottom-2 z-50 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-3 shadow-form backdrop-blur-md sm:inset-x-auto sm:bottom-4 sm:right-4 sm:max-w-sm sm:p-4"

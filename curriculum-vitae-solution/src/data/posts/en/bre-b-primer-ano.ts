@@ -4,7 +4,7 @@ export const breBPrimerAno: BlogPost = {
   "slug": "bre-b-primer-ano",
   "title": "Bre-B turns one: what it means for a business that charges in pesos",
   "summary": "Over 36 million people with a key and 245 connected institutions. Bre-B is no longer new: it's how your customer pays.",
-  "date": "2026-12-27",
+  "date": "2026-12-11",
   "topics": [
     "fintech",
     "producto"

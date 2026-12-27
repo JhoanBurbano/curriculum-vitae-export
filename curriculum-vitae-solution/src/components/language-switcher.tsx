@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { claritySetTag, clarityEvent } from "@/lib/analytics/clarity";
 import { fmt, localizePath, locales, type Locale } from "@/lib/i18n";
 import { useDictionary, useLocale, useUnlocalizedPathname } from "@/providers/locale-provider";
@@ -14,12 +13,16 @@ const NAMES: Record<Locale, string> = { es: "Español", en: "English" };
  * El `href` se calcula con la ruta (igual en servidor y cliente); al hacer clic se
  * le suma la query actual, para que `/request-service?service=…` no pierda el
  * servicio preseleccionado al cambiar de idioma.
+ *
+ * Es una navegación completa a propósito. `[lang]` es el layout raíz: cambiar de
+ * idioma con el router monta un `<html>` nuevo sin la clase `.dark`, y el sitio
+ * se veía claro hasta que next-themes la volvía a poner. Con una carga completa,
+ * el script de next-themes pone el tema antes del primer pintado.
  */
 export function LanguageSwitcher({ className = "", onSwitch }: { className?: string; onSwitch?: () => void }) {
   const locale = useLocale();
   const t = useDictionary();
   const path = useUnlocalizedPathname();
-  const router = useRouter();
 
   return (
     <div role="group" aria-label={t.nav.langSwitcher} className={`items-center text-xs font-semibold ${className}`}>
@@ -47,11 +50,8 @@ export function LanguageSwitcher({ className = "", onSwitch }: { className?: str
                   clarityEvent("lang_switched");
                   claritySetTag("lang", l);
                   onSwitch?.();
-                  const search = window.location.search;
-                  if (search) {
-                    e.preventDefault();
-                    router.push(`${href}${search}`);
-                  }
+                  e.preventDefault();
+                  window.location.assign(`${href}${window.location.search}${window.location.hash}`);
                 }}
                 className="inline-flex min-h-10 min-w-8 items-center justify-center px-1 text-[var(--muted)] transition hover:text-[var(--accent-ink)]"
               >

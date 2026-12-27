@@ -9,12 +9,12 @@
  * tokens que solo aplican a este componente. Ver el design system JSB, guidelines/hero.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DUR_BASE, DUR_FAST, DUR_SHORT, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
 
-/** El chip entra después del hero (6 pasos del escalonado). */
-const CHIP_ENTER = { delay: 6 * STAGGER, duration: DUR_FAST, ease: EASE_OUT_EXPO };
+/** El chip entra después del hero (paso 5 del escalonado, `.enter-pop` en CSS: no espera a hidratar). */
+const CHIP_STEP = { "--i": 5 } as CSSProperties;
 import type { HeroAsideConfig } from "@/types/cv";
 import { fmt } from "@/lib/i18n";
 import { useDictionary } from "@/providers/locale-provider";
@@ -33,7 +33,7 @@ function parseExperienceYears(summary: string): number {
  * sombra profunda. Un poco más ancho para líneas tipo "Fintech & pagos".
  */
 const shellClass =
-  "absolute -bottom-4 -right-4 z-10 hidden min-h-[7rem] w-[7.35rem] max-w-[9.5rem] flex-col items-center justify-center gap-1 rounded-2xl px-2.5 py-2 text-center sm:flex " +
+  "enter-pop absolute -bottom-4 -right-4 z-10 hidden min-h-[7rem] w-[7.35rem] max-w-[9.5rem] flex-col items-center justify-center gap-1 rounded-2xl px-2.5 py-2 text-center sm:flex " +
   "border border-[var(--accent-ink)]/40 bg-[var(--surface)] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.22)] dark:border-[var(--accent)] " +
   "dark:bg-[radial-gradient(ellipse_95%_80%_at_50%_-35%,rgba(74,222,128,0.2),transparent_52%),linear-gradient(168deg,#0f2418_0%,#060a07_52%,#020302_100%)] " +
   "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.07),inset_0_-18px_28px_rgba(0,0,0,0.42),0_0_0_1px_rgba(204,255,0,0.1),0_14px_40px_rgba(0,0,0,0.55),0_0_36px_-8px_rgba(204,255,0,0.18)]";
@@ -67,9 +67,7 @@ function YearsBlock({ professionalSummary }: { professionalSummary: string }) {
 
   return (
     <motion.aside
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={CHIP_ENTER}
+      style={CHIP_STEP}
       aria-label={fmt(t.yearsAria, { n: target })}
       className={shellClass}
     >
@@ -86,9 +84,7 @@ function YearsBlock({ professionalSummary }: { professionalSummary: string }) {
 function StatBlock({ primary, secondary }: { primary: string; secondary: string }) {
   return (
     <motion.aside
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={CHIP_ENTER}
+      style={CHIP_STEP}
       aria-label={`${primary}, ${secondary}`}
       className={shellClass}
     >
@@ -119,9 +115,7 @@ function RotateBlock({ lines, intervalMs }: { lines: string[]; intervalMs: numbe
 
   return (
     <motion.aside
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={CHIP_ENTER}
+      style={CHIP_STEP}
       aria-live="polite"
       aria-label={line}
       className={shellClass}
@@ -179,9 +173,7 @@ function ProjectsBlock({ count }: { count: number }) {
 
   return (
     <motion.aside
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={CHIP_ENTER}
+      style={CHIP_STEP}
       aria-label={fmt(t.projectsAria, { n: count })}
       className={shellClass}
     >

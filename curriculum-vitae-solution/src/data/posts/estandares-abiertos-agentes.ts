@@ -4,7 +4,7 @@ export const estandaresAbiertosAgentes: BlogPost = {
   "slug": "estandares-abiertos-agentes",
   "title": "OpenAI, Microsoft, NVIDIA y Notion firman por estándares abiertos de agentes",
   "summary": "Una carta del 7 de diciembre nombra cuatro estándares: MCP, AGENTS.md, Agent Skills y Agent Plugins. Para quien construye con agentes, es una señal de dónde apostar.",
-  "date": "2026-12-27",
+  "date": "2026-12-17",
   "topics": [
     "agentic"
   ],

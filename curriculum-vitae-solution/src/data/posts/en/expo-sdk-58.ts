@@ -4,7 +4,7 @@ export const expoSdk58: BlogPost = {
   "slug": "expo-sdk-58",
   "title": "Expo SDK 58: React Native 0.88, iOS 27 and a stable Expo Router",
   "summary": "Expo SDK 58 jumps from React Native 0.86 to 0.88, is built for iOS 27 and takes Expo Router's loaders, SSR and middleware out of experimental.",
-  "date": "2026-12-27",
+  "date": "2026-10-21",
   "topics": [
     "mobile",
     "ios",
