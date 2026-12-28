@@ -185,6 +185,14 @@ const covers = {
       ["phone-home.png", "phone-practica.png", "phone-logros.png"],
       [72, 16],
     ),
+  // En vivo y sin cuenta (capture-local.mjs zari): la portada en el portátil y la app en el celular.
+  zari: () =>
+    app(
+      "zari",
+      ["desktop-portada.png"],
+      ["phone-hoy.png", "phone-receta.png", "phone-mercado.png", "phone-despensa.png"],
+      [72, 16],
+    ),
   "supportmind-ai": () =>
     app(
       "supportmind-ai",

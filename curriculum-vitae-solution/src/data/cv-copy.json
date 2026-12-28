@@ -2268,6 +2268,140 @@
         ]
       },
       {
+        "slug": "zari",
+        "title": "Zari — qué comer y cómo moverte hoy",
+        "description": "Asistente de cocina y movimiento para el celular: propone un plato con lo que tienes en casa y una rutina corta, sin cuenta y sin culpa. Funciona sin internet y tu diario se queda en tu teléfono.",
+        "overview": "Zari es una app que se instala desde el navegador y arma tu día: comidas con recetas latinas hechas con lo que hay en tu cocina, una actividad corta, la lista del mercado para 7 o 15 días y un diario. La guía Zari, una zarigüeya pícara que celebra cada paso que confirmas.",
+        "detailParagraphs": [
+          "Las apps de dieta suelen pedir cuenta, contar calorías y convertir un día sin abrir la app en un fracaso. Zari hace lo contrario: tú decides y confirmas, comer, descansar o cambiar de plan no es fallar, y nada sale de tu teléfono.",
+          "Habla como la gente: arepa, pericos, sudado, cebolla larga, plátano maduro. La despensa entiende listas como «2 papas y cebolla larga», y el mercado sale con cantidades aproximadas para cocinar.",
+          "La versión 4.4 partió de auditar la 4.3 en UX, UI, producto y marketing. De ahí salieron la portada, el posicionamiento sin promesa clínica, la política de privacidad y el despliegue en producción."
+        ],
+        "context": "Producto propio (2026), en producción en zari-pearl.vercel.app. Aún no recoge datos de uso, así que no hay cifras de usuarios ni resultados.",
+        "problem": "Saber qué cocinar con lo que hay en casa y encontrar un momento para moverse sin que se vuelva otra obligación que hace sentir culpa.",
+        "users": [
+          "Personas que empiezan a cuidar cómo comen y se mueven.",
+          "Quien cocina con lo que tiene y hace mercado cada semana o cada quince días."
+        ],
+        "constraints": [
+          "Sin cuenta ni servidor: todo vive en el teléfono.",
+          "Funciona sin internet y se instala desde el navegador.",
+          "Sin promesa clínica y sin premiar dejar de comer.",
+          "Respetar el arte original de Zari: no se redibuja."
+        ],
+        "role": "AI Product Engineer · auditoría, producto, diseño e implementación",
+        "productApproach": "Audité la versión 4.3 en UX, UI, producto y marketing, prioricé los hallazgos y diseñé e implementé la 4.4 sobre esa base: una sola tarea clara por momento del día, la portada y el posicionamiento, y la puesta en producción con QA.",
+        "productDecisions": [
+          "Sin cuenta: el diario se queda en el teléfono.",
+          "Posicionamiento sin promesa clínica: comer variado y moverse, no bajar de peso a toda costa.",
+          "Lenguaje cotidiano y recetas latinas en lugar de calorías.",
+          "La mascota anima con los cuadros de su propio arte, sin redibujarla."
+        ],
+        "architecture": "PWA en HTML, CSS y JavaScript, sin framework ni paso de build. Zari se anima en Canvas 2D con cuadros WebP de su hoja de arte. Un Service Worker la deja funcionar sin internet y los datos se guardan en localStorage. La portada y la app se publican en Vercel.",
+        "architectureDiagram": {
+          "title": "Todo en el teléfono",
+          "caption": "Sin cuenta ni servidor: la app funciona sin internet y los datos no salen del dispositivo.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Portada",
+                  "note": "SEO · privacidad"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "App instalable",
+                  "note": "HTML · CSS · JS sin build"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Service Worker",
+                  "note": "funciona sin internet"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "localStorage",
+                  "note": "diario y despensa en el teléfono"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Auditoría y desarrollo con agentes: hallazgos documentados, prioridades explícitas y QA en producción con Lighthouse antes de publicar.",
+        "challenges": [
+          "Que la siguiente tarea tenga sentido según la hora del día.",
+          "Un posicionamiento honesto: ayudar sin prometer resultados de salud.",
+          "Animar a la mascota con su arte original y mantener la app liviana."
+        ],
+        "outcomes": [
+          "En producción como PWA instalable, sin cuenta y sin internet.",
+          "Lighthouse en móvil en producción: rendimiento 97–98, accesibilidad 100 y SEO 100.",
+          "Portada, política de privacidad y SEO listos para lanzar."
+        ],
+        "lessons": [
+          "En salud, el tono importa tanto como la funcionalidad: la culpa hace que la gente abandone.",
+          "Auditar antes de construir ahorra rediseños: la 4.4 salió de los hallazgos de la 4.3."
+        ],
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "PWA",
+          "Canvas 2D",
+          "Service Worker",
+          "Vercel"
+        ],
+        "year": "2026",
+        "highlight": "Cocina y movimiento",
+        "category": "Product",
+        "tier": 2,
+        "spotlight": false,
+        "webUrl": "https://zari-pearl.vercel.app",
+        "cover": {
+          "src": "/projects/zari/cover-73bbfe9a.webp",
+          "alt": "Portada de Zari en el portátil y la pantalla Hoy de la app en el celular, con Zari y la siguiente comida del día",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/zari/cover-73bbfe9a.mp4",
+          "videoSmall": "/projects/zari/cover-73bbfe9a-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/zari/shot-portada-77958071.webp",
+            "alt": "Portada de Zari: qué comer y cómo moverte hoy, con lo que tienes en casa",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/zari/shot-hoy-57df61f4.webp",
+            "alt": "Hoy: la siguiente comida del día con Zari y las acciones para prepararla, comerla, cambiarla o posponerla",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/zari/shot-receta-81c7a796.webp",
+            "alt": "Receta con porciones y pasos, hecha con lo que hay en la despensa",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/zari/shot-mercado-4d45ce56.webp",
+            "alt": "Lista del mercado para 7 o 15 días con cantidades aproximadas",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
+      },
+      {
         "slug": "supportmind-ai",
         "title": "SupportMind AI — copiloto de soporte",
         "description": "Clasifica tickets, busca en la base de conocimiento y propone una respuesta con sus fuentes. Una persona aprueba, edita o rechaza cada sugerencia.",

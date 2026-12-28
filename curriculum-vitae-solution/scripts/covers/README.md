@@ -20,6 +20,7 @@ node scripts/covers/gallery.mjs [slug…]   # 3. galería → public/projects/<s
 
 - **Chispa:** en vivo, con un perfil ficticio («Luna») inyectado en `localStorage`. No tiene cuentas ni servidor.
 - **SupportMind AI** (`supportmind-ai`): `make demo` y `make dev-api` en `apps/supportmind`, y la web con `npm run dev --workspace=apps/web -- -p 3310`. Sin clave de OpenAI basta: el seed trae análisis de ejemplo y datos `@example.com`.
+- **Zari:** en vivo en `https://zari-pearl.vercel.app`, sin cuenta: se salta la configuración inicial y se captura el plan por defecto.
 - **Explorador:** `npm run mvp` en `apps/edtech` (Postgres en Docker, web en `:3001`). Crea en local una cuenta de prueba con un explorador ficticio y pásala como `EXPLORADOR_LOGIN=correo:clave`.
 
 **Recreaciones ilustrativas con `mockups.mjs`** (pantallas en HTML/CSS, sin la UI real): los casos de Cheaf, el checkout BNPL, QR Orders (no tiene build público) y el sistema multi-agente.

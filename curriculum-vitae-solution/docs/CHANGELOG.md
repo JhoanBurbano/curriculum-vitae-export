@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — Caso Zari
+
+- **Nuevo caso «Zari — qué comer y cómo moverte hoy»** en `/projects/zari` y `/en/projects/zari`, después de Chispa. App de cocina y movimiento instalable desde el navegador, en producción en zari-pearl.vercel.app.
+- **Portada en video y galería** con capturas reales de producción (portada en el portátil; Hoy, receta, mercado y despensa en el celular), sin cuenta ni datos de nadie. Nueva entrada `zari` en `capture-local.mjs`, `render.mjs` y `gallery.mjs`.
+- **Sin cifras inventadas:** la app aún no mide uso, así que el caso solo cita lo verificable (Lighthouse en móvil: rendimiento 97–98, accesibilidad 100, SEO 100). El repositorio es privado y no se enlaza. El arte de Zari se usa solo para mostrar el proyecto.
+
 ## 2026-12-27 — Navegación, hero y tema
 
 - Las 8 notas nuevas del blog tienen fechas escalonadas entre octubre y diciembre, según cuándo pasó cada cosa.
