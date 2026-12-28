@@ -2268,6 +2268,140 @@
         ]
       },
       {
+        "slug": "zari",
+        "title": "Zari — what to eat and how to move today",
+        "description": "A cooking and movement assistant for your phone: it suggests a dish with what you have at home and a short routine, no account and no guilt. It works offline and your journal stays on your phone.",
+        "overview": "Zari is an app you install from the browser that plans your day: meals with Latin American recipes made from what's in your kitchen, a short activity, a grocery list for 7 or 15 days, and a journal. It's guided by Zari, a cheeky opossum who celebrates every step you confirm.",
+        "detailParagraphs": [
+          "Diet apps usually ask for an account, count calories and turn a day without opening the app into a failure. Zari does the opposite: you decide and confirm, eating, resting or changing plans isn't failing, and nothing leaves your phone.",
+          "It speaks the way people do: arepa, pericos, sudado, green onion, ripe plantain. The pantry understands lists like \"2 potatoes and green onion\", and the grocery list comes with approximate amounts for cooking.",
+          "Version 4.4 started with a UX, UI, product and marketing audit of 4.3. That produced the landing page, a positioning with no clinical promise, the privacy policy and the production launch."
+        ],
+        "context": "My own product (2026), live at zari.jsburbano.dev. It doesn't collect usage data yet, so there are no user or outcome figures.",
+        "problem": "Knowing what to cook with what's at home and finding time to move without it becoming one more guilt-inducing obligation.",
+        "users": [
+          "People starting to look after how they eat and move.",
+          "Anyone who cooks with what they have and shops weekly or every two weeks."
+        ],
+        "constraints": [
+          "No account or server: everything lives on the phone.",
+          "Works offline and installs from the browser.",
+          "No clinical promise and no rewards for skipping meals.",
+          "Respect Zari's original art: it is never redrawn."
+        ],
+        "role": "AI Product Engineer · audit, product, design and implementation",
+        "productApproach": "I audited version 4.3 across UX, UI, product and marketing, prioritized the findings, and designed and built 4.4 on that basis: one clear task for each moment of the day, the landing page and positioning, and the production launch with QA.",
+        "productDecisions": [
+          "No account: the journal stays on the phone.",
+          "No clinical promise: eat varied and move, not lose weight at any cost.",
+          "Everyday language and Latin American recipes instead of calories.",
+          "The mascot is animated with frames of its own art, never redrawn."
+        ],
+        "architecture": "A PWA in HTML, CSS and JavaScript, with no framework or build step. Zari is animated in Canvas 2D with WebP frames from its art sheet. A Service Worker lets it work offline and data is stored in localStorage. The landing page and the app are deployed on Vercel.",
+        "architectureDiagram": {
+          "title": "Everything on the phone",
+          "caption": "No account or server: the app works offline and data never leaves the device.",
+          "levels": [
+            {
+              "nodes": [
+                {
+                  "label": "Landing page",
+                  "note": "SEO · privacy"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Installable app",
+                  "note": "HTML · CSS · JS, no build"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "Service Worker",
+                  "note": "works offline"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "label": "localStorage",
+                  "note": "journal and pantry on the phone"
+                }
+              ]
+            }
+          ]
+        },
+        "aiLeverage": "Agent-assisted audit and development: documented findings, explicit priorities and production QA with Lighthouse before launch.",
+        "challenges": [
+          "Making the next task fit the time of day.",
+          "An honest positioning: helping without promising health outcomes.",
+          "Animating the mascot with its original art while keeping the app light."
+        ],
+        "outcomes": [
+          "Live as an installable PWA, with no account and offline support.",
+          "Mobile Lighthouse in production: performance 97–98, accessibility 100 and SEO 100.",
+          "Landing page, privacy policy and SEO ready for launch."
+        ],
+        "lessons": [
+          "In health, tone matters as much as features: guilt makes people quit.",
+          "Auditing before building saves redesigns: 4.4 came out of 4.3's findings."
+        ],
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "PWA",
+          "Canvas 2D",
+          "Service Worker",
+          "Vercel"
+        ],
+        "year": "2026",
+        "highlight": "Cooking and movement",
+        "category": "Product",
+        "tier": 2,
+        "spotlight": false,
+        "webUrl": "https://zari.jsburbano.dev",
+        "cover": {
+          "src": "/projects/zari/cover-73bbfe9a.webp",
+          "alt": "Zari's landing page on a laptop and the app's Today screen on a phone, with Zari and the day's next meal",
+          "width": 2560,
+          "height": 1600,
+          "video": "/projects/zari/cover-73bbfe9a.mp4",
+          "videoSmall": "/projects/zari/cover-73bbfe9a-sm.mp4"
+        },
+        "gallery": [
+          {
+            "src": "/projects/zari/shot-portada-77958071.webp",
+            "alt": "Zari's landing page: what to eat and how to move today, with what you have at home",
+            "width": 2400,
+            "height": 1500
+          },
+          {
+            "src": "/projects/zari/shot-hoy-57df61f4.webp",
+            "alt": "Today: the next meal with Zari and actions to cook it, mark it eaten, swap it or snooze it",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/zari/shot-receta-81c7a796.webp",
+            "alt": "A recipe with portions and steps, made from what's in the pantry",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "src": "/projects/zari/shot-mercado-4d45ce56.webp",
+            "alt": "Grocery list for 7 or 15 days with approximate amounts",
+            "width": 1170,
+            "height": 2532
+          }
+        ]
+      },
+      {
         "slug": "supportmind-ai",
         "title": "SupportMind AI — support copilot",
         "description": "Classifies tickets, searches the knowledge base and proposes a reply with its sources. A person approves, edits or rejects every suggestion.",

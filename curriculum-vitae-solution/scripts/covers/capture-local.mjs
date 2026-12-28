@@ -62,6 +62,17 @@ const APPS = {
       ["phone-logros", "phone", "/logros"],
     ],
   },
+  // Zari: en vivo y sin cuenta; los datos viven en el navegador de la captura. Se salta la configuración inicial.
+  zari: {
+    base: "https://zari.jsburbano.dev",
+    shots: [
+      ["desktop-portada", "desktop", "/"],
+      ["phone-hoy", "phone", "/app/", (p) => zariSkip(p)],
+      ["phone-receta", "phone", "/app/", async (p) => { await zariSkip(p); await p.getByRole("button", { name: "Preparar" }).first().click(); }],
+      ["phone-mercado", "phone", "/app/", async (p) => { await zariSkip(p); await p.getByRole("button", { name: "Mercado" }).click(); }],
+      ["phone-despensa", "phone", "/app/", async (p) => { await zariSkip(p); await p.getByRole("button", { name: "Despensa" }).click(); }],
+    ],
+  },
   // Explorador: `npm run mvp` en apps/edtech (Postgres en Docker), web en :3001, cuenta de prueba local.
   explorador: {
     base: "http://localhost:3001",
@@ -83,6 +94,13 @@ const APPS = {
     ],
   },
 };
+
+/** Zari arranca con la bienvenida: se salta para mostrar el día con su plan por defecto. */
+async function zariSkip(page) {
+  const skip = page.getByRole("button", { name: "Saltar configuración" });
+  if (await skip.isVisible().catch(() => false)) await skip.click();
+  await page.waitForTimeout(800);
+}
 
 /** Perfil ficticio de Chispa: el producto guarda todo en localStorage, no hay cuentas ni servidor. */
 const CHISPA_STATE = (() => {

@@ -111,6 +111,13 @@ const APPS = {
     ["desktop-familia.png", "familia", "Panel familiar con el avance y temas para conversar en la semana", "Family panel with progress and topics to talk about this week"],
     ["phone-practica.png", "celular", "La misma lección en el celular", "The same lesson on a phone"],
   ],
+  // En vivo, sin cuenta: el plan por defecto de la app, sin datos de nadie.
+  zari: [
+    ["desktop-portada.png", "portada", "Portada de Zari: qué comer y cómo moverte hoy, con lo que tienes en casa", "Zari's landing page: what to eat and how to move today, with what you have at home"],
+    ["phone-hoy.png", "hoy", "Hoy: la siguiente comida del día con Zari y las acciones para prepararla, comerla, cambiarla o posponerla", "Today: the next meal with Zari and actions to cook it, mark it eaten, swap it or snooze it"],
+    ["phone-receta.png", "receta", "Receta con porciones y pasos, hecha con lo que hay en la despensa", "A recipe with portions and steps, made from what's in the pantry"],
+    ["phone-mercado.png", "mercado", "Lista del mercado para 7 o 15 días con cantidades aproximadas", "Grocery list for 7 or 15 days with approximate amounts"],
+  ],
   // Seed del propio repo: tickets y clientes ficticios (@example.com).
   "supportmind-ai": [
     ["desktop-ticket.png", "analisis", "Análisis de un ticket: categoría, respuesta sugerida, confianza, fuentes y aprobación humana (datos ficticios)", "Ticket analysis: category, suggested reply, confidence, sources and human approval (fictional data)"],
