@@ -64,7 +64,7 @@ const APPS = {
   },
   // Zari: en vivo y sin cuenta; los datos viven en el navegador de la captura. Se salta la configuración inicial.
   zari: {
-    base: "https://zari-pearl.vercel.app",
+    base: "https://zari.jsburbano.dev",
     shots: [
       ["desktop-portada", "desktop", "/"],
       ["phone-hoy", "phone", "/app/", (p) => zariSkip(p)],

@@ -2277,7 +2277,7 @@
           "Habla como la gente: arepa, pericos, sudado, cebolla larga, plátano maduro. La despensa entiende listas como «2 papas y cebolla larga», y el mercado sale con cantidades aproximadas para cocinar.",
           "La versión 4.4 partió de auditar la 4.3 en UX, UI, producto y marketing. De ahí salieron la portada, el posicionamiento sin promesa clínica, la política de privacidad y el despliegue en producción."
         ],
-        "context": "Producto propio (2026), en producción en zari-pearl.vercel.app. Aún no recoge datos de uso, así que no hay cifras de usuarios ni resultados.",
+        "context": "Producto propio (2026), en producción en zari.jsburbano.dev. Aún no recoge datos de uso, así que no hay cifras de usuarios ni resultados.",
         "problem": "Saber qué cocinar con lo que hay en casa y encontrar un momento para moverse sin que se vuelva otra obligación que hace sentir culpa.",
         "users": [
           "Personas que empiezan a cuidar cómo comen y se mueven.",
@@ -2365,7 +2365,7 @@
         "category": "Product",
         "tier": 2,
         "spotlight": false,
-        "webUrl": "https://zari-pearl.vercel.app",
+        "webUrl": "https://zari.jsburbano.dev",
         "cover": {
           "src": "/projects/zari/cover-73bbfe9a.webp",
           "alt": "Portada de Zari en el portátil y la pantalla Hoy de la app en el celular, con Zari y la siguiente comida del día",

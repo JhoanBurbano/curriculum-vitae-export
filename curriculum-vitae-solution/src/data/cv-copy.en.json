@@ -2277,7 +2277,7 @@
           "It speaks the way people do: arepa, pericos, sudado, green onion, ripe plantain. The pantry understands lists like \"2 potatoes and green onion\", and the grocery list comes with approximate amounts for cooking.",
           "Version 4.4 started with a UX, UI, product and marketing audit of 4.3. That produced the landing page, a positioning with no clinical promise, the privacy policy and the production launch."
         ],
-        "context": "My own product (2026), live at zari-pearl.vercel.app. It doesn't collect usage data yet, so there are no user or outcome figures.",
+        "context": "My own product (2026), live at zari.jsburbano.dev. It doesn't collect usage data yet, so there are no user or outcome figures.",
         "problem": "Knowing what to cook with what's at home and finding time to move without it becoming one more guilt-inducing obligation.",
         "users": [
           "People starting to look after how they eat and move.",
@@ -2365,7 +2365,7 @@
         "category": "Product",
         "tier": 2,
         "spotlight": false,
-        "webUrl": "https://zari-pearl.vercel.app",
+        "webUrl": "https://zari.jsburbano.dev",
         "cover": {
           "src": "/projects/zari/cover-73bbfe9a.webp",
           "alt": "Zari's landing page on a laptop and the app's Today screen on a phone, with Zari and the day's next meal",
