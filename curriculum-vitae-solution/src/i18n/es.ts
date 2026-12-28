@@ -21,6 +21,8 @@ export const es = {
     navigation: "Navegación",
     homeAlt: "jsburbano — inicio",
     backToTop: "Volver arriba",
+    soundOn: "Activar sonidos",
+    soundOff: "Silenciar sonidos",
     themeToggle: "Cambiar tema",
     langSwitcher: "Idioma",
     switchTo: "Ver en {lang}",

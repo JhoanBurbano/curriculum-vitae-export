@@ -14,6 +14,7 @@ import { JsonLdPerson } from "@/components/json-ld";
 import { getCv, getSiteUrl } from "@/lib/cv";
 import { assertLocale, getDictionary, localeAlternates, locales, ogLocales, localizePath } from "@/lib/i18n";
 import { LocaleProvider } from "@/providers/locale-provider";
+import { UiSounds } from "@/components/ui-sounds";
 
 type LayoutParams = { params: Promise<{ lang: string }> };
 
@@ -92,6 +93,8 @@ export default async function RootLayout({
                 </ViewTransition>
                 <SiteFooter lang={lang} />
                 <BackToTop />
+                {/* Sonidos de interfaz: un solo listener de clics (ver lib/sound.ts). */}
+                <UiSounds />
                 {/* Los botones de agenda abren Cal.com en un modal dentro del sitio. */}
                 <CalEmbed />
               </ClarityProvider>

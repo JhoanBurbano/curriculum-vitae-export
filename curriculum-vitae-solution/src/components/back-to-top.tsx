@@ -27,6 +27,7 @@ export function BackToTop() {
       title={t.backToTop}
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
+      data-sound="rise"
       onClick={() => {
         clarityEvent("back_to_top_clicked");
         window.scrollTo({ top: 0 });

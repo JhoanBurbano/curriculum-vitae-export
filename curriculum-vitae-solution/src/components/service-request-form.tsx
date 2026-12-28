@@ -10,6 +10,7 @@ import { Message } from "@/components/ui/message";
 import { Honeypot } from "@/components/ui/honeypot";
 import type { Dictionary } from "@/lib/i18n";
 import { useDictionary, useLocale } from "@/providers/locale-provider";
+import { playSound } from "@/lib/sound";
 
 const initial = { name: "", email: "", company: "", budget: "", timeline: "", message: "", source: "" };
 
@@ -140,6 +141,7 @@ export function ServiceRequestForm({
         setStatus("idle");
         const first = Object.keys(errs)[0];
         if (first) document.getElementById(first)?.focus();
+        playSound("error");
         clarityEvent("service_request_invalid");
         return;
       }
@@ -153,6 +155,7 @@ export function ServiceRequestForm({
         );
         // Nunca dejar caer la solicitud: se ofrece el mismo contenido por correo.
         setFallbackHref(buildMailto({ ...form, serviceLabel: selected?.title ?? serviceId, contactEmail }, t.mailto));
+        playSound("error");
         clarityEvent("service_request_error");
         claritySetTag("service_request_last_error", String(res.status));
         clarityUpgrade("service_request_http_error");
@@ -160,6 +163,7 @@ export function ServiceRequestForm({
       }
       setStatus("ok");
       setForm(initial);
+      playSound("success");
       clarityEvent("service_request_success");
       // Nombre canónico del plan (§41): el embudo se mide con este.
       clarityEvent("contact_submitted");
@@ -168,6 +172,7 @@ export function ServiceRequestForm({
       setStatus("err");
       setErrMsg(t.networkError);
       setFallbackHref(buildMailto({ ...form, serviceLabel: selected?.title ?? serviceId, contactEmail }, t.mailto));
+      playSound("error");
       clarityEvent("service_request_error");
       clarityUpgrade("service_request_network_error");
     }
@@ -212,6 +217,7 @@ export function ServiceRequestForm({
       onFocusCapture={markStarted}
       onInvalidCapture={(e) => {
         const name = (e.target as HTMLInputElement).name;
+        playSound("error");
         clarityEvent("service_request_invalid");
         if (name) claritySetTag("invalid_field", name);
       }}
@@ -434,6 +440,7 @@ export function ServiceRequestForm({
           </p>
           <button
             type="submit"
+            data-sound="none"
             disabled={status === "loading"}
             className="inline-flex min-w-[200px] items-center justify-center rounded-full bg-[var(--accent)] px-8 py-3.5 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110 disabled:opacity-60 sm:ml-auto"
           >

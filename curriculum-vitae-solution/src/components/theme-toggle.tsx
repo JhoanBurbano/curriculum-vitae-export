@@ -4,6 +4,7 @@ import { useTheme } from "next-themes";
 import { clarityEvent } from "@/lib/analytics/clarity";
 import { IconButton } from "@/components/ui/icon-button";
 import { useDictionary } from "@/providers/locale-provider";
+import { playSound } from "@/lib/sound";
 
 /**
  * Toggle de tema.
@@ -22,8 +23,11 @@ export function ThemeToggle() {
   return (
     <IconButton
       label={t.nav.themeToggle}
+      data-sound="none"
       onClick={() => {
         clarityEvent("theme_toggle");
+        // Sube al pasar a claro, baja al pasar a oscuro.
+        playSound(resolvedTheme === "dark" ? "toggle-on" : "toggle-off");
         setTheme(resolvedTheme === "dark" ? "light" : "dark");
       }}
     >

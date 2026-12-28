@@ -16,6 +16,8 @@ export const en: Dictionary = {
     navigation: "Navigation",
     homeAlt: "jsburbano — home",
     backToTop: "Back to top",
+    soundOn: "Turn sounds on",
+    soundOff: "Mute sounds",
     themeToggle: "Toggle theme",
     langSwitcher: "Language",
     switchTo: "View in {lang}",

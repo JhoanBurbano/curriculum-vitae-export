@@ -1,6 +1,7 @@
 "use client";
 
 import { trackEvent } from "@/lib/analytics/clarity";
+import { playSound } from "@/lib/sound";
 
 /**
  * FAQ con `<details>`: funciona sin JS y se lee completa en el HTML (lo que
@@ -15,10 +16,12 @@ export function FaqList({ items }: { items: Array<{ id: string; question: string
           <details
             className="group"
             onToggle={(e) => {
-              if ((e.currentTarget as HTMLDetailsElement).open) trackEvent("faq_opened", { faq_id: q.id });
+              const open = (e.currentTarget as HTMLDetailsElement).open;
+              playSound(open ? "open" : "close");
+              if (open) trackEvent("faq_opened", { faq_id: q.id });
             }}
           >
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-semibold [&::-webkit-details-marker]:hidden">
+            <summary data-sound="none" className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-semibold [&::-webkit-details-marker]:hidden">
               {q.question}
               <span aria-hidden className="shrink-0 text-xl leading-none text-[var(--accent-ink)] transition group-open:rotate-45">
                 +

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — Sonidos de interfaz
+
+- **Sonidos sutiles** que acompañan lo que hace la persona: un toque suave en enlaces y botones, dos notas al cambiar el tema (suben a claro, bajan a oscuro), un barrido al abrir y cerrar la FAQ y el menú móvil, un arpegio corto al enviar bien un formulario, dos notas graves cuando hay un error y un barrido ascendente en "volver arriba".
+- **Sin archivos de audio:** se sintetizan con Web Audio en `src/lib/sound.ts` (menos de 200 ms cada uno, volumen bajo). Solo suenan tras una acción; nunca al cargar, al hacer scroll ni con la pestaña oculta.
+- **Botón para silenciar** en el nav (escritorio y móvil), en español e inglés. La preferencia queda en `localStorage` (`jsb.sound`) y se mide con los eventos `sound_muted` y `sound_enabled`.
+- Un solo listener global (`UiSounds`); un elemento pide otro sonido con `data-sound="…"` o ninguno con `data-sound="none"`. 3 tests nuevos en `src/__tests__/sound.test.ts`.
+
 ## 2026-12-27 — Caso Zari
 
 - **Nuevo caso «Zari — qué comer y cómo moverte hoy»** en `/projects/zari` y `/en/projects/zari`, después de Chispa. App de cocina y movimiento instalable desde el navegador, en producción en zari.jsburbano.dev.
