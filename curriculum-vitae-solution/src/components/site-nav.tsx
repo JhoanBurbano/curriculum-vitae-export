@@ -12,6 +12,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { localizePath } from "@/lib/i18n";
 import { useDictionary, useLocale, useUnlocalizedPathname } from "@/providers/locale-provider";
+import { SoundToggle } from "@/components/ui-sounds";
 
 function navClarityEvent(href: string) {
   const suffix = href === "/" ? "home" : href.slice(1).replace(/\//g, "_");
@@ -125,11 +126,13 @@ export function SiteNav() {
             >
               {t.nav.cta} <span aria-hidden>→</span>
             </Link>
+            <SoundToggle />
             <ThemeToggle />
             <IconButton
               shape="square"
               label={open ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={open}
+              data-sound={open ? "close" : "open"}
               className="flex-col gap-1.5 md:hidden"
               onClick={() => setOpen((v) => !v)}
             >

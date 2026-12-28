@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Message } from "@/components/ui/message";
 import { Honeypot } from "@/components/ui/honeypot";
 import { useDictionary, useLocale } from "@/providers/locale-provider";
+import { playSound } from "@/lib/sound";
 
 /**
  * Captura de email al pie del blog.
@@ -49,15 +50,18 @@ export function SubscribeForm({ source }: { source?: string }) {
                 ? t.tooFast
               : t.generic,
         );
+        playSound("error");
         clarityEvent("subscribe_error");
         return;
       }
       setStatus("ok");
       setEmail("");
+      playSound("success");
       clarityEvent("subscribe_success");
     } catch {
       setStatus("err");
       setErrMsg(t.network);
+      playSound("error");
       clarityEvent("subscribe_error");
     }
   }
@@ -94,6 +98,7 @@ export function SubscribeForm({ source }: { source?: string }) {
         />
         <button
           type="submit"
+          data-sound="none"
           disabled={status === "loading"}
           className="shrink-0 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-fg)] transition hover:brightness-110 disabled:opacity-60"
         >
